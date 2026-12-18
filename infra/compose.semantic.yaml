@@ -1,0 +1,25 @@
+# Optional local inference; no host port and no provider API key required.
+services:
+  semantic:
+    build: ../semantic
+    environment:
+      SEMANTIC_SERVICE_TOKEN: ${SEMANTIC_EMBEDDING_API_KEY:?Run python3 infra/enable_semantic.py first}
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 512m
+    cpus: 2
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8081/health',timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 10
+  backend:
+    depends_on:
+      semantic:
+        condition: service_healthy

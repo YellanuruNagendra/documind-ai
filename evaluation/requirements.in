@@ -1,0 +1,5 @@
+# Offline evaluator only. Upstream Ragas has transitive LangChain/LangGraph dependencies;
+# neither is used as application orchestration, and no Python dependency is added to Compose.
+ragas==0.4.4
+openai==2.29.0
+reportlab==4.4.10

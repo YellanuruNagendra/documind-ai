@@ -1,0 +1,51 @@
+Service notes - synthetic staging checklist
+
+The service port is 8443.
+
+The ingestion batch size is 32 documents.
+
+The checksum algorithm is SHA-256.
+
+The maintenance window begins at 02:00 UTC on Sundays.
+
+Run the checklist in the staging environment.
+
+Read the deployment approval before opening the window.
+
+Confirm that the health endpoint responds.
+
+Verify the canary review record.
+
+Check the migration record.
+
+Notify the on-call alias before maintenance.
+
+Record the job identifier in the change ticket.
+
+Use one checklist per maintenance operation.
+
+Keep source names in the operation log.
+
+Keep secrets out of the operation log.
+
+Stop the operation if the health check fails.
+
+Confirm that input files are readable.
+
+Check file checksums before processing.
+
+Record the observed batch size.
+
+Record the maintenance start time.
+
+Record the maintenance completion time.
+
+Attach the health check result to the change ticket.
+
+Close the change ticket after review.
+
+Section B follows on the next canonical preview page.
+
+The calibration interval is six months.
+Record the calibration certificate identifier.
+Retain the maintenance checklist with the change ticket.

@@ -1,0 +1,18 @@
+# A trusted HTTPS gateway fronts the loopback frontend port. Preprovision DB roles first.
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      AUTH_COOKIE_SECURE: "true"
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set the exact external HTTPS origin}
+      DOCUMIND_EVALUATION_ENABLED: "false"
+      # Override legacy bindings too; never pass bootstrap-admin credentials to the app.
+      DATABASE_URL: ${PRODUCTION_DATABASE_URL:?Set the production JDBC URL}
+      DATABASE_USERNAME: ${PRODUCTION_DATABASE_USERNAME:?Set the least-privilege app role}
+      DATABASE_PASSWORD: ${PRODUCTION_DATABASE_PASSWORD:?Set the private app-role password}
+      SPRING_DATASOURCE_URL: ${PRODUCTION_DATABASE_URL:?Set the production JDBC URL}
+      SPRING_DATASOURCE_USERNAME: ${PRODUCTION_DATABASE_USERNAME:?Set the least-privilege app role}
+      SPRING_DATASOURCE_PASSWORD: ${PRODUCTION_DATABASE_PASSWORD:?Set the private app-role password}
+      SPRING_FLYWAY_URL: ${PRODUCTION_DATABASE_URL:?Set the production JDBC URL}
+      SPRING_FLYWAY_USER: ${FLYWAY_USERNAME:?Set the migration role}
+      SPRING_FLYWAY_PASSWORD: ${FLYWAY_PASSWORD:?Set the private migration-role password}

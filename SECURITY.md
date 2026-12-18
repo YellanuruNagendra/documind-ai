@@ -1,0 +1,15 @@
+# Security boundary
+
+DocuMind is a private, authenticated document workspace. Report a suspected issue privately to your deployment/repository maintainer with the affected route, prerequisites and synthetic reproduction. Do not include real document contents, credentials or access/refresh tokens in a public issue. This workspace has no configured public vulnerability-reporting address.
+
+Owner predicates and composite database relationships protect collections, documents, chunks, chats and feedback. JWTs are session-bound; refresh rotation/replay revokes the session. Citations are constructed from current owned source metadata after validation. Uploaded text/history is untrusted model input; semantic grounding is fallible and does not constitute an authorization boundary.
+
+Phase 8 adds shared HMAC-keyed auth budgets, bounded request/auth/upload concurrency, strict JSON, safe errors/request IDs, browser headers, non-root constrained containers and production startup checks. See [deployment](docs/deployment.md), [security review](docs/security-review.md), and [acceptance status](docs/acceptance.md).
+
+Local Compose binds only to loopback and defaults to clearly labeled mock chat/embeddings. Do not expose it directly as an internet service. A public deployment requires an HTTPS gateway with host/origin validation, secure cookies, provisioned database roles, controlled signup/upload access, gateway client rate limits, provider budgets and tested recovery. The peer auth budget uses the actual socket peer; nginx clients share that proxy budget. It is not a claim of per-end-user IP identification.
+
+Parsing/rendering still runs inside the Java process. Size/page/text/archive limits and container resources reduce impact but do not provide process isolation or a whole-CPU deadline. For arbitrary hostile public uploads, add an isolated parser/render worker and malware policy before exposure. Password reset/email verification, automated JWT key-ring rotation, audit-log tamper resistance and broad live-model quality certification are not implemented.
+
+Secrets belong in a secret manager or ignored private environment files (0600), never source, VITE variables, URLs, reports, or command arguments. Backups/snapshots contain private documents and chat data: encrypt, restrict access, set retention, and keep encryption/JWT/provider secrets separately. Do not enable HTTP/SQL/AI debug tracing in a deployment handling private documents. Restored backups may contain historical data that was subsequently deleted; apply your retention/deletion policy to restoration.
+
+Local OCR uses Tesseract on bounded raster pages, without a shell or remote service. Private temporary PNG/text/TSV files are cleaned after completion/failure; native OCR has process timeouts and single-process concurrency. PDF parsing/rasterization still runs inside the JVM and has no hard whole-CPU deadline. OCR confidence is a recognition heuristic, not proof of factual correctness; users must inspect original cited pages. See [OCR limits](docs/ocr.md).

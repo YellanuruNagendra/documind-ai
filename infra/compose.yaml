@@ -1,0 +1,140 @@
+name: documind
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg16
+    environment:
+      POSTGRES_DB: documind
+      POSTGRES_USER: ${DATABASE_USERNAME:-documind}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DATABASE_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d documind"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  backend:
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    build: ../backend
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      FILE_STORAGE_PATH: /app/storage/uploads
+      OCR_ENABLED: ${OCR_ENABLED:-true}
+      OCR_COMMAND: ${OCR_COMMAND:-tesseract}
+      OCR_LANGUAGES: ${OCR_LANGUAGES:-eng}
+      OCR_DPI: ${OCR_DPI:-300}
+      OCR_MAX_PIXELS: ${OCR_MAX_PIXELS:-8000000}
+      OCR_PAGE_TIMEOUT_SECONDS: ${OCR_PAGE_TIMEOUT_SECONDS:-20}
+      OCR_DOCUMENT_TIMEOUT_SECONDS: ${OCR_DOCUMENT_TIMEOUT_SECONDS:-180}
+      OCR_MAX_PAGES: ${OCR_MAX_PAGES:-100}
+      OCR_MIN_CONFIDENCE: ${OCR_MIN_CONFIDENCE:-50}
+      DOCUMIND_EVALUATION_ENABLED: ${DOCUMIND_EVALUATION_ENABLED:-false}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_BASE_URL: ${GROQ_BASE_URL:-https://api.groq.com/openai}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+      LLM_OUTPUT_TOKENS: ${LLM_OUTPUT_TOKENS:-1500}
+      LLM_FALLBACK_PROVIDER: ${LLM_FALLBACK_PROVIDER:-none}
+      LLM_FALLBACK_COOLDOWN_SECONDS: ${LLM_FALLBACK_COOLDOWN_SECONDS:-60}
+      RAG_HYBRID_ENABLED: ${RAG_HYBRID_ENABLED:-true}
+      RAG_BM25_TOP_K: ${RAG_BM25_TOP_K:-20}
+      RAG_HYBRID_TOP_K: ${RAG_HYBRID_TOP_K:-40}
+      RAG_BM25_K1: ${RAG_BM25_K1:-1.2}
+      RAG_BM25_B: ${RAG_BM25_B:-0.75}
+      RAG_BM25_MIN_SCORE: ${RAG_BM25_MIN_SCORE:-0.1}
+      RAG_RRF_K: ${RAG_RRF_K:-60}
+      RAG_RERANK_ENABLED: ${RAG_RERANK_ENABLED:-false}
+      RAG_RERANK_TOP_K: ${RAG_RERANK_TOP_K:-5}
+      RAG_RERANK_MIN_SCORE: ${RAG_RERANK_MIN_SCORE:-0.1}
+      RERANK_PROVIDER: ${RERANK_PROVIDER:-cohere}
+      COHERE_API_KEY: ${COHERE_API_KEY:-}
+      COHERE_RERANK_MODEL: ${COHERE_RERANK_MODEL:-}
+      COHERE_BASE_URL: ${COHERE_BASE_URL:-https://api.cohere.com}
+      COHERE_TIMEOUT_SECONDS: ${COHERE_TIMEOUT_SECONDS:-10}
+      COHERE_MAX_TOKENS_PER_DOC: ${COHERE_MAX_TOKENS_PER_DOC:-2048}
+      RAG_VECTOR_TOP_K: ${RAG_VECTOR_TOP_K:-20}
+      RAG_CONTEXT_TOP_K: ${RAG_CONTEXT_TOP_K:-5}
+      RAG_MIN_EVIDENCE: ${RAG_MIN_EVIDENCE:-1}
+      RAG_MIN_SIMILARITY: ${RAG_MIN_SIMILARITY:-0.45}
+      RAG_MAX_CONTEXT_CHARS: ${RAG_MAX_CONTEXT_CHARS:-20000}
+      RAG_REQUESTS_PER_MINUTE: ${RAG_REQUESTS_PER_MINUTE:-10}
+      RAG_CONCURRENT_REQUESTS: ${RAG_CONCURRENT_REQUESTS:-2}
+      SEMANTIC_EMBEDDING_PROVIDER: ${SEMANTIC_EMBEDDING_PROVIDER:-disabled}
+      SEMANTIC_EMBEDDING_BASE_URL: ${SEMANTIC_EMBEDDING_BASE_URL:-http://semantic:8081}
+      SEMANTIC_EMBEDDING_API_KEY: ${SEMANTIC_EMBEDDING_API_KEY:-}
+      SEMANTIC_EMBEDDING_MODEL: ${SEMANTIC_EMBEDDING_MODEL:-all-MiniLM-L6-v2-1110a243-windowed-v1}
+      SEMANTIC_EMBEDDING_DIMENSIONS: ${SEMANTIC_EMBEDDING_DIMENSIONS:-384}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-mock}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-64}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://api.openai.com}
+      RAG_CHUNK_SIZE: ${RAG_CHUNK_SIZE:-700}
+      RAG_CHUNK_OVERLAP: ${RAG_CHUNK_OVERLAP:-100}
+      JWT_SECRET: ${JWT_SECRET:?Set a private JWT_SECRET of at least 32 bytes}
+      AUTH_COOKIE_SECURE: ${AUTH_COOKIE_SECURE:-false}
+      AUTH_PEER_PER_MINUTE: ${AUTH_PEER_PER_MINUTE:-120}
+      AUTH_ACCOUNT_PER_MINUTE: ${AUTH_ACCOUNT_PER_MINUTE:-10}
+      AUTH_REGISTER_PER_MINUTE: ${AUTH_REGISTER_PER_MINUTE:-10}
+      AUTH_CONCURRENT_REQUESTS: ${AUTH_CONCURRENT_REQUESTS:-4}
+      DATABASE_URL: jdbc:postgresql://db:5432/documind
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-documind}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?Set DATABASE_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - document_data:/app/storage
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 128
+    mem_limit: 768m
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+  frontend:
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    build: ../frontend
+    read_only: true
+    tmpfs:
+      - /tmp:size=96m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 64
+    mem_limit: 128m
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+volumes:
+  postgres_data:
+  document_data:

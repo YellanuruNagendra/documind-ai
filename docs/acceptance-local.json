@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "mode": "mock_acceptance",
+  "project": "documind-acceptance-01370a65b0",
+  "checks": {
+    "fresh_secret_env_migrations_and_health": "PASS",
+    "built_spa_security_headers": "PASS",
+    "authentication_and_collection_isolation": "PASS",
+    "pdf_docx_txt_ingestion_real_pages_and_document_isolation": "PASS",
+    "mock_hybrid_generation_canonical_citations_and_exact_abstention": "PASS",
+    "authenticated_actual_source_page_pngs": "PASS",
+    "saved_history_feedback_and_chat_isolation": "PASS",
+    "disabled_evaluation_and_request_size_limit": "PASS",
+    "encoded_auth_paths_cannot_bypass_throttling": "PASS",
+    "quiesced_database_and_files_backup_restore_integrity": "PASS",
+    "safe_database_outage_and_recovery": "PASS",
+    "source_redaction_deletion_and_later_abstention": "PASS"
+  },
+  "status": "PASS",
+  "limitations": [
+    "Real provider/judge connectivity and semantic quality not measured.",
+    "TLS gateway and public hostile-document isolation are not certified."
+  ],
+  "backupRestore": {
+    "restoredDocuments": 3,
+    "restoredChunks": 7,
+    "restoredMessages": 2,
+    "restoredFeedback": 1,
+    "schemaVersion": 7,
+    "sourceChecksumsVerified": 3,
+    "scope": "Database restored in isolated DB; complete source archive checked against corpus hashes, not a remote disaster-recovery failover."
+  },
+  "isolatedProjectRemoved": true
+}

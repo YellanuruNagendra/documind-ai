@@ -1,0 +1,134 @@
+spring:
+  task:
+    scheduling:
+      pool:
+        size: 2
+  application:
+    name: documind-ai
+  servlet:
+    multipart:
+      max-file-size: 30MB
+      max-request-size: 31MB
+      file-size-threshold: 0
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/documind}
+    username: ${DATABASE_USERNAME:documind}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      connection-timeout: 3000
+  flyway:
+    enabled: true
+    clean-disabled: true
+    validate-on-migrate: true
+server:
+  port: 8080
+  forward-headers-strategy: none
+  tomcat:
+    connection-timeout: 10s
+    keep-alive-timeout: 15s
+    max-connections: 200
+    accept-count: 50
+    threads:
+      max: 50
+      min-spare: 5
+  error:
+    include-message: never
+    include-stacktrace: never
+
+documind:
+  public-origin: ${PUBLIC_ORIGIN:}
+  evaluation:
+    enabled: ${DOCUMIND_EVALUATION_ENABLED:false}
+  auth:
+    jwt-secret: ${JWT_SECRET}
+    cookie-secure: ${AUTH_COOKIE_SECURE:true}
+    peer-per-minute: ${AUTH_PEER_PER_MINUTE:120}
+    account-per-minute: ${AUTH_ACCOUNT_PER_MINUTE:10}
+    register-per-minute: ${AUTH_REGISTER_PER_MINUTE:10}
+    concurrent-requests: ${AUTH_CONCURRENT_REQUESTS:4}
+
+  documents:
+    storage-path: ${FILE_STORAGE_PATH:./storage/uploads}
+    preview-font: ${PREVIEW_FONT_PATH:/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf}
+  ocr:
+    enabled: ${OCR_ENABLED:true}
+    command: ${OCR_COMMAND:tesseract}
+    languages: ${OCR_LANGUAGES:eng}
+    dpi: ${OCR_DPI:300}
+    max-pixels: ${OCR_MAX_PIXELS:8000000}
+    page-timeout-seconds: ${OCR_PAGE_TIMEOUT_SECONDS:20}
+    document-timeout-seconds: ${OCR_DOCUMENT_TIMEOUT_SECONDS:180}
+    max-pages: ${OCR_MAX_PAGES:100}
+    min-confidence: ${OCR_MIN_CONFIDENCE:50}
+  ingestion:
+    enabled: true
+    poll-ms: 1000
+    chunk-size: ${RAG_CHUNK_SIZE:700}
+    chunk-overlap: ${RAG_CHUNK_OVERLAP:100}
+  embedding:
+    provider: ${EMBEDDING_PROVIDER:mock}
+    model: ${EMBEDDING_MODEL:}
+    dimensions: ${EMBEDDING_DIMENSIONS:64}
+    api-key: ${EMBEDDING_API_KEY:}
+    base-url: ${EMBEDDING_BASE_URL:https://api.openai.com}
+
+  llm:
+    provider: ${LLM_PROVIDER:mock}
+    openrouter-key: ${OPENROUTER_API_KEY:}
+    openrouter-model: ${OPENROUTER_MODEL:}
+    gemini-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:}
+    groq-key: ${GROQ_API_KEY:}
+    groq-model: ${GROQ_MODEL:}
+    groq-base-url: ${GROQ_BASE_URL:https://api.groq.com/openai}
+    base-url: ${LLM_BASE_URL:}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:20}
+    output-tokens: ${LLM_OUTPUT_TOKENS:1500}
+    fallback-provider: ${LLM_FALLBACK_PROVIDER:none}
+    fallback-cooldown-seconds: ${LLM_FALLBACK_COOLDOWN_SECONDS:60}
+  rag:
+    vector-top-k: ${RAG_VECTOR_TOP_K:20}
+    context-top-k: ${RAG_CONTEXT_TOP_K:5}
+    min-evidence: ${RAG_MIN_EVIDENCE:1}
+    min-similarity: ${RAG_MIN_SIMILARITY:0.45}
+    max-context-chars: ${RAG_MAX_CONTEXT_CHARS:20000}
+    requests-per-minute: ${RAG_REQUESTS_PER_MINUTE:10}
+    concurrent-requests: ${RAG_CONCURRENT_REQUESTS:2}
+
+    hybrid-enabled: ${RAG_HYBRID_ENABLED:true}
+    bm25-top-k: ${RAG_BM25_TOP_K:20}
+    hybrid-top-k: ${RAG_HYBRID_TOP_K:40}
+    bm25-k1: ${RAG_BM25_K1:1.2}
+    bm25-b: ${RAG_BM25_B:0.75}
+    bm25-min-score: ${RAG_BM25_MIN_SCORE:0.1}
+    rrf-k: ${RAG_RRF_K:60}
+    rerank-enabled: ${RAG_RERANK_ENABLED:false}
+    rerank-top-k: ${RAG_RERANK_TOP_K:5}
+    rerank-min-score: ${RAG_RERANK_MIN_SCORE:0.1}
+  rerank:
+    provider: ${RERANK_PROVIDER:cohere}
+    cohere-key: ${COHERE_API_KEY:}
+    model: ${COHERE_RERANK_MODEL:}
+    base-url: ${COHERE_BASE_URL:https://api.cohere.com}
+    timeout-seconds: ${COHERE_TIMEOUT_SECONDS:10}
+    max-tokens-per-doc: ${COHERE_MAX_TOKENS_PER_DOC:2048}
+
+  semantic:
+    provider: ${SEMANTIC_EMBEDDING_PROVIDER:disabled}
+    base-url: ${SEMANTIC_EMBEDDING_BASE_URL:http://semantic:8081}
+    api-key: ${SEMANTIC_EMBEDDING_API_KEY:}
+    model: ${SEMANTIC_EMBEDDING_MODEL:all-MiniLM-L6-v2-1110a243-windowed-v1}
+    dimensions: ${SEMANTIC_EMBEDDING_DIMENSIONS:384}
+    worker-enabled: ${SEMANTIC_WORKER_ENABLED:true}
+
+logging:
+  pattern:
+    console: "time=%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} level=%level logger=%logger{36} request=%X{requestId:-none} %msg%n"
+  level:
+    org.springframework.ai: WARN
+    org.springframework.web.client: WARN
+    org.springframework.jdbc: WARN

@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+# Generated artifacts
+**/node_modules/
+**/dist/
+**/target/
+**/*.tsbuildinfo
+**/__pycache__/
+.venv/
+storage/
+*.log
+.DS_Store
+
+# Private local acceptance artifacts
+infra/reports/

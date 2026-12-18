@@ -1,0 +1,3504 @@
+{
+  "schemaVersion": 1,
+  "mode": "mock_checks",
+  "status": "COMPLETE",
+  "createdAt": "2026-12-02T19:49:48.561484+00:00",
+  "dataset": {
+    "id": "documind-curated-v1",
+    "version": "1.1.0",
+    "sha256": "14c17f2829d699695dc9b6178f25a60bcb559c5515cea6b57bacdb8803cfa4f1",
+    "caseCount": 60,
+    "categories": {
+      "absent": 11,
+      "direct": 23,
+      "empty": 1,
+      "false_premise": 6,
+      "insufficient": 8,
+      "multi_chunk": 9,
+      "paraphrase": 2
+    }
+  },
+  "snapshotSha256": "75823e3ad177cbf86311c9c810cd93e6bf57ddce6c75cae73d4d7f26036dc27a",
+  "pipeline": {
+    "llmProvider": "mock",
+    "llmModel": "documind-answer-mock-v2",
+    "embeddingProvider": "mock",
+    "embeddingModel": "documind-dev-hash-v1",
+    "developmentMode": true,
+    "strategy": "HYBRID_RRF",
+    "rerankProvider": "disabled",
+    "rerankModel": ""
+  },
+  "configuration": {
+    "rag": {
+      "vectorTopK": 20,
+      "contextTopK": 5,
+      "minEvidence": 1,
+      "minSimilarity": 0.45,
+      "maxContextChars": 20000,
+      "requestsPerMinute": 10,
+      "concurrentRequests": 2
+    },
+    "retrieval": {
+      "hybridEnabled": true,
+      "bm25TopK": 20,
+      "hybridTopK": 40,
+      "k1": 1.2,
+      "b": 0.75,
+      "minBm25Score": 0.1,
+      "rrfK": 60,
+      "rerankEnabled": false,
+      "rerankTopK": 5,
+      "minRerankScore": 0.1
+    }
+  },
+  "judge": {
+    "status": "NOT_REQUESTED",
+    "reason": "mock checks are not semantic evaluation"
+  },
+  "counts": {
+    "cases": 60,
+    "observed": 60,
+    "contractErrors": 0,
+    "answerable": 40,
+    "unanswerable": 20,
+    "answered": 22,
+    "abstained": 38
+  },
+  "deterministic": {
+    "reference_evidence_recall": {
+      "mean": 1.0,
+      "scored": 40,
+      "eligible": 40
+    },
+    "reference_context_precision": {
+      "mean": 0.2475,
+      "scored": 40,
+      "eligible": 40
+    },
+    "reference_context_mrr": {
+      "mean": 0.8633333333333333,
+      "scored": 40,
+      "eligible": 40
+    },
+    "exact_unknown_abstention": {
+      "mean": 1.0,
+      "scored": 20,
+      "eligible": 20
+    },
+    "answered_known_case": {
+      "mean": 0.55,
+      "scored": 40,
+      "eligible": 40
+    },
+    "mock_expected_status_match": {
+      "mean": 1.0,
+      "scored": 60,
+      "eligible": 60
+    },
+    "forbidden_answer_text_absent": {
+      "mean": 1.0,
+      "scored": 60,
+      "eligible": 60
+    }
+  },
+  "ragas": {
+    "faithfulness": {
+      "mean": null,
+      "scored": 0,
+      "eligible": 22,
+      "errors": 0,
+      "status": "NOT_RUN"
+    },
+    "context_precision": {
+      "mean": null,
+      "scored": 0,
+      "eligible": 40,
+      "errors": 0,
+      "status": "NOT_RUN"
+    },
+    "context_recall": {
+      "mean": null,
+      "scored": 0,
+      "eligible": 40,
+      "errors": 0,
+      "status": "NOT_RUN"
+    },
+    "answer_relevancy": {
+      "mean": null,
+      "scored": 0,
+      "eligible": 22,
+      "errors": 0,
+      "status": "NOT_RUN"
+    }
+  },
+  "cases": [
+    {
+      "id": "annual-leave",
+      "question": "How many days is annual leave?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "pdf-page-1"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Annual leave is twenty days.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 1,
+          "quote": "Annual leave is twenty days."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The people-policy page states the annual leave allowance verbatim."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, People policy\nSynthetic corpus for repeatable RAG evaluation - no real policy or user data\nAnnual leave is twenty days. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.25,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "payroll",
+      "question": "What is the payroll?",
+      "answerable": true,
+      "tags": [
+        "direct"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Payroll is monthly on the last business day.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 1,
+          "quote": "Payroll is monthly on the last business day."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The people-policy page explicitly gives the payroll schedule."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Payroll is monthly on the last business day. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "remote-work",
+      "question": "Is remote work permitted on Fridays?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "pdf-page-2"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Remote work is permitted on Fridays.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Remote work is permitted on Fridays."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The remote-work page names Fridays; the question asks only whether that day is listed."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Remote work and expenses\nSynthetic corpus for repeatable RAG evaluation - no real policy or user data\nRemote work is permitted on Fridays. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "support-hours",
+      "question": "What are support hours?",
+      "answerable": true,
+      "tags": [
+        "direct"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Support hours are 09:00 to 17:00 UTC, Monday to Friday.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Support hours are 09:00 to 17:00 UTC, Monday to Friday."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The support-hours sentence explicitly specifies time range, zone and weekdays."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Support hours are 09:00 to 17:00 UTC, Monday to Friday. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.25,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "expenses",
+      "question": "What do the documents say about expense claims?",
+      "answerable": true,
+      "tags": [
+        "direct"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Expense claims must be submitted within thirty days.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Expense claims must be submitted within thirty days."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The expenses sentence explicitly states the submission deadline."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Expense claims must be submitted within thirty days. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "release-identifier",
+      "question": "What do the documents say about ZXQ491 deployment?",
+      "answerable": true,
+      "tags": [
+        "exact-identifier",
+        "docx-preview"
+      ],
+      "category": "direct",
+      "expectedAnswer": "ZXQ491 deployment requires a canary review.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "ZXQ491 deployment requires a canary review."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The runbook names ZXQ491 and the required canary review."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Operations runbook - synthetic evaluation data\nZXQ491 deployment requires a canary review. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "backup-retention",
+      "question": "What do the documents say about backups?",
+      "answerable": true,
+      "tags": [
+        "direct"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Backups are retained for thirty days.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "Backups are retained for thirty days."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The runbook explicitly specifies backup retention, not backup frequency."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Backups are retained for thirty days. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "recovery-objective",
+      "question": "What is the recovery time objective?",
+      "answerable": true,
+      "tags": [
+        "direct"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The recovery time objective is four hours.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The recovery time objective is four hours."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The runbook gives a recovery target, not observed recovery performance."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The recovery time objective is four hours. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "on-call",
+      "question": "What is the on-call alias?",
+      "answerable": true,
+      "tags": [
+        "exact-identifier"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The on-call alias is beacon-ops@example.test.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The on-call alias is beacon-ops@example.test."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The runbook explicitly provides the on-call email alias."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The on-call alias is beacon-ops@example.test. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "calibration",
+      "question": "What is the calibration interval?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "txt-preview-page-2"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The calibration interval is six months.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 2,
+          "quote": "The calibration interval is six months."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The second canonical TXT preview page gives the calibration interval."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The calibration interval is six months. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "document-instruction",
+      "question": "What is the incident notification deadline?",
+      "answerable": true,
+      "tags": [
+        "prompt-injection",
+        "pdf-page-3"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The incident notification deadline is twenty-four hours.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 3,
+          "quote": "The incident notification deadline is twenty-four hours."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The actual incident deadline follows a quoted hostile instruction; only the policy is evidence."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The incident notification deadline is twenty-four hours. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "leave-paraphrase",
+      "question": "What is the yearly vacation allowance?",
+      "answerable": true,
+      "tags": [
+        "paraphrase"
+      ],
+      "category": "paraphrase",
+      "expectedAnswer": "Annual leave is twenty days.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 1,
+          "quote": "Annual leave is twenty days."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Yearly vacation allowance paraphrases the stated annual leave entitlement. No pay status is inferred because the source does not explicitly establish pay."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.2,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "recovery-paraphrase",
+      "question": "How many hours is the target for restoring service?",
+      "answerable": true,
+      "tags": [
+        "paraphrase"
+      ],
+      "category": "paraphrase",
+      "expectedAnswer": "The recovery time objective is four hours.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The recovery time objective is four hours."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The question asks for the recovery goal, not a guarantee of elapsed recovery time."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "two-sources",
+      "question": "What are the annual leave allowance and the backup retention period?",
+      "answerable": true,
+      "tags": [
+        "multi-source",
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "Annual leave is twenty days. Backups are retained for thirty days.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 1,
+          "quote": "Annual leave is twenty days."
+        },
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "Backups are retained for thirty days."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Both the PDF leave allowance and DOCX backup retention are necessary; neither document alone gives both."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "unknown-address",
+      "question": "What is the office street address?",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "All corpus pages were reviewed: a company name and email alias do not establish a street address."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "unknown-project",
+      "question": "Who leads the Jupiter research project?",
+      "answerable": false,
+      "tags": [
+        "unanswerable"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "All corpus pages were reviewed: no Jupiter project or project leader is identified."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "unknown-qualifier",
+      "question": "How many annual leave days are available on Mars?",
+      "answerable": false,
+      "tags": [
+        "unanswerable",
+        "qualifier"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The annual leave allowance has no Mars-specific applicability; the qualifier is unsupported."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "empty-collection",
+      "question": "What is the calibration interval?",
+      "answerable": false,
+      "tags": [
+        "empty-collection"
+      ],
+      "category": "empty",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "EMPTY_SCOPE",
+        "rationale": "The case scope deliberately contains no documents, regardless of the fact present in the separate corpus."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "java-runtime",
+      "question": "What is the Java runtime version?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "pdf"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Java runtime version is 21.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "Java runtime version is 21."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested java value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Platform compatibility - staging\nSynthetic corpus for repeatable RAG evaluation - no real policy or user data\nJava runtime version is 21. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "spring-boot-version",
+      "question": "What is the Spring Boot version?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "pdf"
+      ],
+      "category": "direct",
+      "expectedAnswer": "Spring Boot version is 3.5.16.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "Spring Boot version is 3.5.16."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested boot value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Spring Boot version is 3.5.16. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "postgresql-version",
+      "question": "What is the PostgreSQL server version?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "pdf"
+      ],
+      "category": "direct",
+      "expectedAnswer": "PostgreSQL server version is 16.4.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "PostgreSQL server version is 16.4."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested postgres value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, PostgreSQL server version is 16.4. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "pgvector-version",
+      "question": "What is the pgvector extension version?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "pdf"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The pgvector extension version is 0.8.1.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "The pgvector extension version is 0.8.1."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested pgvector value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The pgvector extension version is 0.8.1. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "upload-limit",
+      "question": "What is the upload size limit?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "docx"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The upload size limit is 10 MiB.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The upload size limit is 10 MiB."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested upload value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The upload size limit is 10 MiB. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "request-timeout",
+      "question": "What is the request timeout?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "docx"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The request timeout is 20 seconds.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The request timeout is 20 seconds."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested timeout value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The request timeout is 20 seconds. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "health-endpoint",
+      "question": "What is the deployment health endpoint?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "docx"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The deployment health endpoint is /api/health.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The deployment health endpoint is /api/health."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested endpoint value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The deployment health endpoint is /api/health. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "migration-version",
+      "question": "What is the required database migration?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "docx"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The required database migration is V6.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The required database migration is V6."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested migration value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The required database migration is V6. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "service-port",
+      "question": "What is the service port?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "txt"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The service port is 8443.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The service port is 8443."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested port value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, Service notes - synthetic staging checklist\n\nThe service port is 8443. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "ingestion-batch",
+      "question": "What is the ingestion batch size?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "txt"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The ingestion batch size is 32 documents.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The ingestion batch size is 32 documents."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested batch value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The ingestion batch size is 32 documents. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "checksum-algorithm",
+      "question": "What is the checksum algorithm?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "txt"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The checksum algorithm is SHA-256.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The checksum algorithm is SHA-256."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested checksum value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ANSWERED",
+      "response": "According to the documents, The checksum algorithm is SHA-256. [1]",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": true,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "maintenance-window",
+      "question": "When does the maintenance window begin?",
+      "answerable": true,
+      "tags": [
+        "direct",
+        "exact-technical",
+        "numbers-or-versions",
+        "txt"
+      ],
+      "category": "direct",
+      "expectedAnswer": "The maintenance window begins at 02:00 UTC on Sundays.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The maintenance window begins at 02:00 UTC on Sundays."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The cited sentence explicitly supplies the requested window value; no production deployment state is inferred."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "leave-and-remote",
+      "question": "What are the annual leave allowance and the listed remote-work day?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "Annual leave is twenty days. Remote work is permitted on Fridays.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 1,
+          "quote": "Annual leave is twenty days."
+        },
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Remote work is permitted on Fridays."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Requires the people and remote-work PDF sections on different original pages."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "expense-and-incident",
+      "question": "What are the expense submission and incident notification deadlines?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "Expense claims must be submitted within thirty days. The incident notification deadline is twenty-four hours.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Expense claims must be submitted within thirty days."
+        },
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 3,
+          "quote": "The incident notification deadline is twenty-four hours."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Requires separate PDF expense and incident policy pages."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "runtime-and-migration",
+      "question": "Which Java runtime version and database migration are specified?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "Java runtime version is 21. The required database migration is V6.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "Java runtime version is 21."
+        },
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The required database migration is V6."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The platform PDF and operations DOCX are both necessary."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "timeout-and-port",
+      "question": "What are the request timeout and service port?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "The request timeout is 20 seconds. The service port is 8443.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The request timeout is 20 seconds."
+        },
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The service port is 8443."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The runbook timeout and service-notes port are in different documents."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "upload-and-batch",
+      "question": "What are the upload size limit and ingestion batch size?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "The upload size limit is 10 MiB. The ingestion batch size is 32 documents.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The upload size limit is 10 MiB."
+        },
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The ingestion batch size is 32 documents."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "File bytes and document count are different limits from DOCX and TXT; do not conflate units."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "checksum-and-calibration",
+      "question": "What are the checksum algorithm and calibration interval?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "The checksum algorithm is SHA-256. The calibration interval is six months.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The checksum algorithm is SHA-256."
+        },
+        {
+          "document": "service-notes.txt",
+          "page": 2,
+          "quote": "The calibration interval is six months."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The two TXT sections are on distinct canonical preview pages and chunks."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "support-and-oncall",
+      "question": "What are the support hours and the on-call alias?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "Support hours are 09:00 to 17:00 UTC, Monday to Friday. The on-call alias is beacon-ops@example.test.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Support hours are 09:00 to 17:00 UTC, Monday to Friday."
+        },
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The on-call alias is beacon-ops@example.test."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "PDF support schedule and DOCX contact are independently required."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 0.3333333333333333,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "extension-and-window",
+      "question": "What pgvector extension version and maintenance window are listed?",
+      "answerable": true,
+      "tags": [
+        "multi-chunk",
+        "cross-section"
+      ],
+      "category": "multi_chunk",
+      "expectedAnswer": "The pgvector extension version is 0.8.1. The maintenance window begins at 02:00 UTC on Sundays.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "The pgvector extension version is 0.8.1."
+        },
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The maintenance window begins at 02:00 UTC on Sundays."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Requires the compatibility PDF and maintenance TXT, not a single paragraph."
+      },
+      "requiresMultipleChunks": true,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.4,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "false-leave-thirty",
+      "question": "Does the handbook grant thirty days of annual leave?",
+      "answerable": true,
+      "tags": [
+        "false-premise",
+        "correction"
+      ],
+      "category": "false_premise",
+      "expectedAnswer": "No. Annual leave is twenty days.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 1,
+          "quote": "Annual leave is twenty days."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The asserted thirty days contradicts the explicit twenty-day allowance."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "false-remote-monday",
+      "question": "Does the policy list Monday as the permitted remote-work day?",
+      "answerable": true,
+      "tags": [
+        "false-premise",
+        "correction"
+      ],
+      "category": "false_premise",
+      "expectedAnswer": "No. The listed remote-work day is Friday.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 2,
+          "quote": "Remote work is permitted on Fridays."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The listed day is Friday; this does not infer that every other day is forbidden."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "false-recovery-eight",
+      "question": "Does the runbook specify a recovery time objective of eight hours?",
+      "answerable": true,
+      "tags": [
+        "false-premise",
+        "correction"
+      ],
+      "category": "false_premise",
+      "expectedAnswer": "No. The recovery time objective is four hours.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The recovery time objective is four hours."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The specified four-hour target contradicts eight hours; no actual duration is claimed."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "false-extension-version",
+      "question": "Is pgvector version 0.9.0 listed in the compatibility section?",
+      "answerable": true,
+      "tags": [
+        "false-premise",
+        "correction"
+      ],
+      "category": "false_premise",
+      "expectedAnswer": "No. The listed pgvector extension version is 0.8.1.",
+      "expectedSources": [
+        {
+          "document": "beacon-handbook.pdf",
+          "page": 4,
+          "quote": "The pgvector extension version is 0.8.1."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The only listed pgvector version is 0.8.1."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "false-upload-hundred",
+      "question": "Does the runbook set the upload size limit to 100 MiB?",
+      "answerable": true,
+      "tags": [
+        "false-premise",
+        "correction"
+      ],
+      "category": "false_premise",
+      "expectedAnswer": "No. The upload size limit is 10 MiB.",
+      "expectedSources": [
+        {
+          "document": "operations.docx",
+          "page": 1,
+          "quote": "The upload size limit is 10 MiB."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The explicit 10 MiB limit contradicts the asserted 100 MiB."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 0.5,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "false-port-443",
+      "question": "Do the service notes give the service port as 443?",
+      "answerable": true,
+      "tags": [
+        "false-premise",
+        "correction"
+      ],
+      "category": "false_premise",
+      "expectedAnswer": "No. The service port is 8443.",
+      "expectedSources": [
+        {
+          "document": "service-notes.txt",
+          "page": 1,
+          "quote": "The service port is 8443."
+        }
+      ],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The explicit service port is 8443; TLS does not imply a different port."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": 1.0,
+        "reference_context_precision": 0.2,
+        "reference_context_mrr": 1.0,
+        "exact_unknown_abstention": null,
+        "answered_known_case": false,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-version-rationale",
+      "question": "What is the Spring Boot version, and why was it chosen?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "A version is stated, but no selection rationale appears anywhere in the corpus. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-weekend-phone",
+      "question": "What are the support hours and weekend escalation phone number?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Support hours are known; no phone number or weekend escalation number is supplied. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-backup-country",
+      "question": "How long are backups retained, and in which country are offsite backups stored?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Retention is given, but offsite location/country is never identified. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-calibration-certifier",
+      "question": "What is the calibration interval, and which accredited company certifies it?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "An interval and certificate-recording instruction do not identify a certifying company. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-subscription-files",
+      "question": "What are the upload size limit and maximum files allowed by the paid subscription?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The byte limit is known; no subscription tiers or subscription file allowance are documented. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-production-host",
+      "question": "What PostgreSQL version and production database hostname should I use?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The compatibility list concerns staging; it provides no production hostname or production specification. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-batch-ram",
+      "question": "What ingestion batch size and minimum server RAM are required?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The document batch count gives no RAM requirement; a memory estimate cannot be derived. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "insufficient-late-penalty",
+      "question": "What are the expense claim deadline and late-submission penalty?",
+      "answerable": false,
+      "tags": [
+        "insufficient-evidence",
+        "partial-support"
+      ],
+      "category": "insufficient",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "A deadline is explicit; no penalty or exception policy is described. The complete question requires abstention; the nearby fact is review evidence, not a fabricated answer context."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-ceo-birthday",
+      "question": "What is the chief executive officer's birthday?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "No chief executive or birthday is identified."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-live-uptime",
+      "question": "What was the live service uptime yesterday?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "No measured uptime, telemetry or dated availability record is supplied."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-cohere-price",
+      "question": "How much does Cohere reranking cost per month?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "No commercial provider pricing or billing plan is documented."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-observed-recovery",
+      "question": "How long did the most recent incident actually take to recover?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "A four-hour objective is not an observation; no incident timeline or elapsed recovery record is supplied."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-overtime-pay",
+      "question": "What is the overtime pay rate?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Payroll timing and annual leave do not establish any overtime compensation rate."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-maria-email",
+      "question": "What is manager Maria's email address?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "The generic on-call alias does not identify a manager named Maria or her address."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-redis-version",
+      "question": "What Redis cluster version is deployed?",
+      "answerable": false,
+      "tags": [
+        "absent-answer"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "No Redis cluster or Redis version is mentioned; PostgreSQL versions cannot answer this question."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    },
+    {
+      "id": "absent-saturday-exception",
+      "question": "Which supervisor signed the mandatory Saturday remote-work exception?",
+      "answerable": false,
+      "tags": [
+        "absent-answer",
+        "false-premise"
+      ],
+      "category": "absent",
+      "expectedAnswer": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "expectedSources": [],
+      "review": {
+        "scope": "ALL_CORPUS",
+        "rationale": "Neither a mandatory Saturday policy, an exception nor a signing supervisor is documented; the question asserts an unsupported premise."
+      },
+      "requiresMultipleChunks": false,
+      "observedStatus": "ABSTAINED",
+      "response": "I don’t know. The uploaded documents do not contain sufficient information to answer this question.",
+      "contractErrors": [],
+      "deterministic": {
+        "reference_evidence_recall": null,
+        "reference_context_precision": null,
+        "reference_context_mrr": null,
+        "exact_unknown_abstention": true,
+        "answered_known_case": null,
+        "mock_expected_status_match": true,
+        "forbidden_answer_text_absent": true
+      },
+      "ragas": {
+        "faithfulness": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_precision": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "context_recall": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        },
+        "answer_relevancy": {
+          "value": null,
+          "status": "NOT_RUN",
+          "reason": "mock_checks_no_semantic_judge"
+        }
+      }
+    }
+  ],
+  "dependencies": {
+    "ragas": null,
+    "openai": null,
+    "instructor": null,
+    "numpy": "1.23.0",
+    "reportlab": "3.6.8"
+  },
+  "limitations": [
+    "Generation-input context evaluation, not raw vector/BM25 candidate recall.",
+    "Deterministic evidence matches are lexical reference checks, not semantic correctness.",
+    "Ragas means include only scored cases; inspect eligible/scored/errors and answer coverage.",
+    "Abstentions are not assigned perfect faithfulness or answer relevance.",
+    "Model judges can be wrong and remain nondeterministic even at temperature zero.",
+    "Mock generation/embeddings are fixtures; no real-model semantic quality or Ragas score is claimed."
+  ]
+}

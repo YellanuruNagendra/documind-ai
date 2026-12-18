@@ -1,0 +1,9 @@
+{
+  "scope": "Synthetic algorithm fixtures; vectors and Cohere responses are scripted. Not real embedding or Cohere quality evaluation.",
+  "cases": [
+    {"question":"annual leave", "text":"Annual leave is twenty days.", "axis":1, "queryAxis":0},
+    {"question":"ZXQ491", "text":"ZXQ491 deployment requires a canary review.", "axis":1, "queryAxis":0},
+    {"question":"Q7", "text":"Q7 router reset takes eight seconds.", "axis":1, "queryAxis":0},
+    {"question":"Can staff telecommute every Friday?", "text":"Workers work remotely on Fridays.", "axis":2, "queryAxis":2}
+  ]
+}
