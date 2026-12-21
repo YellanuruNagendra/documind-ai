@@ -6,6 +6,8 @@
   font-display: swap;
 }
 
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
 /* DocuMind 2026 visual refresh: larger type, clearer hierarchy, calm surfaces and a premium navy sidebar. */
 :root {
   --ui-font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -415,8 +417,8 @@ body {
 .app.ui-root :is(.dashboard-recent, .dashboard-services) .section-heading h2 { font-size: 19px; }
 .app.ui-root .recent-conversations > a { padding: 15px 4px; }
 .app.ui-root .recent-conversations strong { color: #1b2942; font-size: 14px; font-weight: 650; }
-.app.ui-root .recent-conversations small { color: #738097; font-size: 12px; }
-.app.ui-root .recent-conversations time { color: #8b96aa; font-size: 11px; }
+.app.ui-root .recent-conversations small { color: #5e6c84; font-size: 12px; }
+.app.ui-root .recent-conversations time { color: #5e6c84; font-size: 11px; }
 .app.ui-root .recent-icon { width: 38px; height: 38px; border-radius: 11px; background: #eef2ff; color: #4a5fe0; }
 .app.ui-root .service-line { margin: 16px 0; }
 .app.ui-root .service-line strong { color: #1c2942; font-size: 14px; }
@@ -441,7 +443,7 @@ body {
   border: 1px solid #d6e1f2;
   border-radius: 16px;
   background: #ffffff;
-  color: #6a7891;
+  color: #5b6980;
   font-size: 15px;
 }
 .app.ui-root .dashboard-send { width: 38px; height: 38px; border-radius: 12px; background: var(--ui-gradient-primary); color: #ffffff; }
@@ -464,7 +466,8 @@ body {
 .app.ui-root .library-heading p { font-size: 16px; color: #64718a; margin: 11px 0 0; line-height: 1.6; }
 .app.ui-root .library-heading-art { color: #4c68db; background: #edf2ff; border-radius: 18px; padding: 16px; }
 .app.ui-root .collection-panel > .section-heading { margin: 22px 0 18px; flex-wrap: wrap; }
-.app.ui-root .collection-panel > .section-heading h2 { font-size: 26px; }
+.app.ui-root .collection-panel > .section-heading :is(h2, .section-heading-title) { font-size: 26px; }
+.app.ui-root .section-heading .section-heading-title { font-size: 22px; font-weight: 750; letter-spacing: -.6px; color: #111827; line-height: 1.25; }
 .app.ui-root .page-search {
   margin: 0 0 20px;
   padding: 14px 16px;
@@ -475,7 +478,7 @@ body {
 }
 .app.ui-root .page-search label { font-size: 13px; color: #5c6981; }
 .app.ui-root .page-search input { min-height: 44px; font-size: 15px; border-radius: 11px; }
-.app.ui-root .page-search small { font-size: 12px; color: #8591a6; }
+.app.ui-root .page-search small { font-size: 12px; color: #5e6c84; }
 .app.ui-root .collection-cards { gap: 22px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .app.ui-root .collection-cards article {
   border: 1px solid #dce5f2;
@@ -548,9 +551,9 @@ body {
   background: linear-gradient(145deg, #3a63e4 0%, #6e5be8 100%);
   box-shadow: 0 12px 24px rgba(59, 91, 214, .26);
 }
-.app.ui-root .collection-identity h2 { font-size: 36px; color: #111827; margin: 8px 0 6px; letter-spacing: -1.3px; }
+.app.ui-root .collection-identity h1 { font-size: 36px; color: #111827; margin: 8px 0 6px; letter-spacing: -1.3px; }
 .app.ui-root .collection-identity .collection-description { font-size: 16px; color: #5e6c84; }
-.app.ui-root .collection-identity .muted { font-size: 13px; color: #7e8aa0; }
+.app.ui-root .collection-identity .muted { font-size: 13px; color: #5e6c84; }
 .app.ui-root .collection-chat-start {
   padding: 24px 26px;
   margin: 22px 0;
@@ -560,7 +563,7 @@ body {
     radial-gradient(ellipse at 94% 20%, rgba(255, 255, 255, .9), transparent 50%),
     linear-gradient(120deg, #eef3ff 0%, #f4f3ff 100%);
 }
-.app.ui-root .collection-chat-start h3 { font-size: 20px; color: #182746; font-weight: 750; }
+.app.ui-root .collection-chat-start h2 { font-size: 20px; color: #182746; font-weight: 750; }
 .app.ui-root .collection-chat-start p { font-size: 14px; color: #60708a; line-height: 1.65; }
 .app.ui-root .question-panel {
   padding: 28px;
@@ -599,9 +602,9 @@ body {
 .app.ui-root .answer-sources article { padding: 18px; border-radius: 16px; background: #ffffff; border-color: #dce5f2; }
 .app.ui-root .answer-sources article > div { font-size: 14px; }
 .app.ui-root .answer-sources strong { color: #1a2945; }
-.app.ui-root .answer-sources span { font-size: 12px; color: #748198; }
+.app.ui-root .answer-sources span { font-size: 12px; color: #5e6c84; }
 .app.ui-root .answer-sources blockquote { font-size: 15px; line-height: 1.65; color: #43516b; background: #f6f8ff; border-color: #7d96e8; padding: 12px 15px; margin: 12px 0; }
-.app.ui-root .answer-provider, .app.ui-root .development-note { font-size: 13px; color: #748199; margin-top: 12px; }
+.app.ui-root .answer-provider, .app.ui-root .development-note { font-size: 13px; color: #5e6c84; margin-top: 12px; }
 .app.ui-root .answer-provider strong { color: #415072; font-weight: 700; }
 .app.ui-root .document-panel {
   margin-top: 22px;
@@ -614,7 +617,7 @@ body {
 .app.ui-root .document-panel .section-heading { margin-bottom: 20px; }
 .app.ui-root .document-panel h2 { font-size: 23px; font-weight: 750; gap: 10px; }
 .app.ui-root .document-panel h2 svg { color: #415fd8; }
-.app.ui-root .document-panel .section-heading small { font-size: 14px; color: #6c7990; }
+.app.ui-root .document-panel .section-heading small { font-size: 14px; color: #5e6c84; }
 .app.ui-root .semantic-panel .semantic-form label { font-size: 14px; color: #2a3852; font-weight: 700; }
 .app.ui-root .semantic-form input { min-height: 50px; padding: 13px 16px; font-size: 15px; }
 .app.ui-root .semantic-results h3 { font-size: 20px; }
@@ -626,7 +629,7 @@ body {
 .app.ui-root .document-title { gap: 14px; }
 .app.ui-root .document-title > svg { width: 46px; height: 46px; padding: 12px; border-radius: 13px; background: #eef3ff; color: #3f5dd6; }
 .app.ui-root .document-title h3 { font-size: 17px; font-weight: 700; color: #14213a; margin: 0 0 4px; }
-.app.ui-root .document-title small { font-size: 13px; color: #7a879d; }
+.app.ui-root .document-title small { font-size: 13px; color: #5e6c84; }
 .app.ui-root .document-status { font-size: 11px; font-weight: 750; letter-spacing: .5px; padding: 6px 11px; border-radius: 999px; border: 1px solid #d5e0f0; background: #f3f6fd; color: #4d5e7f; }
 .app.ui-root .status-ready { color: #157a55; background: #ebf8f2; border-color: #c7ead9; }
 .app.ui-root :is(.status-failed, .status-ocr_required) { color: #9b5b06; background: #fff6e6; border-color: #f1dcb7; }
@@ -635,7 +638,7 @@ body {
 .app.ui-root .text-inspector { margin-top: 22px; padding: 22px; border: 1px solid #dce5f2; border-radius: 18px; background: #f8faff; }
 .app.ui-root .text-inspector h3 { font-size: 19px; color: #1b2944; }
 .app.ui-root .text-inspector article p { font-size: 15px; line-height: 1.75; color: #2d3c58; }
-.app.ui-root .text-inspector article small { font-size: 12px; color: #7a879d; }
+.app.ui-root .text-inspector article small { font-size: 12px; color: #5e6c84; }
 
 /* Upload studio */
 .ui-root .upload-studio {
@@ -668,19 +671,19 @@ body {
 .ui-root .upload-transfer-panel { padding: 22px; border: 1px solid #dbe4f1; border-radius: 20px; background: #ffffff; box-shadow: 0 4px 16px rgba(38, 58, 110, .05); }
 .ui-root .upload-transfer-heading { padding-bottom: 15px; border-bottom-color: #e6edf7; }
 .ui-root .upload-transfer-heading strong { font-size: 18px; color: #1a2944; font-weight: 750; }
-.ui-root .upload-transfer-heading small { font-size: 12px; color: #7c899f; }
+.ui-root .upload-transfer-heading small { font-size: 12px; color: #5e6c84; }
 .ui-root .upload-welcome h4 { color: #20314f; font-size: 20px; font-weight: 750; line-height: 1.35; }
-.ui-root .upload-welcome p { color: #6b7991; font-size: 14px; line-height: 1.65; }
+.ui-root .upload-welcome p { color: #5e6c84; font-size: 14px; line-height: 1.65; }
 .ui-root .upload-welcome > span { color: #566885; font-size: 12px; }
 .ui-root .upload-welcome > span > svg { color: #16805f; }
 .ui-root .upload-transfer-list li { padding: 15px 0; gap: 11px; border-bottom-color: #ebf0f7; }
 .ui-root .transfer-file-icon { width: 42px; padding: 8px 5px; border-radius: 10px; background: #eef3ff; border-color: #d5e0f4; color: #4160cf; }
 .ui-root .transfer-file-icon small { font-size: 7px; font-weight: 750; }
 .ui-root .transfer-file-detail > strong { font-size: 14px; color: #1c2a44; }
-.ui-root .transfer-file-detail > small { font-size: 12px; color: #7a879d; }
+.ui-root .transfer-file-detail > small { font-size: 12px; color: #5e6c84; }
 .ui-root .transfer-file-detail > p { font-size: 12px; }
 .ui-root .transfer-file-detail progress { height: 6px; border-radius: 999px; background: #e7edf8; }
-.ui-root .upload-transfer-footer { border-top-color: #e6edf7; font-size: 12px; color: #7c899f; }
+.ui-root .upload-transfer-footer { border-top-color: #e6edf7; font-size: 12px; color: #5e6c84; }
 
 @media (max-width: 1000px) {
   .ui-root .upload-studio-grid { grid-template-columns: minmax(0, 1fr); }
@@ -688,6 +691,30 @@ body {
 
 /* Conversations */
 .app.ui-root .chats-panel > .section-heading { margin-bottom: 26px; }
+.app.ui-root .chat-filter-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+  padding: 13px 16px;
+  border: 1px solid #d6e2f5;
+  border-radius: 16px;
+  background: #f1f5ff;
+  color: #36465f;
+  font-size: 13px;
+  font-weight: 600;
+}
+.app.ui-root .chat-filter-note > span { display: inline-flex; align-items: center; gap: 8px; }
+.app.ui-root .chat-filter-note svg { color: #3f5bd5; }
+.app.ui-root .chat-poll-note {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 18px;
+}
 .app.ui-root .conversation-heading { gap: 16px; }
 .app.ui-root .conversation-heading-icon {
   width: 58px;
@@ -713,7 +740,7 @@ body {
 .app.ui-root .conversation-list > a > svg:first-child { padding: 12px; border-radius: 14px; background: #eef3ff; color: #405ed5; }
 .app.ui-root .conversation-list h2 { color: #16233d; font-size: 18px; font-weight: 750; line-height: 1.4; }
 .app.ui-root .conversation-list p { font-size: 14px; color: #67758c; }
-.app.ui-root .conversation-list small { font-size: 12px; color: #8591a5; }
+.app.ui-root .conversation-list small { font-size: 12px; color: #5e6c84; }
 .app.ui-root .chat-workspace { border: 1px solid #dce5f2; border-radius: 24px; background: #ffffff; box-shadow: var(--ui-shadow-surface); overflow: hidden; }
 .app.ui-root .chat-transcript { background: linear-gradient(180deg, #f8faff 0%, #ffffff 100%); padding: 28px; min-height: 420px; }
 .app.ui-root .chat-empty h2 { font-size: 26px; color: #1b2b47; }
@@ -783,7 +810,7 @@ body {
 .app.ui-root .profile-cover > svg { color: #b9c9ec; }
 .app.ui-root .profile-settings form { padding: 30px; }
 .app.ui-root .settings-form-intro h3 { font-size: 19px; color: #17243f; }
-.app.ui-root .settings-form-intro p { font-size: 14px; color: #6d7a91; }
+.app.ui-root .settings-form-intro p { font-size: 14px; color: #5e6c84; }
 .app.ui-root .profile-settings label > span { font-size: 14px; color: #33425e; font-weight: 650; }
 .app.ui-root .profile-settings label input { margin-top: 7px; min-height: 48px; font-size: 15px; }
 .app.ui-root .profile-settings form > .primary { margin-top: 12px; min-height: 48px; }
@@ -1000,7 +1027,7 @@ body {
   .app.ui-root .workspace-browse { min-height: 44px; padding: 10px 12px; font-size: 12px; border-radius: 12px; gap: 8px; }
   .app.ui-root .workspace-browse > svg:last-child { display: none; }
   .app.ui-root .profile-dropdown > summary { padding: 4px; min-height: 44px; }
-  .app.ui-root .profile-dropdown > summary > span:not(.account-avatar) { display: none; }
+  .app.ui-root .profile-dropdown > summary > span:not(.account-avatar):not(.sr-only) { display: none; }
   .app.ui-root .mobile-signout { display: none; }
   .app.ui-root main { padding: 0 14px 24px; }
   .app.ui-root .dashboard-grid { gap: 16px; }
@@ -1030,7 +1057,7 @@ body {
   .app.ui-root .collection-card-art { margin: 0 -22px 18px; height: 138px; }
   .app.ui-root .collection-identity { padding: 24px 20px; gap: 16px; border-radius: 22px; }
   .app.ui-root .collection-identity-icon { width: 58px; height: 58px; border-radius: 16px; }
-  .app.ui-root .collection-identity h2 { font-size: 30px; }
+  .app.ui-root .collection-identity h1 { font-size: 30px; }
   .app.ui-root .collection-chat-start { padding: 22px 18px; border-radius: 20px; }
   .app.ui-root .question-panel, .app.ui-root .document-panel { padding: 22px 18px; border-radius: 22px; }
   .app.ui-root .grounded-answer { padding: 20px 16px; border-radius: 18px; }
@@ -1113,7 +1140,7 @@ body {
 .app.ui-root .profile-dropdown-panel strong { font-size: 14px; }
 .app.ui-root .profile-dropdown-panel small, .app.ui-root .profile-dropdown-panel :is(a, span) { font-size: 12px; }
 .app.ui-root .screen-location { font-size: 12px; }
-.app.ui-root .section-heading h2 { font-size: 20px; }
+.app.ui-root .section-heading h2, .app.ui-root .section-heading .section-heading-title { font-size: 20px; }
 .app.ui-root .section-heading small { font-size: 13px; }
 .app.ui-root .sidebar-discover strong { font-size: 16px; }
 .app.ui-root .sidebar-discover p { font-size: 12px; }
@@ -1140,7 +1167,7 @@ body {
 .app.ui-root .dashboard-quiet p { font-size: 12px; }
 .app.ui-root .library-heading h1 { font-size: clamp(30px, 2.8vw, 40px); }
 .app.ui-root .library-heading p { font-size: 15px; }
-.app.ui-root .collection-panel > .section-heading h2 { font-size: 23px; }
+.app.ui-root .collection-panel > .section-heading :is(h2, .section-heading-title) { font-size: 23px; }
 .app.ui-root .page-search label { font-size: 12px; }
 .app.ui-root .page-search input { font-size: 14px; }
 .app.ui-root .page-search small { font-size: 11px; }
@@ -1153,10 +1180,10 @@ body {
 .app.ui-root .empty-state p { font-size: 14px; }
 .app.ui-root .pagination { font-size: 12px; }
 .app.ui-root .back-link { font-size: 13px; }
-.app.ui-root .collection-identity h2 { font-size: 30px; }
+.app.ui-root .collection-identity h1 { font-size: 30px; }
 .app.ui-root .collection-identity .collection-description { font-size: 15px; }
 .app.ui-root .collection-identity .muted { font-size: 12px; }
-.app.ui-root .collection-chat-start h3 { font-size: 18px; }
+.app.ui-root .collection-chat-start h2 { font-size: 18px; }
 .app.ui-root .collection-chat-start p { font-size: 13px; }
 .app.ui-root .question-panel h2, .app.ui-root .document-panel h2 { font-size: 20px; }
 .app.ui-root .question-panel .document-help { font-size: 13px; }
@@ -1261,7 +1288,7 @@ body {
   .app.ui-root .summary-card small { font-size: 10px; }
   .app.ui-root .library-heading h1 { font-size: 30px; }
   .app.ui-root .library-heading p { font-size: 14px; }
-  .app.ui-root .collection-identity h2 { font-size: 27px; }
+  .app.ui-root .collection-identity h1 { font-size: 27px; }
   .app.ui-root .answer-text { font-size: 15px; }
   .app.ui-root .conversation-heading h1 { font-size: 26px; }
   .app.ui-root .chat-composer textarea { font-size: 15px; }

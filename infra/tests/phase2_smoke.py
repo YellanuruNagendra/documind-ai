@@ -41,7 +41,7 @@ with sync_playwright() as p:
     page.get_by_label('Description', exact=True).fill('Private collection browser verification')
     page.get_by_role('button', name='Save collection').click()
     page.get_by_role('heading', name='Smoke research', exact=True).click()
-    expect(page.get_by_role('heading', name='Collection details')).to_be_visible()
+    expect(page.get_by_text('Collection details', exact=True)).to_be_visible()
     collection_id = page.url.rsplit('/', 1)[1]
     page.get_by_role('button', name='Edit collection', exact=True).click()
     page.get_by_label('Name', exact=True).fill('Renamed research')

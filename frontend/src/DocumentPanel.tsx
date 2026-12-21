@@ -15,7 +15,7 @@ export default function DocumentPanel({ collectionId }: { collectionId: string }
   const [data, setData] = useState<DocumentPage | null>(null); const [page, setPage] = useState(0); const [revision, setRevision] = useState(0);
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState<Document | null>(null); const dialog = useRef<HTMLDialogElement>(null);
-  const [inspecting, setInspecting] = useState<Document | null>(null); const [chunks, setChunks] = useState<ChunkPage | null>(null); const [chunkPage, setChunkPage] = useState(0);
+  const [inspecting, setInspecting] = useState<Document | null>(null); const [chunks, setChunks] = useState<ChunkPage | null>(null); const [chunkPage, setChunkPage] = useState(0); const [chunkError, setChunkError] = useState(''); const [chunkRevision, setChunkRevision] = useState(0);
   const [source, setSource] = useState<SourceTarget | null>(null);
   useEffect(() => {
     let active = true; let timer: number | undefined; setLoading(true);
@@ -32,11 +32,11 @@ export default function DocumentPanel({ collectionId }: { collectionId: string }
   }, [collectionId, page, revision]);
   useEffect(() => { if (deleting) dialog.current?.showModal(); }, [deleting]);
   useEffect(() => {
-    let active = true; setChunks(null);
+    let active = true; setChunks(null); setChunkError('');
     if (inspecting) api<ChunkPage>(`/api/documents/${inspecting.id}/chunks?page=${chunkPage}&size=10`).then(value => { if (active) setChunks(value); })
-      .catch(error => { if (active) setError(error.message); });
+      .catch(error => { if (active) setChunkError(error instanceof Error ? error.message : 'Unable to load extracted passages.'); });
     return () => { active = false; };
-  }, [inspecting, chunkPage]);
+  }, [inspecting, chunkPage, chunkRevision]);
   function documentsChanged() { window.dispatchEvent(new CustomEvent('documentschanged', { detail: { collectionId } })); }
   function uploadsChanged() { documentsChanged(); setRevision(value => value + 1); }
   async function remove() {
@@ -74,7 +74,7 @@ export default function DocumentPanel({ collectionId }: { collectionId: string }
     </article>)}</div>
     {data && data.total > 10 && <div className="pagination"><Button variant="secondary" size="sm" disabled={page === 0} onClick={() => setPage(value => value - 1)}>Previous files</Button><span>Page {page + 1}</span><Button variant="secondary" size="sm" disabled={(page + 1) * data.size >= data.total} onClick={() => setPage(value => value + 1)}>Next files</Button></div>}
     {data && !loading && data.items.length === 0 && <p className="document-help">No documents yet. Add a file to start building this collection.</p>}
-    {inspecting && <section className="text-inspector"><div className="section-heading"><h3>Extracted text: {inspecting.name}</h3><Button variant="ghost" size="icon" aria-label="Close text inspection" onClick={() => setInspecting(null)}><X size={18}/></Button></div>{!chunks && <p role="status">Loading extracted passages…</p>}{chunks?.items.map(chunk => <article key={chunk.id}><strong>{inspecting.pageKind === 'TEXT_PREVIEW' ? 'Text preview page' : 'Original PDF page'} {chunk.pageStart}{chunk.pageEnd !== chunk.pageStart ? `–${chunk.pageEnd}` : ''}</strong><p>{chunk.text}</p><small>{chunk.tokenCount} tokens · CL100K_BASE tokenizer</small></article>)}{chunks && chunks.total > chunks.size && <div className="pagination"><Button variant="secondary" size="sm" disabled={chunkPage === 0} onClick={() => setChunkPage(value => value - 1)}>Previous passages</Button><Button variant="secondary" size="sm" disabled={(chunkPage + 1) * chunks.size >= chunks.total} onClick={() => setChunkPage(value => value + 1)}>Next passages</Button></div>}</section>}
+    {inspecting && <section className="text-inspector"><div className="section-heading"><h3>Extracted text: {inspecting.name}</h3><Button variant="ghost" size="icon" aria-label="Close text inspection" onClick={() => setInspecting(null)}><X size={18}/></Button></div>{chunkError ? <p role="alert" className="form-error">{chunkError} <Button variant="secondary" size="sm" onClick={() => setChunkRevision(value => value + 1)}>Retry loading passages</Button></p> : !chunks ? <p role="status">Loading extracted passages…</p> : null}{chunks?.items.map(chunk => <article key={chunk.id}><strong>{inspecting.pageKind === 'TEXT_PREVIEW' ? 'Text preview page' : 'Original PDF page'} {chunk.pageStart}{chunk.pageEnd !== chunk.pageStart ? `–${chunk.pageEnd}` : ''}</strong><p>{chunk.text}</p><small>{chunk.tokenCount} tokens · CL100K_BASE tokenizer</small></article>)}{chunks && chunks.total > chunks.size && <div className="pagination"><Button variant="secondary" size="sm" disabled={chunkPage === 0} onClick={() => setChunkPage(value => value - 1)}>Previous passages</Button><Button variant="secondary" size="sm" disabled={(chunkPage + 1) * chunks.size >= chunks.total} onClick={() => setChunkPage(value => value + 1)}>Next passages</Button></div>}</section>}
     {source && <SourceViewer key={source.documentId} source={source} onClose={() => setSource(null)}/>}
     {deleting && <dialog ref={dialog} className="document-dialog" aria-modal="true" aria-labelledby="document-delete-title" onCancel={event => { event.preventDefault(); if (!busy) setDeleting(null); }}><h2 id="document-delete-title">Delete document?</h2><p>Delete “{deleting.name}”, its stored files, and all indexed passages? This cannot be undone.</p><div className="collection-actions"><Button variant="secondary" size="sm" disabled={busy} onClick={() => setDeleting(null)}>Cancel</Button><Button variant="danger" size="md" disabled={busy} onClick={remove} loading={busy}>{busy ? 'Deleting…' : 'Delete document permanently'}</Button></div></dialog>}
   </section>;

@@ -23,7 +23,7 @@ function transfer(path: string, options: ApiOptions, headers: Headers): Promise<
     xhr.upload.addEventListener('progress', event => options.onUploadProgress?.({ loaded: event.loaded, total: event.lengthComputable ? event.total : null }));
     xhr.onload = () => {
       cleanup();
-      if (xhr.status < 200 || xhr.status > 599) { reject(new TypeError('The upload response was interrupted. Check your documents before retrying.')); return; }
+      if (xhr.status < 200 || xhr.status > 599) { reject(new ApiError(0, 'The upload response was interrupted. Check your documents before retrying.')); return; }
       const responseHeaders = new Headers();
       for (const line of xhr.getAllResponseHeaders().trim().split(/[\r\n]+/)) {
         const colon = line.indexOf(':');
@@ -31,8 +31,8 @@ function transfer(path: string, options: ApiOptions, headers: Headers): Promise<
       }
       resolve(new Response(xhr.status === 204 ? null : xhr.responseText, { status: xhr.status, headers: responseHeaders }));
     };
-    xhr.onerror = () => { cleanup(); reject(new TypeError('The upload connection was interrupted. Check your documents before retrying.')); };
-    xhr.ontimeout = () => { cleanup(); reject(new TypeError('The upload timed out. Check your documents before retrying.')); };
+    xhr.onerror = () => { cleanup(); reject(new ApiError(0, 'The upload connection was interrupted. Check your documents before retrying.')); };
+    xhr.ontimeout = () => { cleanup(); reject(new ApiError(0, 'The upload timed out. Check your documents before retrying.')); };
     xhr.onabort = () => { cleanup(); reject(new DOMException('Request aborted.', 'AbortError')); };
     signal?.addEventListener('abort', abort, { once: true });
     try { xhr.send(options.body as FormData); } catch (error) { cleanup(); reject(error); }
@@ -43,12 +43,20 @@ function setSession(value: Session | null) {
   session = value;
   window.dispatchEvent(new Event('sessionchange'));
 }
+/** Turn browser network rejections into actionable messages while preserving aborts. */
+async function reachableFetch(input: RequestInfo | URL, init: RequestInit | undefined, message: string): Promise<Response> {
+  try { return await fetch(input, init); }
+  catch (error) {
+    if (error instanceof DOMException && error.name === 'AbortError') throw error;
+    throw new ApiError(0, message);
+  }
+}
 async function request<T>(path: string, options: ApiOptions = {}, authenticated = false, responseType: 'json' | 'blob' = 'json'): Promise<T> {
   const headers = new Headers(options.headers);
   if (options.body && !(options.body instanceof FormData)) headers.set('Content-Type', 'application/json');
   if (authenticated && session) headers.set('Authorization', `Bearer ${session.accessToken}`);
   if (options.method && !['GET', 'HEAD'].includes(options.method)) {
-    const response = await fetch('/api/auth/csrf', { credentials: 'same-origin', cache: 'no-store' });
+    const response = await reachableFetch('/api/auth/csrf', { credentials: 'same-origin', cache: 'no-store' }, 'Unable to start a secure request. Check your connection and try again.');
     if (!response.ok) throw new ApiError(response.status, 'Unable to initialize a secure request.');
     const csrf = await response.json();
     headers.set(csrf.headerName, csrf.token);
@@ -56,7 +64,7 @@ async function request<T>(path: string, options: ApiOptions = {}, authenticated 
   const { onUploadProgress, ...fetchOptions } = options;
   const response = onUploadProgress && options.body instanceof FormData
     ? await transfer(path, options, headers)
-    : await fetch(path, { ...fetchOptions, headers, credentials: 'same-origin', cache: 'no-store' });
+    : await reachableFetch(path, { ...fetchOptions, headers, credentials: 'same-origin', cache: 'no-store' }, 'Unable to reach DocuMind. Check your connection and try again.');
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     throw new ApiError(response.status, error.message || 'The request failed. Please try again.');

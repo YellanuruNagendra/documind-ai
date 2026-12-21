@@ -16,19 +16,26 @@ export default function ChatsPanel() {
   const [messages, setMessages] = useState<ChatMessage[]>([]); const [before, setBefore] = useState<number | null>(null); const [older, setOlder] = useState(false);
   const [draft, setDraft] = useState(''); const [pending, setPending] = useState<{ clientRequestId: string; content: string } | null>(null);
   const [busy, setBusy] = useState(false); const [loading, setLoading] = useState(true); const [error, setError] = useState(''); const [revision, setRevision] = useState(0);
+  const [filterName, setFilterName] = useState<string | null>(null); const [pollError, setPollError] = useState('');
   const [source, setSource] = useState<SourceTarget | null>(null); const [editing, setEditing] = useState(false); const [title, setTitle] = useState(''); const [deleting, setDeleting] = useState(false);
   const viewAbort = useRef<AbortController | null>(null); const dialog = useRef<HTMLDialogElement>(null); const sendAbort = useRef<AbortController | null>(null); const composer = useRef<HTMLTextAreaElement>(null); const transcript = useRef<HTMLDivElement>(null);
   useEffect(() => { if (deleting) dialog.current?.showModal(); }, [deleting]);
   useEffect(() => { setDraft(''); }, [chatId]);
   useEffect(() => {
-    const controller = new AbortController(); viewAbort.current = controller; setLoading(true); setError(''); setMessages([]); setChat(null); setSource(null); setPending(null); setBusy(false); setEditing(false);
+    const controller = new AbortController(); viewAbort.current = controller; setLoading(true); setError(''); setMessages([]); setChat(null); setSource(null); setPending(null); setBusy(false); setEditing(false); setFilterName(null); setPollError('');
     async function load() {
       try {
         if (chatId) {
           const [session, history] = await Promise.all([api<ChatSession>(`/api/chats/${chatId}`, { signal: controller.signal }), api<MessagePage>(`/api/chats/${chatId}/messages`, { signal: controller.signal })]);
           if (controller.signal.aborted) return; setChat(session); setTitle(session.title); setMessages(previous => merge(previous, history.items)); setBefore(history.nextBefore);
 
-        } else { const result = await api<SessionPage>(`/api/chats?page=${page}&size=12${filter ? `&collectionId=${encodeURIComponent(filter)}` : ''}`, { signal: controller.signal }); if (!controller.signal.aborted) setList(result); }
+        } else {
+          const [result, collection] = await Promise.all([
+            api<SessionPage>(`/api/chats?page=${page}&size=12${filter ? `&collectionId=${encodeURIComponent(filter)}` : ''}`, { signal: controller.signal }),
+            filter ? api<{ name: string }>(`/api/collections/${filter}`, { signal: controller.signal }).catch(() => null) : Promise.resolve(null),
+          ]);
+          if (!controller.signal.aborted) { setList(result); setFilterName(collection?.name ?? null); }
+        }
       } catch (error) { if (!controller.signal.aborted) setError(error instanceof Error ? error.message : 'Unable to open conversations.'); }
       finally { if (!controller.signal.aborted) setLoading(false); }
     }
@@ -43,10 +50,17 @@ export default function ChatsPanel() {
     if (context.signal.aborted) return; setMessages(previous => merge(previous, history.items)); setBefore(previous => previous === null ? history.nextBefore : Math.min(previous, history.nextBefore ?? previous)); setChat(current); setTitle(current.title);
   }
   const hasPending = messages.some(message => message.status === 'PROCESSING');
+  async function checkAnswer() {
+    try { await refresh(); setPollError(''); }
+    catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setPollError(error instanceof Error ? error.message : 'Connection interrupted while checking for the answer.');
+    }
+  }
   useEffect(() => { if (transcript.current) transcript.current.scrollTop = transcript.current.scrollHeight; }, [loading, messages.at(-1)?.id, messages.at(-1)?.status, pending?.clientRequestId]);
   useEffect(() => {
     if (!chatId || busy || !hasPending) return;
-    const timer = window.setInterval(() => { refresh().catch(() => {}); }, 1800);
+    const timer = window.setInterval(() => { void checkAnswer(); }, 1800);
     return () => window.clearInterval(timer);
   }, [chatId, busy, hasPending]);
   async function send(event: FormEvent) {
@@ -56,7 +70,7 @@ export default function ChatsPanel() {
     const timeout = window.setTimeout(() => controller.abort(), 240000);
     try { const turn = await api<{ user: ChatMessage; assistant: ChatMessage }>(`/api/chats/${chatId}/messages`, { method: 'POST', body: JSON.stringify(input), signal: controller.signal }); if (!controller.signal.aborted) setMessages(previous => merge(previous, [turn.user, turn.assistant])); }
     catch (error) { if (sendAbort.current === controller) { setDraft(input.content); setError(controller.signal.aborted ? 'The request was interrupted. Refresh history to check whether it completed.' : error instanceof Error ? error.message : 'Unable to complete the answer.'); } }
-    finally { window.clearTimeout(timeout); if (sendAbort.current === controller) { sendAbort.current = null; setBusy(false); setPending(null); try { await refresh(); } catch { /* Keep the actionable request error and offer history refresh. */ } composer.current?.focus(); } }
+    finally { window.clearTimeout(timeout); if (sendAbort.current === controller) { sendAbort.current = null; setBusy(false); setPending(null); try { await refresh(); setPollError(''); } catch (error) { if (!(error instanceof DOMException && error.name === 'AbortError')) setPollError(error instanceof Error ? error.message : 'Connection interrupted while checking for the answer.'); } composer.current?.focus(); } }
   }
   async function loadOlder() { if (!chatId || before === null) return; setOlder(true); setError(''); try { const history = await api<MessagePage>(`/api/chats/${chatId}/messages?before=${before}`); setMessages(previous => merge(previous, history.items)); setBefore(history.nextBefore); } catch (error) { setError(error instanceof Error ? error.message : 'Unable to load older messages.'); } finally { setOlder(false); } }
   async function rename(event: FormEvent) { event.preventDefault(); if (!chatId) return; setError(''); try { const value = await api<ChatSession>(`/api/chats/${chatId}`, { method: 'PATCH', body: JSON.stringify({ title }) }); setChat(value); setEditing(false); } catch (error) { setError(error instanceof Error ? error.message : 'Unable to rename conversation.'); } }
@@ -64,8 +78,10 @@ export default function ChatsPanel() {
   function feedback(id: string, value: Feedback | null) { setMessages(previous => previous.map(message => message.id === id ? { ...message, feedback: value } : message)); }
   const processing = busy || messages.some(message => message.status === 'PROCESSING');
   return <section className="chats-panel"><div className="section-heading"><div><Link className="back-link" to={chatId ? '/chats' : '/collections'}>{chatId ? '← All conversations' : '← Collections'}</Link><div className="conversation-heading"><span className="conversation-heading-icon" aria-hidden="true"><MessageSquare size={25}/></span><div><span className="screen-eyebrow">{chatId ? 'YOUR PRIVATE CONVERSATION' : 'KEEP THE GOOD QUESTIONS GOING'}</span><h1>{chatId ? chat?.title || 'Conversation' : 'Conversations'}</h1>{!chatId && <p>Pick up a thought. Discover something new.</p>}</div></div>{chat && <Link className="chat-scope" to={`/collections/${chat.collectionId}`}><LockKeyhole size={14}/>{chat.collectionName}</Link>}</div><div className="collection-actions">{chatId && chat ? <><Button variant="secondary" size="sm" onClick={() => { setEditing(value => !value); setTitle(chat.title); }}><Pencil size={14}/>Rename</Button><Button variant="danger" size="md" onClick={() => setDeleting(true)}><Trash2 size={14}/>Delete</Button></> : <LinkButton variant="secondary" size="sm" to="/collections">Choose a collection to chat</LinkButton>}</div></div>
+    {!chatId && filter && <div className="chat-filter-note"><span><LockKeyhole size={14}/>Showing conversations from {filterName ? `“${filterName}”` : 'one collection'}.</span><LinkButton variant="secondary" size="sm" to="/chats">Show all conversations</LinkButton></div>}
     {editing && <form className="chat-rename" onSubmit={rename}><label htmlFor="conversation-title">Conversation title</label><input id="conversation-title" required maxLength={120} value={title} onChange={event => setTitle(event.target.value)}/><Button variant="secondary" size="sm" >Save title</Button><Button variant="ghost" size="sm" type="button"  onClick={() => setEditing(false)}><X size={14}/>Cancel</Button></form>}
     {error && <p className="form-error" role="alert">{error} <Button variant="ghost" size="sm" onClick={() => setRevision(value => value + 1)}>Refresh history</Button></p>}
+    {pollError && <p className="form-error chat-poll-note" role="alert">{pollError} Checking again automatically. <Button variant="secondary" size="sm" onClick={() => void checkAnswer()}>Check now</Button></p>}
     {loading ? <p role="status">Loading conversations…</p> : chatId && chat ? <div className="chat-workspace">
       <div ref={transcript} className="chat-transcript" aria-label="Conversation messages" aria-live="polite">{before !== null && messages[0]?.sequence > 1 && <Button variant="secondary" size="sm" className="older-messages" disabled={older} onClick={loadOlder}>{older ? 'Loading…' : 'Load earlier messages'}</Button>}
         {messages.length === 0 && !pending && <div className="chat-empty"><span className="chat-empty-art"><Sparkles size={25}/><MessageSquare size={47}/></span><h2>Ask your documents</h2><p>Ask a question, compare passages, or follow up. Answers stay grounded in this collection and include source pages.</p></div>}

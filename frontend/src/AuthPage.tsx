@@ -5,6 +5,10 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, BookOpen, Check, Eye, EyeOff, FileCheck2, LockKeyhole, Mail, ShieldCheck, Sparkles, UserRound } from './ui/icons';
 import './auth.css';
 import { authenticate } from './api';
+/** Only protected same-origin workspace routes (with optional query) are valid post-login destinations. */
+export function safeReturnPath(value: unknown): string {
+  return typeof value === 'string' && /^\/(collections(?:\/[^/]+)?|chats(?:\/[^/]+)?|settings)?(?:\?[^#]*)?$/.test(value) ? value : '/';
+}
 export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const registering = mode === 'register';
   const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [name, setName] = useState('');
@@ -19,8 +23,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     try {
       await authenticate(mode, { email, password, ...(registering ? { displayName: name } : {}) });
       setPassword('');
-      const from = location.state?.from;
-      navigate(typeof from === 'string' && /^\/(collections(?:\/[^/]+)?|settings)?$/.test(from) ? from : '/', { replace: true });
+      navigate(safeReturnPath(location.state?.from), { replace: true });
     } catch (error) { setError(error instanceof Error ? error.message : 'Unable to sign in.'); }
     finally { setBusy(false); }
   }

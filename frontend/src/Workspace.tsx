@@ -1,6 +1,6 @@
 import Brand from './ui/Brand';
 import { Button, LinkButton } from './ui/Button';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
 import { logout } from './api';
@@ -18,6 +18,27 @@ export default function Workspace() {
   const settings = location.pathname === '/settings'; const chats = location.pathname.startsWith('/chats');
   const overview = location.pathname === '/'; const collectionDetail = /^\/collections\/[^/]+$/.test(location.pathname);
   async function signOut() { setLoggingOut(true);setLogoutError('');try { await logout(); navigate('/login'); } catch { setLogoutError('Sign out failed. Please try again.'); } finally {setLoggingOut(false);} }
+  const profileRef = useRef<HTMLDetailsElement>(null); const mobileRef = useRef<HTMLDetailsElement>(null);
+  const closeProfile = () => { if (profileRef.current) profileRef.current.open = false; };
+  const closeMobile = () => { if (mobileRef.current) mobileRef.current.open = false; };
+  useEffect(() => { closeProfile(); closeMobile(); }, [location.pathname, location.search, location.key]);
+  useEffect(() => {
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      for (const ref of [profileRef, mobileRef]) {
+        const details = ref.current;
+        if (details?.open && !details.contains(target)) details.open = false;
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      for (const ref of [profileRef, mobileRef]) {
+        if (ref.current?.open) { ref.current.open = false; ref.current.querySelector('summary')?.focus(); }
+      }
+    };
+    document.addEventListener('pointerdown', onPointerDown); document.addEventListener('keydown', onKeyDown);
+    return () => { document.removeEventListener('pointerdown', onPointerDown); document.removeEventListener('keydown', onKeyDown); };
+  }, []);
   const [health, setHealth] = useState<Health>('checking');
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -36,7 +57,7 @@ export default function Workspace() {
   }, [attempt]);
   return <div className="app reference-workspace ui-root">
     <aside className="sidebar" aria-label="Workspace navigation">
-      <div className="sidebar-brand"><Brand/><details className="mobile-navigation"><summary aria-label="Toggle navigation"><Menu size={22}/></summary><nav aria-label="Mobile navigation"><Link to="/">Dashboard</Link><Link to="/collections">Collections</Link><Link to="/chats">Conversations</Link><Link to="/settings">Settings</Link></nav></details></div>
+      <div className="sidebar-brand"><Brand/><details ref={mobileRef} className="mobile-navigation"><summary aria-label="Toggle navigation"><Menu size={22}/></summary><nav aria-label="Mobile navigation" onClick={closeMobile}><Link to="/">Dashboard</Link><Link to="/collections">Collections</Link><Link to="/chats">Conversations</Link><Link to="/settings">Settings</Link></nav></details></div>
       <Link className={"dashboard-nav " + (overview ? "active" : "")} to="/"><House size={20}/>Dashboard</Link>
       <div className="workspace-switch"><span className="workspace-avatar">D</span><div>My workspace<small>Personal workspace</small></div><LockKeyhole size={14}/></div>
       <span className="nav-label">WORKSPACE</span>
@@ -48,7 +69,7 @@ export default function Workspace() {
         <Link className={"nav-item " + (settings ? "active" : "")} to="/settings"><Settings size={18}/>Settings</Link>
         <Link to="/settings" className="profile"><span className="workspace-avatar">{user?.displayName.trim().charAt(0).toUpperCase() || 'D'}</span><div>{user?.displayName}<small>{user?.email}</small></div><ChevronRight size={14}/></Link><Button variant="ghost" size="icon" className="sidebar-signout" disabled={loggingOut} onClick={signOut} aria-label="Sign out" loading={loggingOut}><LogOut size={18}/></Button></div>
     </aside>
-    <div className="main-area"><header className="topbar"><Link to="/collections" className="workspace-browse"><Search size={19}/><span>Explore your document collections</span><ArrowRight size={15}/></Link><div className="account-menu"><details className="profile-dropdown"><summary aria-label="Open profile menu"><span className="account-avatar">{user?.displayName.trim().charAt(0).toUpperCase() || 'D'}</span><span>{user?.displayName}</span><ChevronDown size={14}/></summary><div className="profile-dropdown-panel"><strong>{user?.displayName}</strong><small>{user?.email}</small><Link to="/settings"><Settings size={16}/>Profile settings</Link><span><ShieldCheck size={14}/>Private workspace</span></div></details><Button variant="secondary" size="sm" className="mobile-signout" disabled={loggingOut} onClick={signOut} loading={loggingOut}>{loggingOut?"Signing out…":"Sign out"}</Button></div></header>
+    <div className="main-area"><header className="topbar"><Link to="/collections" className="workspace-browse"><Search size={19}/><span>Explore your document collections</span><ArrowRight size={15}/></Link><div className="account-menu"><details ref={profileRef} className="profile-dropdown"><summary><span className="account-avatar" aria-hidden="true">{user?.displayName.trim().charAt(0).toUpperCase() || 'D'}</span><span>{user?.displayName}</span><span className="sr-only">Open profile menu</span><ChevronDown size={14}/></summary><div className="profile-dropdown-panel"><strong>{user?.displayName}</strong><small>{user?.email}</small><Link to="/settings" onClick={closeProfile}><Settings size={16}/>Profile settings</Link><span><ShieldCheck size={14}/>Private workspace</span></div></details><Button variant="secondary" size="sm" className="mobile-signout" disabled={loggingOut} onClick={signOut} loading={loggingOut}>{loggingOut?"Signing out…":"Sign out"}</Button></div></header>
       <main>{logoutError && <p role="alert" className="form-error">{logoutError}</p>}{overview ? <Dashboard health={health} onRecheck={() => setAttempt(value => value + 1)}/> : settings ? <ProfilePage/> : chats ? <ChatsPanel/> : <><div className="screen-location"><Link to="/">Workspace</Link><ChevronRight size={12}/><span>Collections</span></div>{!collectionDetail && <div className="library-heading"><div><span className="screen-eyebrow"><Folder size={13}/>YOUR KNOWLEDGE LIBRARY</span><h1>Your document library.</h1><p>Create private collections, upload files, and ask questions with answers tied to exact sources.</p></div><span className="library-heading-art" aria-hidden="true"><FileCheck2 size={44}/><Sparkles size={22}/></span></div>}<CollectionsPanel/></>}
         <footer className="status-bar"><div role="status" aria-live="polite"><span className={'status-dot '+health}/><strong>{health === 'connected' ? 'Foundation services connected' : health === 'checking' ? 'Checking foundation services…' : 'Foundation services unavailable'}</strong><span className="status-detail">{health === 'connected' ? 'Backend · PostgreSQL · pgvector' : 'Check the backend and database'}</span></div><Button variant="ghost" size="sm" onClick={()=>setAttempt(value=>value+1)} disabled={health==='checking'} aria-label="Recheck service health"><RefreshCw size={14}/><span>Recheck</span></Button></footer>
         <div className="page-footnote"><Database size={13}/>Private document workspace · Answers grounded in your sources.<a href="https://github.com/pgvector/pgvector" target="_blank" rel="noreferrer">About pgvector <ArrowUpRight size={12}/></a></div>

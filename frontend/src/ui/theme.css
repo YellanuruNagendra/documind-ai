@@ -164,7 +164,7 @@
 .ui-root :is(.collection-cards article,.summary-card,.conversation-list>a,.settings-notes) { transition: transform var(--ui-duration-normal) var(--ui-ease),box-shadow var(--ui-duration-normal) var(--ui-ease),border-color var(--ui-duration-normal) var(--ui-ease); }
 .ui-root .ui-button[data-variant=secondary] { color: var(--ui-color-muted); border-color: var(--ui-color-border); background: var(--ui-color-glass); }
 .ui-root .ui-button[data-variant=ghost] { color: var(--ui-color-muted); }
-.ui-root .source-viewer h2,.ui-root .internal-screen-header h1,.ui-root .conversation-heading h1,.ui-root .collection-identity h2 { color: var(--ui-color-ink); }
+.ui-root .source-viewer h2,.ui-root .internal-screen-header h1,.ui-root .conversation-heading h1,.ui-root .collection-identity h1 { color: var(--ui-color-ink); }
 .ui-root .chat-transcript { background: radial-gradient(ellipse at top right,var(--ui-color-surface),transparent 70%),var(--ui-color-surface); }
 .ui-root .message-user { background: linear-gradient(110deg,var(--ui-color-surface),var(--ui-color-surface)); border-color: var(--ui-color-border); }
 .ui-root .auth-card { border-radius: 24px; padding: 34px; color: var(--ui-color-ink); }

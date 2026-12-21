@@ -33,6 +33,10 @@ The wide toolbar entry opens the collection library; it is not an unimplemented 
 
 Sources and feedback remain in their existing document/chat contexts. No global sources index, feedback-history API, audit event feed, notifications, billing tier, demo video, global document search, page thumbnail endpoint, extra settings or answer-quality metric was invented. Upload percentages come only from browser upload progress events, with an indeterminate bar when total bytes are unavailable. HTTP acceptance is distinct from backend indexing readiness. [Full behavior and limitations](reel-ui.md).
 
+## Resilience, accessibility and discovery
+
+The workspace treats transport interruptions as recoverable states rather than dead ends: browser network failures map to actionable messages while request aborts stay silent; semantic indexing status, extracted-text inspection and pending-answer polling keep their errors local with retry controls and clear them on recovery; filtered conversation views name their collection and link back to all conversations; profile and mobile menus close on navigation, outside pointer input and Escape. Protected login return paths preserve `/chats` and collection query parameters. Collection detail pages use the collection name as the single `h1` with no skipped heading levels, creation tiles avoid conflicting accessible names, shared muted text meets WCAG AA contrast, and `index.html` includes a meta description with a served `robots.txt`. The fixture UI smokes retain regression checks for these behaviors, and Lighthouse on the main internal screens reports accessibility, best practices and SEO at 1.0.
+
 ## Artwork provenance
 
 The existing `frontend/public/images/knowledge-folder.png` is reused unchanged (1536 × 1024 RGBA, 1,590,124 bytes). It was generated earlier with the **imagegen skill / built-in image tool** in transparent-background mode. The old laptop hero, earlier fonts/licences and original auth artwork source are retained; existing work was not deleted.

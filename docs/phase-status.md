@@ -779,3 +779,31 @@ Actual logs, results, backup/preservation comparisons, final screenshots, build/
 ### Remaining user setup and limits
 
 Existing user collections have **not** been activated/reindexed: the available browser session requires login. Sign in, open the intended collection and click **Enable semantic search**; wait for **Semantic + keyword search active**. Documents need no re-upload. Configure `LLM_PROVIDER=openrouter`, `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` privately in `.env`, then recreate the backend using both env/Compose files as documented. Do not paste credentials in chat. Until configured, generated answers retain development/mock limitations even though semantic passage search is real. Live provider connectivity, grounded answer quality and live Ragas scoring remain unverified. Exact whole-book shortcut counts remain unimplemented: top-k retrieval cannot establish a complete-corpus total. Existing upload/parser/OCR limits remain. No new product phase is started.
+
+## Post-Phase 8: tester QA pass and resilience fixes — December 21, 2026
+
+A tester-first exploratory pass found no backend, citation, grounding, ownership, auth, upload-limit or API-contract regressions, then identified frontend interruption, recovery, navigation, accessibility, contrast and discovery issues. The follow-up developer changes are frontend-only plus browser regressions and documentation; `.env.semantic`, both Compose files, semantic search, self-hosted Plus Jakarta Sans and the medium type scale remain in place.
+
+### Tester results
+
+- **Backend verification:** `mvn -q verify` passed **233 tests** (129 unit/web + 104 integration; zero failures, errors or skips). Infrastructure (**5**), evaluation (**37**) and real local semantic-model (**6**) Python tests passed. Frontend production build passed.
+- **Live workflows:** Phase 2, 3 and 6 browser workflows, real semantic search, exact 30 MiB upload boundary and printed-English OCR all passed against the running Gemini-primary/Groq-fallback stack. Phase 4’s mock exact-answer assertion and `document_roundtrip_smoke.py`’s development-mode assertion differed under the live configured provider and remain environment mismatches, not app defects.
+- **Exploratory probe findings:** raw `Failed to fetch` messages on connection loss; profile and mobile menus left open after navigation/outside click/Escape; collection detail had no collection `h1`, invalid heading order and a pre-title `h2`; brand/create-tile accessible names did not match visible names; secondary muted text fell below WCAG AA contrast (including settings intro copy); semantic status errors remained visible after successful polling; extracted-text inspection errors polluted the page error and left a permanent loading state; filtered chat lists did not show collection context or a way back; answer-polling failures were swallowed; protected `/chats?collectionId=...` deep links lost the path/query after login; profile saved status stayed visible after editing; dashboard lacked discovery metadata and `/robots.txt`.
+
+### Developer fixes
+
+- Shared fetch transport converts browser network rejections into friendly `ApiError` messages while preserving abort behavior; upload XHR transport errors use the same actionable error type.
+- Semantic status, extracted-text inspection and pending chat answers keep errors local, clear them on recovery and offer explicit retry/refresh controls. Filtered conversations show the collection name and “Show all conversations”. Protected login returns preserve `/chats`, `/chats/:id` and query strings through a shared validated `safeReturnPath`.
+- Profile and mobile navigation disclosures close on route change, outside pointer input and Escape; menu summaries expose the user name plus an accessible “Open profile menu” label. Editing a display name clears stale saved/error status.
+- Collection detail uses the collection name as its single `h1`, a styled non-heading “Collection details” label before it and an `h2` chat prompt, removing the heading-level skip. Brand and create-tile accessible names no longer conflict with visible labels. Contrast values were darkened to WCAG AA, `index.html` gained a meta description and `robots.txt` is served.
+- Fixture regressions were added to `workspace_ui_smoke.py`, `auth_ui_smoke.py` and `phase2_smoke.py`; docs now record the 233-test count and current resilience/regression coverage.
+
+### Re-verification and cleanup
+
+- **Final bundle build and container recreate:** passed. `workspace_ui_smoke.py` (46 captures at five widths), `auth_ui_smoke.py` and `upload_motion_smoke.py` passed after the final changes.
+- **Live browser workflows on the final bundle:** Phase 2, Phase 3, Phase 6, semantic search, 30 MiB boundary and OCR passed; their synthetic accounts were removed in the guarded cleanup below.
+- **Lighthouse:** dashboard, collections, collection detail, conversations and settings each reached accessibility **1.0**, best-practices **1.0** and SEO **1.0** after the fixes; the logged-out login page also measured 1.0/1.0/1.0.
+- **Docker health:** backend, database, frontend and semantic containers are healthy; direct backend and frontend-proxied `/api/health` both report `status`, `database`, `vectorExtension` = `UP`.
+- **Cleanup:** a guarded transaction removed **35** exact `documind-*@example.com` synthetic accounts, **3** owned collections and **2** owned document rows, including the two QA probe accounts/collections. The existing owner account with its two collections and the pre-existing `qa.*@example.test` account (no collections) were not targeted. Remaining user-owned collections/documents are intact.
+
+Documented limits remain unchanged: no password reset or email verification, no automatic JWT key rotation, in-process document parsing without a whole-CPU deadline or malware scanner, and no guarantee of live-provider answer quality beyond the configured adapters. The frontend QA pass does not change backend APIs, citation validation, ownership checks, safety errors, upload limits, authentication or provider configuration.

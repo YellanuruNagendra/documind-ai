@@ -32,7 +32,7 @@ DOCUMENTS = [dict(id='ui-document', name='employee-handbook.pdf', mimeType='appl
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True, executable_path=os.environ.get('CHROME_PATH') or shutil.which('google-chrome') or shutil.which('chromium'), args=['--no-sandbox'])
     context = browser.new_context(reduced_motion='reduce')
-    state = dict(empty=False, error=False, chat_error=False, document_error=False, hold_question=False, retried=False)
+    state = dict(empty=False, error=False, chat_error=False, document_error=False, hold_question=False, retried=False, semantic_fail_once=False, chunk_fail_once=False, chat_pending=False, poll_fail=False)
     held_questions = []
     errors, csp, external = [], [], []
     context.on('request', lambda request: external.append(request.url) if request.url.startswith(('http:', 'https:')) and urlparse(request.url).netloc != urlparse(BASE).netloc else None)
@@ -44,8 +44,14 @@ with sync_playwright() as p:
             body = dict(headerName='X-CSRF-TOKEN', token='browser-fixture')
         elif path == '/api/auth/refresh':
             body = dict(accessToken='browser-fixture', expiresAt='2099-01-01T00:00:00Z', user=dict(id='ui-user', email='ui@example.test', displayName='Alex Morgan'))
+        elif path == '/api/auth/me' and route.request.method == 'PATCH':
+            body = dict(id='ui-user', email='ui@example.test', displayName=route.request.post_data_json['displayName'])
         elif path.endswith('/search/status'):
-            body = dict(configured=False,enabled=False,state='DISABLED',searchMode='LEGACY',indexedChunks=0,totalChunks=0,model=None,answerProvider='mock',developmentAnswers=True,error=None)
+            if state['semantic_fail_once']:
+                state['semantic_fail_once'] = False
+                status, body = 503, dict(message='Transient status outage.')
+            else:
+                body = dict(configured=False,enabled=False,state='DISABLED',searchMode='LEGACY',indexedChunks=0,totalChunks=0,model=None,answerProvider='mock',developmentAnswers=True,error=None)
         elif path == '/api/health':
             body = dict(status='UP', database='UP', vectorExtension='UP')
         elif path == '/api/collections' and state['error']:
@@ -66,6 +72,12 @@ with sync_playwright() as p:
             state['retried'] = True
             DOCUMENTS[0].update(status='READY', errorMessage=None, ocrPageCount=1)
             body = DOCUMENTS[0]
+        elif path == '/api/documents/ui-document/chunks':
+            if state['chunk_fail_once']:
+                state['chunk_fail_once'] = False
+                status, body = 503, dict(message='Transient inspector outage.')
+            else:
+                body = dict(items=[dict(id='ui-chunk-1', text=FACT, pageStart=2, pageEnd=2, tokenCount=9)], page=0, size=10, total=1)
         elif path.endswith('/questions'):
             if state['hold_question']:
                 held_questions.append(route)
@@ -79,7 +91,13 @@ with sync_playwright() as p:
         elif path == '/api/chats/ui-chat':
             body = SESSION
         elif path.endswith('/messages'):
-            body = dict(items=MESSAGES, nextBefore=None, hasMore=False)
+            if state['chat_pending'] and state['poll_fail']:
+                status, body = 503, dict(message='Connection interrupted while checking for the answer.')
+            else:
+                items = list(MESSAGES)
+                if state['chat_pending']:
+                    items[1] = dict(MESSAGES[1], status='PROCESSING', content='', answer=None)
+                body = dict(items=items, nextBefore=None, hasMore=False)
         elif '/pages/' in path:
             number = int(path.split('/pages/')[1].split('/')[0])
             if path.endswith('/image'):
@@ -113,7 +131,7 @@ with sync_playwright() as p:
         page.set_viewport_size(dict(width=width, height=height))
         for name, path, heading in [
             ('overview', '/', 'Your collections'), ('collections', '/collections', 'Your collections'),
-            ('collection', '/collections/ui-collection', 'Collection details'), ('conversations', '/chats', 'Conversations'),
+            ('collection', '/collections/ui-collection', COLLECTION['name']), ('conversations', '/chats', 'Conversations'),
             ('chat', '/chats/ui-chat', SESSION['title']), ('settings', '/settings', 'Profile settings'),
         ]:
             page.goto(BASE + path, wait_until='networkidle')
@@ -138,9 +156,9 @@ with sync_playwright() as p:
                     page.get_by_label('Toggle navigation', exact=True).click()
                     expect(page.get_by_role('navigation', name='Mobile navigation').get_by_role('link', name='Settings', exact=True)).to_be_visible()
                     page.get_by_label('Toggle navigation', exact=True).click()
-                page.get_by_label('Open profile menu', exact=True).click()
+                page.locator('.profile-dropdown > summary').click()
                 expect(page.locator('.profile-dropdown-panel').get_by_role('link', name='Profile settings', exact=True)).to_be_visible()
-                page.get_by_label('Open profile menu', exact=True).click()
+                page.locator('.profile-dropdown > summary').click()
                 primary = page.get_by_role('button', name='New collection', exact=True)
                 assert primary.get_attribute('data-variant') == 'primary'
                 assert primary.evaluate('(element)=>getComputedStyle(element).borderRadius') == '999px'
@@ -187,6 +205,87 @@ with sync_playwright() as p:
                 expect(page.get_by_label('Reason (optional)', exact=True)).to_be_visible()
                 fit()
                 page.screenshot(path=str(OUT / f'feedback-{width}.png'), full_page=True)
+
+    # Tester regressions: menu dismissal, heading/name semantics, transient recovery, filter visibility and profile status.
+    page.set_viewport_size(dict(width=1440, height=1000))
+    profile_summary = page.locator('.profile-dropdown > summary')
+    page.goto(BASE + '/', wait_until='networkidle')
+    profile_summary.click()
+    expect(page.locator('.profile-dropdown-panel')).to_be_visible()
+    page.locator('.profile-dropdown-panel').get_by_role('link', name='Profile settings', exact=True).click()
+    expect(page).to_have_url(BASE + '/settings')
+    assert page.locator('.profile-dropdown').evaluate('(el) => !el.open')
+    expect(page.get_by_role('heading', name='Profile settings', exact=True)).to_be_visible()
+    profile_summary.click()
+    page.mouse.click(5, 5)
+    assert page.locator('.profile-dropdown').evaluate('(el) => !el.open')
+    profile_summary.click()
+    page.keyboard.press('Escape')
+    assert page.locator('.profile-dropdown').evaluate('(el) => !el.open')
+    page.get_by_label('Display name', exact=True).fill('Alex Morgan QA')
+    page.get_by_role('button', name='Save changes', exact=True).click()
+    expect(page.get_by_role('status').filter(has_text='Profile updated.')).to_be_visible()
+    page.get_by_label('Display name', exact=True).fill('Alex Morgan QA 2')
+    expect(page.get_by_role('status').filter(has_text='Profile updated.')).to_have_count(0)
+    page.get_by_label('Display name', exact=True).fill('Alex Morgan')
+    page.get_by_role('button', name='Save changes', exact=True).click()
+    expect(page.get_by_role('status').filter(has_text='Profile updated.')).to_be_visible()
+
+    page.set_viewport_size(dict(width=390, height=844))
+    page.goto(BASE + '/', wait_until='networkidle')
+    page.get_by_label('Toggle navigation', exact=True).click()
+    expect(page.get_by_role('navigation', name='Mobile navigation')).to_be_visible()
+    page.get_by_role('navigation', name='Mobile navigation').get_by_role('link', name='Settings', exact=True).click()
+    expect(page).to_have_url(BASE + '/settings')
+    assert page.locator('.mobile-navigation').evaluate('(el) => !el.open')
+    page.get_by_label('Toggle navigation', exact=True).click()
+    page.locator('main').click(position=dict(x=2, y=2))
+    assert page.locator('.mobile-navigation').evaluate('(el) => !el.open')
+
+    page.set_viewport_size(dict(width=1440, height=1000))
+    page.goto(BASE + '/collections', wait_until='networkidle')
+    expect(page.locator('.sidebar .brand-brain')).to_have_accessible_name('DocuMind AI Private document intelligence home')
+    expect(page.locator('.collection-create-tile')).to_have_accessible_name('New collection A fresh space for your next idea Create another collection')
+    page.goto(BASE + '/collections/ui-collection', wait_until='networkidle')
+    expect(page.get_by_text('Collection details', exact=True)).to_be_visible()
+    expect(page.get_by_role('heading', name='People & policies', exact=True, level=1)).to_be_visible()
+    expect(page.locator('h1')).to_have_count(1)
+    levels = page.locator('main :is(h1, h2, h3, h4, h5, h6)').evaluate_all('(elements) => elements.filter((element) => element.getClientRects().length > 0).map((element) => Number(element.tagName[1]))')
+    assert levels and levels[0] == 1, levels
+    assert all(current <= previous + 1 for previous, current in zip(levels, levels[1:])), levels
+
+    state['semantic_fail_once'] = True
+    page.goto(BASE + '/collections/ui-collection', wait_until='domcontentloaded')
+    expect(page.locator('.semantic-panel [role="alert"]')).to_contain_text('Transient status outage.', timeout=5000)
+    expect(page.locator('.semantic-panel [role="alert"]')).to_have_count(0, timeout=12000)
+    expect(page.locator('.semantic-panel')).to_contain_text('Existing document search available')
+
+    state['chunk_fail_once'] = True
+    page.get_by_role('button', name='Inspect text', exact=True).click()
+    expect(page.locator('.text-inspector')).to_be_visible()
+    expect(page.locator('.text-inspector [role="alert"]')).to_contain_text('Transient inspector outage.')
+    expect(page.locator('.text-inspector')).not_to_contain_text('Loading extracted passages…')
+    page.get_by_role('button', name='Retry loading passages', exact=True).click()
+    expect(page.locator('.text-inspector article')).to_contain_text(FACT)
+    expect(page.locator('.text-inspector [role="alert"]')).to_have_count(0)
+    page.get_by_label('Close text inspection', exact=True).click()
+
+    page.goto(BASE + '/chats?collectionId=ui-collection', wait_until='networkidle')
+    expect(page.locator('.chat-filter-note')).to_contain_text('People & policies')
+    page.get_by_role('link', name='Show all conversations', exact=True).click()
+    expect(page).to_have_url(BASE + '/chats')
+    expect(page.locator('.chat-filter-note')).to_have_count(0)
+
+    state['chat_pending'] = True
+    page.goto(BASE + '/chats/ui-chat', wait_until='networkidle')
+    expect(page.get_by_role('status').filter(has_text='Reading your documents and checking sources…')).to_be_visible()
+    state['poll_fail'] = True
+    expect(page.locator('.chat-poll-note')).to_contain_text('Connection interrupted while checking for the answer.', timeout=6000)
+    state['chat_pending'] = False
+    state['poll_fail'] = False
+    page.get_by_role('button', name='Check now', exact=True).click()
+    expect(page.locator('.chat-poll-note')).to_have_count(0)
+    expect(page.locator('.message-assistant .message-content')).to_contain_text(ANSWER['answer'])
 
     # Legacy OCR_REQUIRED documents expose the same owner-only retry action.
     DOCUMENTS[0].update(status='OCR_REQUIRED', errorMessage='Enable OCR and retry ingestion.')
@@ -292,4 +391,4 @@ with sync_playwright() as p:
     assert not external, external
     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
     browser.close()
-    print('PASS: six workspace screens at five viewport sizes; 46 screenshots; shared brain brand/Plus Jakarta Sans/buttons/Lucide primitives, premium navy-sidebar/surface styling, uniform control icons, loading/keyboard/hover/reduced motion, art float/brand glow/card lift; collection dialogs, source navigation, feedback, empty/error/retry/answer/abstention states; dashboard totals/pagination/unavailable counts and working entry links; responsive workspace layout; no overflow, JS/CSP errors or persistent auth state. Browser fixture checks do not measure backend or AI quality.')
+    print('PASS: six workspace screens at five viewport sizes; 46 screenshots; shared brain brand/Plus Jakarta Sans/buttons/Lucide primitives, premium navy-sidebar/surface styling, uniform control icons, loading/keyboard/hover/reduced motion, art float/brand glow/card lift; collection dialogs, source navigation, feedback, empty/error/retry/answer/abstention states; dashboard totals/pagination/unavailable counts and working entry links; responsive workspace layout; menu dismissal, single collection h1, accessible brand/tile names, transient semantic-status/inspector recovery, filtered conversation context and chat polling interruption/recovery; no overflow, JS/CSP errors or persistent auth state. Browser fixture checks do not measure backend or AI quality.')

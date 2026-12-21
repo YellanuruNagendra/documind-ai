@@ -19,7 +19,7 @@
 .app h1 { color: var(--ui-color-ink); font-size: var(--ui-type-5xl); letter-spacing: -1px; line-height: 1.4; }
 .app .screen-eyebrow { display: flex; align-items: center; gap: 7px; color: var(--ui-color-muted); font-size: var(--ui-type-micro); font-weight: 750; letter-spacing: 1.6px; }
 .app .section-heading { gap: 14px; }
-.app .section-heading h2 { color: var(--ui-color-ink); font-size: var(--ui-type-lg); letter-spacing: -.4px; }
+.app .section-heading h2, .app .section-heading .section-heading-title { color: var(--ui-color-ink); font-size: var(--ui-type-lg); letter-spacing: -.4px; }
 .app .section-heading small { font-size: var(--ui-type-xs); color: var(--ui-color-muted); margin-top: 5px; }
 
 /* Floating navigation and toolbar, following the reference without adding inactive features. */
@@ -181,12 +181,12 @@
 .app .collection-identity { display: flex; align-items: flex-start; gap: 20px; padding: 27px; border: 1px solid var(--ui-color-border); background: linear-gradient(110deg,var(--ui-color-surface),var(--ui-color-surface)); border-radius: var(--ui-radius-lg); }
 .app .collection-identity-icon { display: grid; place-items: center; width: 67px; height: 67px; border-radius: var(--ui-radius-xl); background: linear-gradient(140deg,var(--ui-color-surface),var(--ui-color-surface)); color: var(--ui-color-muted); flex-shrink: 0; }
 .app .collection-identity > div:first-of-type { min-width: 0; flex: 1; }
-.app .collection-identity h2 { font-size: var(--ui-type-4xl); color: var(--ui-color-muted); margin: 8px 0; letter-spacing: -.6px; }
+.app .collection-identity h1 { font-size: var(--ui-type-4xl); color: var(--ui-color-muted); margin: 8px 0; letter-spacing: -.6px; }
 .app .collection-identity p { margin: 6px 0; }
 .app .collection-identity .muted { font-size: var(--ui-type-caption); }
 .app .collection-identity .collection-actions { margin-top: 0; justify-content: flex-end; gap: 9px; }
 .app .collection-chat-start { background: linear-gradient(110deg,var(--ui-color-surface),var(--ui-color-surface)); border-color: var(--ui-color-border); border-radius: var(--ui-radius-lg); padding: 23px; margin: 20px 0; gap: 13px; }
-.app .collection-chat-start h3 { font-size: var(--ui-type-body); color: var(--ui-color-muted); }
+.app .collection-chat-start h2 { font-size: var(--ui-type-body); color: var(--ui-color-muted); }
 .app .collection-chat-start p { font-size: var(--ui-type-xs); color: var(--ui-color-muted); line-height: 1.9; }
 .app .question-panel { border: 1px solid var(--ui-color-border); border-radius: var(--ui-radius-lg); background: var(--ui-color-surface); padding: 0 25px 25px; margin-top: 24px; overflow: hidden; }
 .app .question-panel .question-banner { margin: 0 -25px 18px; padding: 18px 24px; background: radial-gradient(ellipse at 100% 50%,var(--ui-color-glass),transparent 70%),linear-gradient(110deg,var(--ui-color-raised),var(--ui-color-raised)); }
@@ -462,7 +462,7 @@
   .app .collection-identity { padding: 22px 18px; gap: 15px; border-radius: var(--ui-radius-lg); }
   .app .collection-identity-icon { width: 52px; height: 54px; border-radius: var(--ui-radius-lg); }
   .app .collection-identity-icon svg { width: 28px; }
-  .app .collection-identity h2 { font-size: var(--ui-type-3xl); }
+  .app .collection-identity h1 { font-size: var(--ui-type-3xl); }
   .app .collection-identity .collection-actions { margin-left: 0; }
   .app .collection-chat-start { padding: 20px 18px; }
   .app .question-panel { padding: 0 18px 20px; }
@@ -552,7 +552,7 @@
 .app .profile-dropdown { position: relative; min-width: 0; }
 .app .profile-dropdown > summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; color: var(--ui-color-ink); font-size: 12px; }
 .app .profile-dropdown > summary::-webkit-details-marker { display: none; }
-.app .profile-dropdown > summary > span:not(.account-avatar) { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app .profile-dropdown > summary > span:not(.account-avatar):not(.sr-only) { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .app .account-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-size: 15px; font-weight: 700; }
 .app .profile-dropdown-panel { position: absolute; right: 0; top: 54px; z-index: 15; width: 240px; max-width: calc(100vw - 28px); padding: 19px; border: 1px solid var(--ui-color-border); border-radius: 16px; box-shadow: 0 12px 32px #375a8924; overflow-wrap: anywhere; }
 .app .profile-dropdown-panel strong { font-size: 14px; }
@@ -632,7 +632,7 @@
  .app .dashboard-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
  .app .dashboard-welcome p { font-size: 15px; }
  .app .dashboard-welcome .hero-description { font-size: 13px; }
- .app .profile-dropdown > summary > span:not(.account-avatar) { display: none; }
+ .app .profile-dropdown > summary > span:not(.account-avatar):not(.sr-only) { display: none; }
 }
 @media(max-width:700px) {
  .app .sidebar { padding: 18px; margin: 0; width: 100%; border-radius: 0; position: static; border-right: 0; border-bottom: 1px solid var(--ui-color-border); }
