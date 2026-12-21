@@ -1,6 +1,6 @@
 # Reference-based workspace redesign
 
-The latest Instagram reel defines the current visual treatment. Frosted blue-white surfaces, blue/violet gradient actions, the shared brain wordmark and local folder artwork now use one light palette. The existing horizontal statistics and paired content-panel layout remain. Every existing internal and authentication screen consumes the same tokens. See [the current reference theme](reference-theme.md) for scope, motion, local filters and exact verification commands.
+The December 2026 refresh defines the current visual treatment: a deep navy sidebar and dark hero, crisp white content surfaces, larger Plus Jakarta Sans typography, blue-violet gradient actions, the shared brain wordmark and local folder artwork. The existing horizontal statistics and paired content-panel layout remain. Every existing internal and authentication screen consumes the same tokens. See [the current reference theme](reference-theme.md) for scope, motion, local filters and exact verification commands.
 
 ## Screens and interaction boundary
 
@@ -8,7 +8,7 @@ The latest Instagram reel defines the current visual treatment. Frosted blue-whi
 - **Collection library/detail:** illustrated covers and create tile; a collection identity header with existing edit/delete actions; separate conversation, question, upload and source/document cards. Existing document/question sequence, forms, validation, uploads, downloads and deletion behavior are retained.
 - **Conversations/chat:** clearer icon/title composition, a two-column history list where space allows, message identities, source/feedback cards and the existing composer. All saved-chat, retry, history, citation and feedback handlers remain unchanged.
 - **Settings:** profile cover/avatar, personal-information form and privacy context card. Existing profile validation/API/save behavior remains unchanged.
-- **Source viewer/dialogs:** retain their existing pagination, downloads, focus/escape handling and source data; styling follows the same card, border, focus and typography system. Login/registration now share the frosted theme and brain brand while retaining their original form and authentication logic.
+- **Source viewer/dialogs:** retain their existing pagination, downloads, focus/escape handling and source data; styling follows the same card, border, focus and typography system. Login/registration share the 2026 navy-and-white theme and brain brand while retaining their original form and authentication logic.
 
 No notification, billing/upgrade, global document search, audit-feed or accuracy feature is invented to fill the reference. The toolbar links to the collection library and is not a fake search input. Existing navigation destinations and the disabled All documents control are retained. Sidebar promotion now describes the existing collection workflow rather than selling an unimplemented tier.
 
@@ -25,7 +25,7 @@ Counts and recent rows are a loaded view, not a live audit stream or transaction
 
 ## Asset provenance
 
-The earlier decorative hero is retained at `frontend/public/images/knowledge-hero.png` (1536 × 1024 RGBA, about 1.7 MB); the current reference uses `knowledge-folder.png` as described in the reference-theme guide. It is generated with the built-in **imagegen** skill/tool in transparent-background mode, then copied into this project. It is a static local asset; startup has no image-generation dependency or paid-service requirement. Internal screens now use the [shared Inter typography, button and Lucide system](design-system.md); authentication now also uses the shared Inter typography and frosted palette; its underlying validation/API behavior is unchanged. Category covers and icons remain code-native/Lucide.
+The earlier decorative hero is retained at `frontend/public/images/knowledge-hero.png` (1536 × 1024 RGBA, about 1.7 MB); the current reference uses `knowledge-folder.png` as described in the reference-theme guide. It is generated with the built-in **imagegen** skill/tool in transparent-background mode, then copied into this project. It is a static local asset; startup has no image-generation dependency or paid-service requirement. Internal screens use the [shared Plus Jakarta Sans typography, button and Lucide system](design-system.md); authentication shares the same typography and 2026 palette while its underlying validation/API behavior is unchanged. Category covers and icons remain code-native/Lucide.
 
 Final generation prompt (verbatim):
 

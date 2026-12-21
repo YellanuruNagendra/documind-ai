@@ -1,12 +1,13 @@
 # Shared DocuMind design system
 
-The latest Instagram upload reel reference supersedes the previous frosted blue-white palette. Every `.ui-root` surface—including login, registration, loading/error states and native dialogs—uses the same self-hosted Inter font, frosted blue-white palette, Lucide family and control primitives. [Current scope and screenshots](reference-theme.md) describe supported functionality and verification.
+The December 2026 visual refresh supersedes the earlier frosted palette. Every `.ui-root` surface—including login, registration, loading/error states and native dialogs—uses the same self-hosted Plus Jakarta Sans typography, deep navy sidebar, crisp white surfaces, blue-violet accents, Lucide family and control primitives. [Current scope and screenshots](reference-theme.md) describe supported functionality and verification.
 
 ## Ownership
 
 | File | Responsibility |
 | --- | --- |
-| `frontend/src/ui/theme.css` | Semantic colors, typography, dimensions, radii, shadows, motion; shared buttons, inputs, surfaces, selected/error/success/loading states |
+| `frontend/src/ui/theme.css` | Base semantic colors, typography, motion and shared button/field primitives |
+| `frontend/src/ui/redesign.css` | Current 2026 visual layer: Plus Jakarta Sans, larger type scale, navy sidebar, refreshed dashboard/auth/chat/upload/settings surfaces and responsive polish |
 | `ui/Button.tsx` | Native `Button` and router `LinkButton`; shared variants and sizes; forwarded props/refs/events without request logic |
 | `ui/icons.tsx`, `ui/IconSizeContext.ts` | One Lucide family, common stroke and optical scale, decorative accessibility defaults; automatic control icon sizing |
 | `ui/Brand.tsx` | Shared gradient vector brain and wordmark |
@@ -29,21 +30,21 @@ import { Upload, ArrowRight } from './ui/icons';
 
 Variants are `primary`, `secondary`, `danger`, `ghost`, `navigation` and `tile`. Sizes are `sm`, `md`, `lg` and `icon`. Primary actions use the central blue-to-violet gradient; secondary actions have translucent surfaces; destructive actions use red. Native buttons preserve implicit form behavior, so new callers should specify `type` explicitly. `loading` presents existing busy state, not requests or simulated progress.
 
-Standard controls have 44 px minimum height, large controls 50 px, compact controls 34 px and icon controls 36 px. Compact/icon controls become 44 px high on mobile. Optical icon sizes are 16/18/20 px inside controls and 16/20/28/48 px outside them, with 1.75 stroke and absolute-stroke scaling. Keep labels and focus indicators available; decorative icons are non-focusable.
+Standard controls have 44 px minimum height, large controls 54 px, compact controls 34 px and icon controls 36 px. Compact/icon controls become 44 px high on mobile. Optical icon sizes are 16/18/20 px inside controls and 16/20/28/48 px outside them, with 1.75 stroke and absolute-stroke scaling. Keep labels and focus indicators available; decorative icons are non-focusable.
 
-The palette uses mist `#eaf1fc`, white and pale-blue surfaces `#ffffff`/`#f0f5ff`, dark ink `#17243e`, muted slate `#52627f` and blue accent `#2857b6`. Success, warning and error have explicit semantic tokens. The document page canvas deliberately retains white paper. Font sizing ranges from caption text to distinct large headings; answers and extracted text use 15 px with generous line height.
+The palette uses a mist `#eaf1fc` page background, white cards, deep navy `#0b1328`–`#14234a` navigation, dark ink `#111827`, muted slate `#5c6880` and blue-violet accent `#3a5bd9`. Success, warning and error have explicit semantic tokens. The document page canvas deliberately retains white paper. Plus Jakarta Sans hierarchy ranges from 12 px captions to 54 px hero headings; body and form controls are 15–16 px, answers 17–18 px, and extracted text 15 px with generous line height.
 
 Artwork float, brand glow, one-time surface reveal, hover lift and button sheen are shared and gated by `prefers-reduced-motion`. Reduced motion suppresses animation/transforms while preserving a visible busy indicator. No new animation or UI library is installed.
 
 ## Local font and assets
 
-The existing unmodified Inter variable font is bundled at `frontend/src/assets/fonts/inter-variable.woff2` (352,240 bytes), with `frontend/public/fonts/Inter-OFL.txt`. Original sources: [Inter repository](https://github.com/rsms/inter), [font file](https://github.com/rsms/inter/blob/master/docs/font-files/InterVariable.woff2), [license](https://github.com/rsms/inter/blob/master/LICENSE.txt). Runtime makes no external font request. The selected PNG cannot identify an exact font file; Inter is the explicit implementation choice.
+The primary font is the self-hosted Plus Jakarta Sans variable Latin subset at `frontend/src/assets/fonts/plus-jakarta-sans-latin.woff2` (27,348 bytes), with its SIL OFL at `frontend/public/fonts/PlusJakartaSans-OFL.txt`. Original source: [Google Fonts / Plus Jakarta Sans](https://github.com/google/fonts/tree/main/ofl/plusjakartasans). Inter remains locally bundled at `frontend/src/assets/fonts/inter-variable.woff2` (352,240 bytes, `frontend/public/fonts/Inter-OFL.txt`) as the glyph fallback. Runtime makes no external font request.
 
 The existing local folder artwork is reused. Its provenance and original prompt are in [the reference-theme guide](reference-theme.md). No manifest/lockfile dependency was added or removed, and old user assets remain.
 
 ## Verification
 
-The responsive fixture check covers six internal screens at 320/390/768/1440/1920 px with source/dialog/feedback captures. It enforces shared controls/icons, local Inter, light background, reference composition, live navigation disclosures, current-page filters, modal bounds, loading/error/abstention, pagination/count semantics, motion preferences and no JavaScript/CSP errors or external assets. Authentication checks cover both forms and bootstrap/error screens at the same widths.
+The responsive fixture check covers six internal screens at 320/390/768/1440/1920 px with source/dialog/feedback captures. It enforces shared controls/icons, local Plus Jakarta Sans, light background, current workspace composition, live navigation disclosures, current-page filters, modal bounds, loading/error/abstention, pagination/count semantics, motion preferences and no JavaScript/CSP errors or external assets. Authentication checks cover both forms and bootstrap/error screens at the same widths.
 
 Real local Phase 2/3/4/6 browser regressions cover authentication/refresh, owner-scoped CRUD/profile, document ingestion/previews/downloads, questions/citations/abstention, saved chat/follow-ups, source navigation, feedback and deletion. The complete backend suite is run separately; fixture UI checks do not measure semantic model quality. [Exact commands](reference-theme.md#repeatable-verification) and [actual completed results](phase-status.md) are maintained alongside the implementation. Current private evidence is under ignored `infra/reports/reel-ui/`.
 

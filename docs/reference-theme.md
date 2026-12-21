@@ -1,6 +1,6 @@
-# Current reference theme: frosted DocuMind
+# Current visual theme: premium DocuMind workspace
 
-The December 14 Instagram reel reference supersedes the earlier dark palette. Every existing screen now shares frosted blue-white surfaces, dark slate text, blue/violet actions, pale lavender details and soft outlined cards. The existing dashboard composition remains. The implementation adapts the reference to real product capabilities; it is not a pixel-identical screenshot with placeholder data.
+The December 21, 2026 visual refresh supersedes the earlier frosted-only treatment. Every screen now shares a deep navy sidebar and dark accent hero, crisp white content surfaces, larger self-hosted Plus Jakarta Sans typography, restrained blue-violet actions, semantic status colors and generous spacing. The existing dashboard composition and real product capabilities remain. Earlier reference notes and phase history are preserved in `docs/phase-status.md`.
 
 ## Implemented screens
 
@@ -13,15 +13,15 @@ The December 14 Instagram reel reference supersedes the earlier dark palette. Ev
 | Sources | Modal document reader with real original/preview page labels, jump/previous/next, excerpt panel, white page canvas, text disclosure and download |
 | Feedback | Inline helpful/not-helpful selection, reason editor, saved state and existing update/removal controls |
 | Settings | Profile identity, existing personal-information form and privacy/security context |
-| Login, registration and system states | Frosted split-screen brand/artwork, shared fields/buttons, native validation, password visibility, loading and connection-error presentation |
+| Login, registration and system states | Deep navy story panel with artwork, crisp white form pane, shared fields/buttons, native validation, password visibility, loading and connection-error presentation |
 
 The mobile sidebar uses a native expandable navigation menu. The profile dropdown uses native disclosure, keeps real account details and links to existing settings. Both work without an additional UI dependency. All destinations and security boundaries remain.
 
 ## Shared implementation
 
-`frontend/src/ui/theme.css` owns semantic color, type, size, radius, shadow and motion tokens plus shared controls, fields, states and surfaces. `Button.tsx`/`LinkButton` retain native events, refs and form behavior. `icons.tsx` wraps Lucide with consistent sizing/stroke. `Brand.tsx` supplies the same vector brain mark and Inter wordmark throughout the application. `PageSearch.tsx` provides a labeled, reusable search field explicitly scoped to the loaded page. `CollectionVisual.tsx` supplies decorative Lucide covers chosen from collection names.
+`frontend/src/ui/theme.css` owns base semantic color, type, size, radius, shadow and motion tokens plus shared controls, fields, states and surfaces. `frontend/src/ui/redesign.css` is the current visual layer: self-hosted Plus Jakarta Sans, enlarged type scale, navy sidebar, refreshed dashboard/auth/chat/upload/settings surfaces and responsive polish. `Button.tsx`/`LinkButton` retain native events, refs and form behavior. `icons.tsx` wraps Lucide with consistent sizing/stroke. `Brand.tsx` supplies the same vector brain mark and wordmark throughout the application. `PageSearch.tsx` provides a labeled, reusable search field explicitly scoped to the loaded page. `CollectionVisual.tsx` supplies decorative Lucide covers chosen from collection names.
 
-`workspace.css` and `auth.css` own layout/art composition and consume shared tokens; the base stylesheet also consumes the frosted palette. This is one design system, not a theme library layered onto individual pages. Inter remains locally bundled with its existing OFL. No package, manifest, lockfile, remote font, runtime image generation or paid dependency was added.
+`workspace.css` and `auth.css` remain layout/art foundations, consumed by the current theme layer. Plus Jakarta Sans is locally bundled with its SIL OFL; Inter remains a local fallback. No package, manifest, lockfile, remote font, runtime image generation or paid dependency was added.
 
 Artwork gently floats, the brand softly glows, surfaces reveal once and buttons/cards respond to hover/press. All animation/transform effects honor `prefers-reduced-motion`; busy state remains visible with motion disabled. Mobile buttons have at least 44 px height, dialogs fit narrow viewports, and keyboard focus remains visible. Document page images retain their original white paper appearance.
 
@@ -35,7 +35,7 @@ Sources and feedback remain in their existing document/chat contexts. No global 
 
 ## Artwork provenance
 
-The existing `frontend/public/images/knowledge-folder.png` is reused without editing or regenerating it for this transformation (1536 × 1024 RGBA, 1,590,124 bytes). It was generated during the preceding reference work with the **imagegen skill / built-in image tool**, transparent-background mode, then copied into the project. Its original output was `/home/headrun/.codex/generated_images/01a2362d-31c9-7a80-8e33-eca73f75767f/exec-5ae6418e-b9e4-45ca-9522-ff16a3483082.png`. The old laptop hero, Manrope font and original auth artwork source are retained; existing work was not deleted.
+The existing `frontend/public/images/knowledge-folder.png` is reused unchanged (1536 × 1024 RGBA, 1,590,124 bytes). It was generated earlier with the **imagegen skill / built-in image tool** in transparent-background mode. The old laptop hero, earlier fonts/licences and original auth artwork source are retained; existing work was not deleted.
 
 Original folder prompt, verbatim:
 
@@ -50,12 +50,12 @@ mvn -B -f backend/pom.xml verify
 npm --prefix frontend run build
 docker compose --env-file .env -f infra/compose.yaml build frontend
 docker compose --env-file .env -f infra/compose.yaml up -d --no-deps frontend
-DOCUMIND_SCREENSHOT_DIR=infra/reports/reel-ui python3 infra/tests/workspace_ui_smoke.py
-DOCUMIND_SCREENSHOT_DIR=infra/reports/reel-ui python3 infra/tests/auth_ui_smoke.py
-DOCUMIND_SCREENSHOT_DIR=infra/reports/reel-ui python3 infra/tests/phase2_smoke.py
-DOCUMIND_SCREENSHOT_DIR=infra/reports/reel-ui python3 infra/tests/phase3_smoke.py
-DOCUMIND_SCREENSHOT_DIR=infra/reports/reel-ui python3 infra/tests/phase4_smoke.py
-DOCUMIND_SCREENSHOT_DIR=infra/reports/reel-ui python3 infra/tests/phase6_smoke.py
+DOCUMIND_SCREENSHOT_DIR=infra/reports/ui-refresh python3 infra/tests/workspace_ui_smoke.py
+DOCUMIND_SCREENSHOT_DIR=infra/reports/ui-refresh python3 infra/tests/auth_ui_smoke.py
+DOCUMIND_SCREENSHOT_DIR=infra/reports/ui-refresh python3 infra/tests/phase2_smoke.py
+DOCUMIND_SCREENSHOT_DIR=infra/reports/ui-refresh python3 infra/tests/phase3_smoke.py
+DOCUMIND_SCREENSHOT_DIR=infra/reports/ui-refresh python3 infra/tests/phase4_smoke.py
+DOCUMIND_SCREENSHOT_DIR=infra/reports/ui-refresh python3 infra/tests/phase6_smoke.py
 docker compose --env-file .env -f infra/compose.yaml ps
 curl --fail http://localhost:58080/api/health
 curl --fail http://localhost:5173/api/health
@@ -63,4 +63,4 @@ curl --fail http://localhost:5173/api/health
 
 Create the report directory first. Ports reflect this local stack. `CHROME_PATH`, `DOCUMIND_TEST_URL` and `DOCUMIND_SCREENSHOT_DIR` are optional browser overrides. Real workflow scripts create synthetic accounts and remove their collections; only exact known test accounts may be cleaned up after verifying they own no collections. Never run them against production.
 
-The presentation checks use browser API fixtures and produce desktop/mobile screenshots; their document content and answers are test data. Real workflow scripts exercise the local backend with the currently configured development models. Neither proves live-model semantic quality. Actual completed checks, preservation evidence, file list and remaining limits are recorded in [phase status](phase-status.md). Private logs/screenshots are under ignored `infra/reports/reel-ui/`.
+The presentation checks use browser API fixtures and produce desktop/mobile screenshots; their document content and answers are test data. Real workflow scripts exercise the local backend with the currently configured development models. Neither proves live-model semantic quality. Actual completed checks, preservation evidence, file list and remaining limits are recorded in [phase status](phase-status.md). Private logs/screenshots are under ignored `infra/reports/`.

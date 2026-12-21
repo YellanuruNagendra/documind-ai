@@ -36,7 +36,7 @@ export default function Dashboard({ health, onRecheck }: DashboardProps) {
   return <div className="dashboard-grid">
     <div className="dashboard-main">
     <section className="dashboard-welcome" aria-labelledby="dashboard-title">
-      <div className="dashboard-welcome-copy"><span className="screen-eyebrow"><Sparkles size={13}/>YOUR KNOWLEDGE, CONNECTED</span><h1 id="dashboard-title">Welcome back, {firstName}!</h1><p>Your AI-powered document assistant is ready.</p><p className="hero-description">Upload documents, ask questions, and find grounded answers with citations.</p><LinkButton variant="primary" size="md" to="/collections"><Upload size={16}/>Upload documents<ArrowRight size={16}/></LinkButton><small>PDF, DOCX & TXT · A workspace that’s yours.</small></div>
+      <div className="dashboard-welcome-copy"><span className="screen-eyebrow"><Sparkles size={13}/>PRIVATE DOCUMENT WORKSPACE</span><h1 id="dashboard-title">Welcome back, {firstName}</h1><p>Ask your documents. Get clear, grounded answers with sources.</p><p className="hero-description">Upload PDF, DOCX, or TXT files, then search or chat with your private knowledge base. Every answer stays traceable to the exact page.</p><LinkButton variant="primary" size="md" to="/collections"><Upload size={16}/>Upload documents<ArrowRight size={16}/></LinkButton><small>PDF, DOCX & TXT · Source-backed · Private by default</small></div>
       <div className="dashboard-hero-art" aria-hidden="true"><img src="/images/knowledge-folder.png" alt=""/></div>
     </section>
     <div className="dashboard-library"><CollectionsPanel overview onPage={setCollections}/></div>

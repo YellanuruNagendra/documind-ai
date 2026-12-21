@@ -98,8 +98,8 @@ with sync_playwright() as p:
 
     def fit():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), page.url
-        assert 'Inter' in page.locator('.app').evaluate('(element)=>getComputedStyle(element).fontFamily')
-        assert page.evaluate('document.fonts.check("14px Inter")')
+        assert 'Plus Jakarta Sans' in page.locator('.app').evaluate('(element)=>getComputedStyle(element).fontFamily')
+        assert page.evaluate('document.fonts.check("14px \'Plus Jakarta Sans\'")')
         assert page.locator('.app button:not(.ui-button)').count() == 0
         assert page.locator('.app svg:not(.ui-icon):not(.ui-illustration)').count() == 0
         expect(page.locator('.brand-brain')).to_be_visible()
@@ -292,4 +292,4 @@ with sync_playwright() as p:
     assert not external, external
     assert page.evaluate('localStorage.length === 0 && sessionStorage.length === 0')
     browser.close()
-    print('PASS: six workspace screens at five viewport sizes; 46 screenshots; shared brain brand/Inter/buttons/Lucide primitives, gradient/pill styling, uniform control icons, loading/keyboard/hover/reduced motion, art float/brand glow/card lift; collection dialogs, source navigation, feedback, empty/error/retry/answer/abstention states; dashboard totals/pagination/unavailable counts and working entry links; responsive frosted reference layout; no overflow, JS/CSP errors or persistent auth state. Browser fixture checks do not measure backend or AI quality.')
+    print('PASS: six workspace screens at five viewport sizes; 46 screenshots; shared brain brand/Plus Jakarta Sans/buttons/Lucide primitives, premium navy-sidebar/surface styling, uniform control icons, loading/keyboard/hover/reduced motion, art float/brand glow/card lift; collection dialogs, source navigation, feedback, empty/error/retry/answer/abstention states; dashboard totals/pagination/unavailable counts and working entry links; responsive workspace layout; no overflow, JS/CSP errors or persistent auth state. Browser fixture checks do not measure backend or AI quality.')

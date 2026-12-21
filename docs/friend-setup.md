@@ -4,7 +4,7 @@ Source snapshot packaged on December 18, 2026. Extract the ZIP first and open a 
 
 ## What is included
 
-- React/TypeScript UI with shared Inter typography, Lucide icons, responsive cards/buttons, animations and upload progress.
+- React/TypeScript UI with self-hosted Plus Jakarta Sans typography, Lucide icons, responsive cards/buttons, animations and upload progress.
 - Java 21/Spring Boot/Spring AI backend, authentication, private collections, PDF/DOCX/TXT ingestion, chat/history, feedback, source viewer, validated citations and insufficient-evidence abstention.
 - PostgreSQL/pgvector and Flyway migrations V1–V9; vector/BM25 hybrid retrieval with RRF and optional reranking.
 - 30 MiB uploads, bounded local Tesseract OCR and optional local semantic embeddings with safe per-collection reindexing.

@@ -22,7 +22,7 @@ with sync_playwright() as p:
             page.goto(BASE+'/'+mode,wait_until='networkidle');expect(page.locator('#auth-title')).to_be_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),(mode,width)
             assert page.locator('.auth-layout').evaluate('(element)=>getComputedStyle(element).animationName')=='none'
-            assert 'Inter' in page.locator('.auth-scene').evaluate('(element)=>getComputedStyle(element).fontFamily')
+            assert 'Plus Jakarta Sans' in page.locator('.auth-scene').evaluate('(element)=>getComputedStyle(element).fontFamily')
             expect(page.locator('.brand-brain')).to_be_visible()
             assert page.locator('.auth-scene button:not(.ui-button)').count()==0
             assert page.locator('.auth-hero-visual').evaluate('(image)=>image.complete && image.naturalWidth>0')
@@ -68,7 +68,7 @@ with sync_playwright() as p:
     page.reload(wait_until='domcontentloaded')
     expect(page.get_by_role('status')).to_contain_text('Opening your workspace…')
     expect(page.locator('.brand-brain')).to_be_visible()
-    assert 'Inter' in page.locator('.session-loading').evaluate('(element)=>getComputedStyle(element).fontFamily')
+    assert 'Plus Jakarta Sans' in page.locator('.session-loading').evaluate('(element)=>getComputedStyle(element).fontFamily')
     page.screenshot(path=str(OUT/'system-loading-390.png'),full_page=True)
     for attempt in range(100):
         if refresh_held:break
