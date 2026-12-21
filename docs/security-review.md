@@ -2,7 +2,7 @@
 
 The pre-hardening source-only review used the Codex Security security-scan skill against reachable application/configuration paths. It found one medium-severity authentication-throttling issue (CWE-307): public login/registration could do unlimited BCrypt work. CSRF did not stop a direct client obtaining its own token. The implementation now enforces atomic PostgreSQL attempt budgets and a bounded auth concurrency pool. Regression tests verify rejection before password work, concurrent exact counters, shared instance state, expiry and spoofed-forwarding resistance. The sealed scan describes the **old source**, not a post-change penetration-test certification.
 
-The local sealed artifacts are outside the repository under `/home/headrun/.codex/state/plugins/codex-security/scans/AI-RAG/unversioned_20261202T195428Z_16h_ptga/`. Its report/findings/threat model remain immutable. The parent performed this review without an independent reviewer. A scan-output integrity guard initially rejected a group-writable Codex settings ancestor; removing its group-write bit allowed the authorized scan to save/seal. No private `.env`/uploaded data was included in source scanning.
+The local sealed scan artifacts are kept outside the repository and are not published here. Its report/findings/threat model remain immutable. The parent performed this review without an independent reviewer. A scan-output integrity guard initially rejected a group-writable scan settings ancestor; removing its group-write bit allowed the authorized scan to save/seal. No private `.env`/uploaded data was included in source scanning.
 
 | Boundary | Implemented control | Verification / limit |
 | --- | --- | --- |

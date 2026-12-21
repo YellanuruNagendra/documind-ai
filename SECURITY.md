@@ -1,6 +1,6 @@
 # Security boundary
 
-DocuMind is a private, authenticated document workspace. Report a suspected issue privately to your deployment/repository maintainer with the affected route, prerequisites and synthetic reproduction. Do not include real document contents, credentials or access/refresh tokens in a public issue. This workspace has no configured public vulnerability-reporting address.
+DocuMind is a private, authenticated document workspace. Report a suspected issue privately to your deployment/repository maintainer with the affected route, prerequisites and synthetic reproduction. If this repository is hosted on GitHub, prefer its private vulnerability reporting feature over a public issue. Do not include real document contents, credentials or access/refresh tokens in any report.
 
 Owner predicates and composite database relationships protect collections, documents, chunks, chats and feedback. JWTs are session-bound; refresh rotation/replay revokes the session. Citations are constructed from current owned source metadata after validation. Uploaded text/history is untrusted model input; semantic grounding is fallible and does not constitute an authorization boundary.
 

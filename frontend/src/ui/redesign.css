@@ -467,7 +467,7 @@ body {
 .app.ui-root .library-heading-art { color: #4c68db; background: #edf2ff; border-radius: 18px; padding: 16px; }
 .app.ui-root .collection-panel > .section-heading { margin: 22px 0 18px; flex-wrap: wrap; }
 .app.ui-root .collection-panel > .section-heading :is(h2, .section-heading-title) { font-size: 26px; }
-.app.ui-root .section-heading .section-heading-title { font-size: 22px; font-weight: 750; letter-spacing: -.6px; color: #111827; line-height: 1.25; }
+.app.ui-root .section-heading .section-heading-title { display: block; font-size: 22px; font-weight: 750; letter-spacing: -.6px; color: #111827; line-height: 1.25; }
 .app.ui-root .page-search {
   margin: 0 0 20px;
   padding: 14px 16px;

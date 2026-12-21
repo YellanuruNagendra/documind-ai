@@ -9,9 +9,13 @@
 **/*.tsbuildinfo
 **/__pycache__/
 .venv/
-storage/
+/storage/
+/backend/storage/
 *.log
 .DS_Store
+.idea/
+.vscode/
+.pytest_cache/
 
 # Private local acceptance artifacts
 infra/reports/

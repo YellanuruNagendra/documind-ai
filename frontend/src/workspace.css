@@ -20,6 +20,7 @@
 .app .screen-eyebrow { display: flex; align-items: center; gap: 7px; color: var(--ui-color-muted); font-size: var(--ui-type-micro); font-weight: 750; letter-spacing: 1.6px; }
 .app .section-heading { gap: 14px; }
 .app .section-heading h2, .app .section-heading .section-heading-title { color: var(--ui-color-ink); font-size: var(--ui-type-lg); letter-spacing: -.4px; }
+.app .section-heading .section-heading-title { display: block; }
 .app .section-heading small { font-size: var(--ui-type-xs); color: var(--ui-color-muted); margin-top: 5px; }
 
 /* Floating navigation and toolbar, following the reference without adding inactive features. */

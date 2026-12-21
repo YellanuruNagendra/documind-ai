@@ -1,0 +1,26 @@
+package com.documind.storage;
+
+import java.nio.file.*;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.assertj.core.api.Assertions.*;
+
+class LocalDocumentStorageTest {
+    @TempDir Path root;
+    @Test void refusesLinkedSourceFiles() throws Exception {
+        var storage=new LocalDocumentStorage(root.toString());UUID id=UUID.randomUUID();storage.writeSource(id,new byte[]{1});
+        Path outside=Files.write(root.resolve("outside"),new byte[]{9});Path source=root.resolve(id.toString()).resolve("source");Files.delete(source);Files.createSymbolicLink(source,outside);
+        assertThatThrownBy(()->storage.readSource(id)).isInstanceOf(java.io.IOException.class);assertThat(Files.readAllBytes(outside)).containsExactly((byte)9);
+    }
+    @Test void refusesWritingThroughPreviewLinks() throws Exception {
+        var storage=new LocalDocumentStorage(root.toString());UUID id=UUID.randomUUID();storage.writeSource(id,new byte[]{1});
+        Path outside=Files.write(root.resolve("outside"),new byte[]{9});Files.createSymbolicLink(root.resolve(id.toString()).resolve("preview.pdf"),outside);
+        assertThatThrownBy(()->storage.writePreview(id,new byte[]{2})).isInstanceOf(java.io.IOException.class);assertThat(Files.readAllBytes(outside)).containsExactly((byte)9);
+    }
+    @Test void refusesLinkedDocumentDirectoriesAndRoundTripsPrivateOwnedFiles() throws Exception {
+        var storage=new LocalDocumentStorage(root.toString());UUID id=UUID.randomUUID();Path outside=Files.createDirectory(root.resolve("outside"));Files.createSymbolicLink(root.resolve(id.toString()),outside);
+        assertThatThrownBy(()->storage.writeSource(id,new byte[]{1})).isInstanceOf(java.io.IOException.class);
+        UUID valid=UUID.randomUUID();storage.writeSource(valid,new byte[]{1});storage.writePreview(valid,new byte[]{2});assertThat(storage.readSource(valid)).containsExactly((byte)1);assertThat(storage.readPreview(valid)).containsExactly((byte)2);storage.delete(valid);assertThat(root.resolve(valid.toString())).doesNotExist();
+    }
+}
