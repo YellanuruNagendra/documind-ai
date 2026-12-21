@@ -9,20 +9,20 @@
 /* DocuMind 2026 visual refresh: larger type, clearer hierarchy, calm surfaces and a premium navy sidebar. */
 :root {
   --ui-font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --ui-type-micro: 12px;
-  --ui-type-caption: 13px;
-  --ui-type-xs: 13px;
-  --ui-type-sm: 14px;
-  --ui-type-label: 15px;
-  --ui-type-body: 16px;
-  --ui-type-md: 17px;
-  --ui-type-lg: 21px;
-  --ui-type-xl: 24px;
-  --ui-type-2xl: 26px;
-  --ui-type-3xl: 29px;
-  --ui-type-4xl: 34px;
-  --ui-type-5xl: 40px;
-  --ui-type-hero: 54px;
+  --ui-type-micro: 11px;
+  --ui-type-caption: 12px;
+  --ui-type-xs: 12px;
+  --ui-type-sm: 13px;
+  --ui-type-label: 14px;
+  --ui-type-body: 15px;
+  --ui-type-md: 16px;
+  --ui-type-lg: 19px;
+  --ui-type-xl: 21px;
+  --ui-type-2xl: 23px;
+  --ui-type-3xl: 25px;
+  --ui-type-4xl: 29px;
+  --ui-type-5xl: 34px;
+  --ui-type-hero: 46px;
   --ui-color-bg: #eaf1fc;
   --ui-color-raised: #e5edfb;
   --ui-color-glass: #ffffffd9;
@@ -1097,4 +1097,183 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ui-root button, .ui-root a, .ui-root input, .ui-root textarea, .ui-root summary,
   .ui-root .collection-cards article, .ui-root .conversation-list > a { transition: none !important; }
+}
+
+/* Balanced medium typography pass: comfortable reading without oversized headings. */
+.ui-root :is(input, textarea, select) { font-size: 14px; }
+.ui-root .screen-eyebrow { font-size: 11px; }
+.ui-root .muted, .ui-root .document-help { font-size: 13px; }
+.ui-root .brain-wordmark { font-size: 20px; }
+.ui-root .brain-wordmark > span { font-size: 14px; }
+.ui-root .brain-wordmark > small { font-size: 10px; }
+.app.ui-root { font-size: 15px; }
+.app.ui-root .dashboard-nav, .app.ui-root .nav-item { font-size: 14px; }
+.app.ui-root .workspace-browse { font-size: 14px; }
+.app.ui-root .profile-dropdown > summary { font-size: 13px; }
+.app.ui-root .profile-dropdown-panel strong { font-size: 14px; }
+.app.ui-root .profile-dropdown-panel small, .app.ui-root .profile-dropdown-panel :is(a, span) { font-size: 12px; }
+.app.ui-root .screen-location { font-size: 12px; }
+.app.ui-root .section-heading h2 { font-size: 20px; }
+.app.ui-root .section-heading small { font-size: 13px; }
+.app.ui-root .sidebar-discover strong { font-size: 16px; }
+.app.ui-root .sidebar-discover p { font-size: 12px; }
+.app.ui-root .profile { font-size: 13px; }
+.app.ui-root .dashboard-welcome .screen-eyebrow { font-size: 10px; }
+.app.ui-root .dashboard-welcome h1 { font-size: clamp(32px, 3vw, 46px); }
+.app.ui-root .dashboard-welcome p { font-size: 16px; }
+.app.ui-root .dashboard-welcome .hero-description { font-size: 14px; }
+.app.ui-root .dashboard-welcome-copy > small { font-size: 11px; }
+.app.ui-root .dashboard-welcome .ui-button[data-variant=primary] { font-size: 14px; }
+.app.ui-root .summary-card strong { font-size: 28px; }
+.app.ui-root .summary-card .summary-word { font-size: 18px; }
+.app.ui-root .summary-card span:not(.summary-icon) { font-size: 13px; }
+.app.ui-root .summary-card small { font-size: 11px; }
+.app.ui-root .dashboard-collections .section-heading h2,
+.app.ui-root :is(.dashboard-recent, .dashboard-services) .section-heading h2,
+.app.ui-root .dashboard-ask h2 { font-size: 20px; }
+.app.ui-root .recent-conversations strong, .app.ui-root .service-line strong { font-size: 13px; }
+.app.ui-root .recent-conversations small, .app.ui-root .service-line small { font-size: 11px; }
+.app.ui-root .dashboard-ask p { font-size: 13px; }
+.app.ui-root .dashboard-question-link { font-size: 14px; }
+.app.ui-root .dashboard-question-notes { font-size: 11px; }
+.app.ui-root .dashboard-quiet h3 { font-size: 15px; }
+.app.ui-root .dashboard-quiet p { font-size: 12px; }
+.app.ui-root .library-heading h1 { font-size: clamp(30px, 2.8vw, 40px); }
+.app.ui-root .library-heading p { font-size: 15px; }
+.app.ui-root .collection-panel > .section-heading h2 { font-size: 23px; }
+.app.ui-root .page-search label { font-size: 12px; }
+.app.ui-root .page-search input { font-size: 14px; }
+.app.ui-root .page-search small { font-size: 11px; }
+.app.ui-root .collection-cards h3 { font-size: 18px; }
+.app.ui-root .collection-description { font-size: 14px; }
+.app.ui-root .collection-cards article small { font-size: 11px; }
+.app.ui-root .collection-create-tile strong { font-size: 16px; }
+.app.ui-root .collection-create-tile small { font-size: 13px; }
+.app.ui-root .empty-state h3, .app.ui-root .empty-state h2 { font-size: 21px; }
+.app.ui-root .empty-state p { font-size: 14px; }
+.app.ui-root .pagination { font-size: 12px; }
+.app.ui-root .back-link { font-size: 13px; }
+.app.ui-root .collection-identity h2 { font-size: 30px; }
+.app.ui-root .collection-identity .collection-description { font-size: 15px; }
+.app.ui-root .collection-identity .muted { font-size: 12px; }
+.app.ui-root .collection-chat-start h3 { font-size: 18px; }
+.app.ui-root .collection-chat-start p { font-size: 13px; }
+.app.ui-root .question-panel h2, .app.ui-root .document-panel h2 { font-size: 20px; }
+.app.ui-root .question-panel .document-help { font-size: 13px; }
+.app.ui-root .question-panel form label, .app.ui-root .semantic-panel .semantic-form label { font-size: 13px; }
+.app.ui-root .question-panel textarea, .app.ui-root .semantic-form input { font-size: 15px; }
+.app.ui-root .question-panel form > .primary { font-size: 14px; }
+.app.ui-root .answer-label { font-size: 13px; }
+.app.ui-root .answer-text { font-size: 16px; }
+.app.ui-root .answer-sources h3 { font-size: 15px; }
+.app.ui-root .answer-sources article > div { font-size: 13px; }
+.app.ui-root .answer-sources span { font-size: 11px; }
+.app.ui-root .answer-sources blockquote { font-size: 14px; }
+.app.ui-root .answer-provider, .app.ui-root .development-note { font-size: 12px; }
+.app.ui-root .document-panel .section-heading small { font-size: 13px; }
+.app.ui-root .semantic-results h3 { font-size: 18px; }
+.app.ui-root .status-filter { font-size: 12px; }
+.app.ui-root .document-title h3 { font-size: 15px; }
+.app.ui-root .document-title small { font-size: 12px; }
+.app.ui-root .document-status { font-size: 10px; }
+.app.ui-root .text-inspector h3 { font-size: 17px; }
+.app.ui-root .text-inspector article p { font-size: 14px; }
+.app.ui-root .text-inspector article small { font-size: 11px; }
+.ui-root .upload-eyebrow { font-size: 10px; }
+.ui-root .upload-private, .ui-root .upload-zone-caption, .ui-root .upload-file-types span { font-size: 10px; }
+.ui-root .upload-studio .upload-zone h3 { font-size: clamp(20px, 1.9vw, 25px); }
+.ui-root .upload-studio .upload-zone > p { font-size: 13px; }
+.ui-root .upload-studio .upload-zone > small { font-size: 11px; }
+.ui-root .upload-transfer-heading strong { font-size: 16px; }
+.ui-root .upload-transfer-heading small, .ui-root .transfer-file-detail > small, .ui-root .transfer-file-detail > p, .ui-root .upload-transfer-footer { font-size: 11px; }
+.ui-root .upload-welcome h4 { font-size: 17px; }
+.ui-root .upload-welcome p { font-size: 13px; }
+.ui-root .upload-welcome > span { font-size: 11px; }
+.ui-root .transfer-file-detail > strong { font-size: 13px; }
+.app.ui-root .conversation-heading h1 { font-size: clamp(27px, 2.6vw, 34px); }
+.app.ui-root .conversation-heading p { font-size: 14px; }
+.app.ui-root .chat-scope { font-size: 12px; }
+.app.ui-root .conversation-list h2 { font-size: 16px; }
+.app.ui-root .conversation-list p { font-size: 13px; }
+.app.ui-root .conversation-list small { font-size: 11px; }
+.app.ui-root .chat-empty h2 { font-size: 22px; }
+.app.ui-root .chat-empty p { font-size: 14px; }
+.app.ui-root .message-meta { font-size: 12px; }
+.app.ui-root .message-meta strong { font-size: 13px; }
+.app.ui-root .message-content { font-size: 15px; }
+.app.ui-root .chat-sources summary, .app.ui-root .chat-sources blockquote { font-size: 13px; }
+.app.ui-root .chat-sources summary span { font-size: 11px; }
+.app.ui-root .chat-composer label { font-size: 13px; }
+.app.ui-root .chat-composer textarea { font-size: 15px; }
+.app.ui-root .chat-composer small { font-size: 11px; }
+.app.ui-root .chat-composer .primary { font-size: 14px; }
+.app.ui-root .feedback-buttons, .app.ui-root .feedback-editor label { font-size: 12px; }
+.app.ui-root .source-viewer h2 { font-size: 22px; }
+.app.ui-root .source-viewer header p, .app.ui-root .source-navigation form, .app.ui-root .source-navigation label, .app.ui-root .source-page-text summary, .app.ui-root .source-page-text p { font-size: 13px; }
+.app.ui-root .viewer-citation strong { font-size: 12px; }
+.app.ui-root .viewer-citation p { font-size: 14px; }
+.app :is(.modal-backdrop dialog, .document-dialog) h2 { font-size: 21px; }
+.app :is(.modal-backdrop dialog, .document-dialog) p { font-size: 14px; }
+.app :is(.modal-backdrop dialog, .document-dialog) form label { font-size: 13px; }
+.app :is(.modal-backdrop dialog, .document-dialog) input, .app :is(.modal-backdrop dialog, .document-dialog) textarea { font-size: 14px; }
+.app.ui-root .internal-screen-header h1 { font-size: 34px; }
+.app.ui-root .internal-screen-header > p { font-size: 15px; }
+.app.ui-root .profile-cover h2 { font-size: 21px; }
+.app.ui-root .profile-cover p, .app.ui-root .settings-form-intro p, .app.ui-root .settings-notes > p { font-size: 13px; }
+.app.ui-root .settings-form-intro h3 { font-size: 17px; }
+.app.ui-root .profile-settings label > span, .app.ui-root .profile-settings label input { font-size: 14px; }
+.app.ui-root .settings-notes h2 { font-size: 20px; }
+.app.ui-root .settings-notes > div { font-size: 13px; }
+.app.ui-root .settings-notes > small { font-size: 12px; }
+.app.ui-root .status-bar > div { font-size: 12px; }
+.app.ui-root .status-detail, .app.ui-root .page-footnote { font-size: 11px; }
+.auth-page.auth-scene .auth-eyebrow, .auth-page.auth-scene .auth-form-kicker { font-size: 10px; }
+.auth-page.auth-scene .auth-story h2 { font-size: clamp(32px, 3vw, 44px); }
+.auth-page.auth-scene .auth-story-copy > p { font-size: 15px; }
+.auth-page.auth-scene .auth-evidence-badge { font-size: 12px; }
+.auth-page.auth-scene .auth-evidence-badge small, .auth-page.auth-scene .auth-file-types > span, .auth-page.auth-scene .auth-password-hint { font-size: 11px; }
+.auth-page.auth-scene .auth-story-footer, .auth-page.auth-scene .auth-form-footer, .auth-page.auth-scene .auth-page-footnote { font-size: 11px; }
+.auth-page.auth-scene .auth-form-content h1 { font-size: clamp(30px, 2.6vw, 36px); }
+.auth-page.auth-scene .auth-form-intro { font-size: 14px; }
+.auth-page.auth-scene .auth-field > label { font-size: 13px; }
+.auth-page.auth-scene .auth-input-wrap input { font-size: 15px; }
+.auth-page.auth-scene .auth-mode-switch { font-size: 13px; }
+.auth-page.auth-scene .auth-privacy-note { font-size: 12px; }
+.session-loading.ui-root > p { font-size: 13px; }
+@media (max-width: 1200px) {
+  .app.ui-root .summary-card strong { font-size: 25px; }
+}
+@media (max-width: 950px) {
+  .auth-page.auth-scene .auth-story h2 { font-size: 32px; }
+  .auth-page.auth-scene .auth-story-copy > p { font-size: 14px; }
+}
+@media (max-width: 700px) {
+  .app.ui-root .sidebar .brand .brain-wordmark { font-size: 19px; }
+  .app.ui-root .sidebar .brand .brain-wordmark > small { font-size: 10px; }
+  .app.ui-root .workspace-browse { font-size: 12px; }
+  .app.ui-root .dashboard-welcome h1 { font-size: 31px; }
+  .app.ui-root .dashboard-welcome p { font-size: 15px; }
+  .app.ui-root .dashboard-welcome .hero-description { font-size: 13px; }
+  .app.ui-root .dashboard-welcome .screen-eyebrow { font-size: 9px; }
+  .app.ui-root .summary-card strong { font-size: 24px; }
+  .app.ui-root .summary-card .summary-word { font-size: 16px; }
+  .app.ui-root .summary-card span:not(.summary-icon) { font-size: 12px; }
+  .app.ui-root .summary-card small { font-size: 10px; }
+  .app.ui-root .library-heading h1 { font-size: 30px; }
+  .app.ui-root .library-heading p { font-size: 14px; }
+  .app.ui-root .collection-identity h2 { font-size: 27px; }
+  .app.ui-root .answer-text { font-size: 15px; }
+  .app.ui-root .conversation-heading h1 { font-size: 26px; }
+  .app.ui-root .chat-composer textarea { font-size: 15px; }
+  .ui-root .upload-studio .upload-zone h3 { font-size: 22px; }
+  .ui-root .upload-studio .upload-zone > p { font-size: 13px; }
+  .ui-root .upload-transfer-heading strong { font-size: 15px; }
+  .auth-page.auth-scene .auth-story h2 { font-size: 27px; }
+  .auth-page.auth-scene .auth-form-content h1 { font-size: 28px; }
+  .auth-page.auth-scene .auth-eyebrow { font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .app.ui-root .dashboard-welcome h1 { font-size: 28px; }
+  .auth-page.auth-scene .auth-story h2 { font-size: 25px; }
+  .auth-page.auth-scene .auth-form-content h1 { font-size: 26px; }
 }

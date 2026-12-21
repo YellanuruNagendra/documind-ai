@@ -32,7 +32,7 @@ Variants are `primary`, `secondary`, `danger`, `ghost`, `navigation` and `tile`.
 
 Standard controls have 44 px minimum height, large controls 54 px, compact controls 34 px and icon controls 36 px. Compact/icon controls become 44 px high on mobile. Optical icon sizes are 16/18/20 px inside controls and 16/20/28/48 px outside them, with 1.75 stroke and absolute-stroke scaling. Keep labels and focus indicators available; decorative icons are non-focusable.
 
-The palette uses a mist `#eaf1fc` page background, white cards, deep navy `#0b1328`–`#14234a` navigation, dark ink `#111827`, muted slate `#5c6880` and blue-violet accent `#3a5bd9`. Success, warning and error have explicit semantic tokens. The document page canvas deliberately retains white paper. Plus Jakarta Sans hierarchy ranges from 12 px captions to 54 px hero headings; body and form controls are 15–16 px, answers 17–18 px, and extracted text 15 px with generous line height.
+The palette uses a mist `#eaf1fc` page background, white cards, deep navy `#0b1328`–`#14234a` navigation, dark ink `#111827`, muted slate `#5c6880` and blue-violet accent `#3a5bd9`. Success, warning and error have explicit semantic tokens. The document page canvas deliberately retains white paper. Plus Jakarta Sans uses a balanced medium hierarchy from 11 px captions to 46 px hero headings; body text is 15 px, form controls 14–15 px, answers 15–16 px, and extracted text 14–15 px with comfortable line height.
 
 Artwork float, brand glow, one-time surface reveal, hover lift and button sheen are shared and gated by `prefers-reduced-motion`. Reduced motion suppresses animation/transforms while preserving a visible busy indicator. No new animation or UI library is installed.
 
