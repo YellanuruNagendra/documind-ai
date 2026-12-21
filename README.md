@@ -73,10 +73,9 @@ The backend remains a modular monolith with explicit boundaries between controll
 
 Requirements: Docker Engine and Compose v2, plus network access for first image/dependency downloads. No paid services or provider API keys are required for the default local stack.
 
-```bash
-git clone <your-repository-url>
-cd <repository-directory>
+From the repository root:
 
+```bash
 # Creates .env with random local database/JWT secrets; refuses to overwrite existing files.
 python3 infra/init_env.py
 
@@ -164,9 +163,10 @@ npm --prefix frontend run build
 
 python3 -m unittest discover -s infra/tests -p 'test_*.py' -v
 
-python3 -m venv semantic/.venv
-semantic/.venv/bin/python -m pip install -r semantic/requirements.lock.txt
-(cd semantic && .venv/bin/python -m unittest discover -p 'test_*.py' -v)
+# Semantic service tests use the container's Python 3.12 environment:
+docker compose --env-file .env --env-file .env.semantic \
+  -f infra/compose.yaml -f infra/compose.semantic.yaml \
+  exec -T semantic python -m unittest test_server -v
 
 python3 -m venv evaluation/.venv
 evaluation/.venv/bin/python -m pip install -r evaluation/requirements-lock.txt
