@@ -48,8 +48,16 @@
   .landing-hero-shot { max-width: 640px; }
 }
 @media (max-width: 560px) {
-  .landing-header-actions .ui-button-ghost { display: none; }
+  .landing-header { flex-wrap: wrap; gap: 12px; padding: 12px 18px; }
+  .landing-header .brand { min-width: 0; }
+  .landing-header-actions { width: 100%; justify-content: space-between; gap: 12px; }
+  .landing-header-actions .ui-button[data-variant] { min-height: 44px; }
+  .landing-eyebrow { font-size: 10px; letter-spacing: .08em; }
+  .landing-hero-copy h1 { font-size: clamp(34px, 9.5vw, 48px); letter-spacing: -1px; }
   .landing-hero-copy p { font-size: 16.5px; }
+  .landing-cta-row { align-items: stretch; flex-direction: column; }
+  .landing-cta-row .ui-button { width: 100%; white-space: normal; }
+  .landing-section { scroll-margin-top: 145px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .landing * { animation: none !important; transition: none !important; }

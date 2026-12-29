@@ -995,7 +995,7 @@ body {
   .auth-page.auth-scene .auth-story { padding: 30px; }
 }
 @media (max-width: 950px) {
-  .app.ui-root .dashboard-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'stats' 'library' 'recent' 'ask' 'services'; }
+  .app.ui-root .dashboard-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hero' 'stats' 'storage' 'library' 'recent' 'ask' 'services'; }
   .app.ui-root .dashboard-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .app.ui-root .dashboard-welcome-copy { width: 68%; }
   .app.ui-root .dashboard-hero-art { width: 46%; opacity: .9; right: -20px; }
@@ -1023,10 +1023,12 @@ body {
   .app.ui-root .mobile-navigation nav a:hover { background: rgba(255, 255, 255, .09); color: #ffffff; }
   .app.ui-root .sidebar > nav, .app.ui-root .dashboard-nav, .app.ui-root .workspace-switch, .app.ui-root .nav-label, .app.ui-root .sidebar-bottom { display: none; }
   .app.ui-root .main-area { margin-left: 0; }
-  .app.ui-root .topbar { margin: 0 14px; padding: 13px 0; height: auto; gap: 10px; }
+  .app.ui-root .topbar { position: relative; margin: 0 14px; padding: 13px 0; height: auto; gap: 10px; }
   .app.ui-root .workspace-browse { min-height: 44px; padding: 10px 12px; font-size: 12px; border-radius: 12px; gap: 8px; }
   .app.ui-root .workspace-browse > svg:last-child { display: none; }
   .app.ui-root .profile-dropdown > summary { padding: 4px; min-height: 44px; }
+  .app.ui-root .profile-dropdown { position: static; }
+  .app.ui-root .profile-dropdown-panel { right: 0; top: calc(100% + 8px); }
   .app.ui-root .profile-dropdown > summary > span:not(.account-avatar):not(.sr-only) { display: none; }
   .app.ui-root .mobile-signout { display: none; }
   .app.ui-root main { padding: 0 14px 24px; }
@@ -1115,7 +1117,6 @@ body {
   .app.ui-root .summary-card { flex-wrap: wrap; }
   .app.ui-root .collection-header-actions { width: 100%; justify-content: flex-start; }
   .app.ui-root .workspace-browse > svg:first-child { display: none; }
-  .app.ui-root .profile-dropdown-panel { right: -36px; }
   .auth-page.auth-scene .auth-story { padding: 21px 18px 18px; }
   .auth-page.auth-scene .auth-story h2 { font-size: 27px; }
   .auth-page.auth-scene .auth-form-pane { padding: 27px 18px 20px; }
