@@ -1,0 +1,67 @@
+# Free backend; use a separate Neon Free PostgreSQL database with pgvector.
+# Provider and database secrets are entered privately in Render, never committed.
+services:
+  - type: web
+    name: documind-ai-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: codex/free-hosting
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
+      - key: PUBLIC_ORIGIN
+        value: https://documind-ai-topaz-three.vercel.app
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: DOCUMIND_EVALUATION_ENABLED
+        value: "false"
+      - key: DOCUMENT_STORAGE_PROVIDER
+        value: postgres
+      - key: DOCUMENT_STORAGE_MAX_BYTES
+        value: "209715200"
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx256m -XX:MaxDirectMemorySize=32m -XX:ReservedCodeCacheSize=48m -Xss512k
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+        value: "3"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+        value: "0"
+      - key: SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT
+        value: "20000"
+      - key: RAG_CONCURRENT_REQUESTS
+        value: "1"
+      - key: OCR_MAX_PIXELS
+        value: "2000000"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_FALLBACK_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        value: gemini
+      - key: EMBEDDING_BASE_URL
+        value: https://generativelanguage.googleapis.com
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
+      - key: EMBEDDING_API_KEY
+        sync: false
