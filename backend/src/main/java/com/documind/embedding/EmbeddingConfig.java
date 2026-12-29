@@ -59,9 +59,11 @@ public class EmbeddingConfig {
                 throw new NonTransientAiException("Embedding provider rejected the request ("+status+")");
             }
         };
+        var client=RestClient.builder().requestFactory(factory);
+        if(provider.equals("gemini"))client.requestInterceptor(new GeminiEmbeddingResponseInterceptor());
         var api=OpenAiApi.builder().baseUrl(baseUrl).apiKey(key)
                 .embeddingsPath(provider.equals("gemini")?"/v1beta/openai/embeddings":"/v1/embeddings").responseErrorHandler(errors)
-                .restClientBuilder(RestClient.builder().requestFactory(factory)).build();
+                .restClientBuilder(client).build();
         var retries=RetryTemplate.builder().maxAttempts(3).fixedBackoff(250)
                 .retryOn(TransientAiException.class).retryOn(org.springframework.web.client.ResourceAccessException.class).build();
         var options=OpenAiEmbeddingOptions.builder().model(model).dimensions(dimensions).build();
