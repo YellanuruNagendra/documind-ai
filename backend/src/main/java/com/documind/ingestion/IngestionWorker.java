@@ -89,6 +89,12 @@ public class IngestionWorker {
                 jdbc.update("UPDATE semantic_index_jobs SET status='QUEUED',generation=gen_random_uuid(),attempts=0,error_message=null,updated_at=now() WHERE collection_id=? AND enabled AND status='READY'",document.collectionId());
             });
         } catch(IngestionFailure exception) {repository.fail(job,exception.status(),exception.getMessage());}
+        catch(EmbeddingProviderUnavailableException exception) {
+            LOG.warn("Document ingestion failed for {} (embedding provider HTTP {})",document.id(),exception.status());
+            repository.fail(job,"FAILED",exception.status()==429
+                    ?"The AI embedding provider's rate limit or quota is exhausted after retries. Wait before retrying; if this continues, check the provider quota. Your uploaded file is saved."
+                    :"The AI embedding provider is temporarily unavailable after retries. Retry ingestion shortly. Your uploaded file is saved.");
+        }
         catch(Exception exception) {
             LOG.warn("Document ingestion failed for {} ({})",document.id(),exception.getClass().getSimpleName());
             repository.fail(job,"FAILED","Ingestion failed. The file may be malformed or the embedding/storage provider unavailable. Check configuration and retry.");
