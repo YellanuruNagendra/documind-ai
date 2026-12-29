@@ -6,6 +6,7 @@ import { api } from './api';
 import { useAuth } from './AuthContext';
 import CollectionsPanel, { type CollectionPage } from './CollectionsPanel';
 import type { ChatSession } from './chatTypes';
+import StorageMeter from './StorageMeter';
 
 interface DashboardProps { health: 'checking' | 'connected' | 'unavailable'; onRecheck: () => void }
 interface ChatPage { items: ChatSession[]; total: number }
@@ -39,6 +40,7 @@ export default function Dashboard({ health, onRecheck }: DashboardProps) {
       <div className="dashboard-welcome-copy"><span className="screen-eyebrow"><Sparkles size={13}/>PRIVATE DOCUMENT WORKSPACE</span><h1 id="dashboard-title">Welcome back, {firstName}</h1><p>Ask your documents. Get clear, grounded answers with sources.</p><p className="hero-description">Upload PDF, DOCX, or TXT files, then search or chat with your private knowledge base. Every answer stays traceable to the exact page.</p><LinkButton variant="primary" size="md" to="/collections"><Upload size={16}/>Upload documents<ArrowRight size={16}/></LinkButton><small>PDF, DOCX & TXT · Source-backed · Private by default</small></div>
       <div className="dashboard-hero-art" aria-hidden="true"><img src="/images/knowledge-folder.webp" alt=""/></div>
     </section>
+    <StorageMeter/>
     <div className="dashboard-library"><CollectionsPanel overview onPage={setCollections}/></div>
     <section className="dashboard-ask"><div className="dashboard-ask-heading"><Sparkles size={25}/><div><h2>Ask a Question</h2><p>Discover answers grounded in your documents, with sources you can inspect.</p></div></div><Link to="/collections" className="dashboard-question-link"><MessageSquare size={20}/><span>Choose a collection to ask your documents…</span><span className="dashboard-send"><ArrowRight size={19}/></span></Link><div className="dashboard-question-notes"><span><FileCheck2 size={13}/>Traceable sources</span><span><ShieldCheck size={13}/>Private collections</span><span>Built around your knowledge</span></div></section>
     </div>

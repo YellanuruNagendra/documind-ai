@@ -44,6 +44,13 @@ public class DocumentRepository {
     public long libraryCount(UUID owner,String query,StatusFilter filter) {
         return jdbc.queryForObject("SELECT count(*) "+LIBRARY_SCOPE,Long.class,owner,query,filter.name(),filter.name());
     }
+    public List<String> examplePassages(UUID owner,UUID collection) {
+        return jdbc.query("""
+                SELECT k.text FROM document_chunks k JOIN documents d ON d.id=k.document_id
+                WHERE k.owner_user_id=? AND k.collection_id=? AND d.status='READY'
+                ORDER BY d.created_at DESC,d.id,k.chunk_index LIMIT 200
+                """,(rs,row)->rs.getString(1),owner,collection);
+    }
     public boolean lockCollection(UUID owner,UUID collection) {
         return !jdbc.queryForList("SELECT id FROM knowledge_collections WHERE id=? AND owner_user_id=? AND NOT deleting FOR UPDATE",collection,owner).isEmpty();
     }

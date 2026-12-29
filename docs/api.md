@@ -45,6 +45,8 @@ All document APIs authenticate using a bearer JWT. Ownership is enforced for col
 | POST | /api/collections/{collection}/documents | Multipart `file`; 202 queued record |
 | GET | /api/collections/{collection}/documents | Paginated owned documents |
 | GET | /api/documents | All owned documents across collections; paginated filename search and status filter |
+| GET | /api/storage | Shared original/preview bytes, configured byte limit, and signed-in user's byte usage; unavailable counters are null for filesystem storage |
+| GET | /api/collections/{collection}/questions/examples | Up to four example questions derived from ready owned passages, with general prompts when headings are unavailable |
 | GET | /api/documents/{id} | Status and metadata |
 | GET | /api/documents/{id}/chunks | Ready document passages with page metadata; paginated |
 | GET | /api/documents/{id}/file | Authorized original download |

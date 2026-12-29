@@ -26,6 +26,10 @@ public class DocumentController {
     public Page list(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID collection,@RequestParam(defaultValue="0") @Min(0) int page,
                      @RequestParam(defaultValue="20") @Min(1) @Max(100) int size) {return documents.list(owner(jwt),collection,page,size);}
     @GetMapping("/api/documents/{id}") public View get(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID id) {return documents.get(owner(jwt),id);}
+    @GetMapping("/api/collections/{collection}/questions/examples")
+    public QuestionExamples examples(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID collection) {
+        return documents.examples(owner(jwt),collection);
+    }
     @GetMapping("/api/documents")
     public LibraryPage library(@AuthenticationPrincipal Jwt jwt,@RequestParam(defaultValue="") @Size(max=255) String q,
             @RequestParam(defaultValue="ALL") StatusFilter status,@RequestParam(defaultValue="0") @Min(0) int page,

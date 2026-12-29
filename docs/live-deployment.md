@@ -8,7 +8,7 @@ Production shape:
 | Backend API | Render web service (Docker, `backend/Dockerfile`) | Singapore, free | Sleeps when idle; kept warm by `.github/workflows/keep-warm.yml` |
 | Semantic search | Render web service (Docker, `semantic/Dockerfile`) | Singapore, free | CPU ONNX (`all-MiniLM-L6-v2`); sleeps when idle too |
 | Database | Neon PostgreSQL + pgvector | managed | Schema owned by Flyway migrations on backend startup |
-| Files | Neon PostgreSQL blobs (`PostgresDocumentStorage`, migrations V10/V11) | same Neon database | Durable on free plan within the `DOCUMENT_STORAGE_MAX_BYTES` budget (default 200 MB); local Compose uses filesystem storage instead |
+| Files | Neon PostgreSQL blobs (`PostgresDocumentStorage`, migrations V10/V11) | same Neon database | Durable on free plan within the configured 400 MiB `DOCUMENT_STORAGE_MAX_BYTES` budget; local Compose uses filesystem storage instead |
 
 `render.yaml` is a blueprint for fresh deployments. On the existing backend
 service, do **not** re-import it; create only the semantic service and add the
@@ -100,8 +100,11 @@ instance may need its wake-up minute).
 - **Sleep + uploads:** a first upload/question after sleep can wait for the
   backend (and, for semantic reindex, the semantic service) to wake.
 - **Storage budget:** uploaded files persist as blobs in Neon
-  (`document_blobs`, total capped by `DOCUMENT_STORAGE_MAX_BYTES`, default
-  200 MB). When the budget is full, uploads fail with a storage-capacity
+  (`document_blobs`, total capped by `DOCUMENT_STORAGE_MAX_BYTES`, configured
+  as 400 MiB on Render; adapter default 200 MiB). The Dashboard meter counts
+  originals and previews against this shared budget, with a warning at 80%.
+  This is separate from Neon's database-wide quota. When the file budget is full,
+  uploads fail with a storage-capacity
   message until documents are deleted. Staying within Neon's free database
   size is the operator's responsibility; move to object storage (S3/R2) and
   `DOCUMENT_STORAGE_PROVIDER=file` before inviting heavy real-world use.

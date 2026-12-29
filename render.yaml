@@ -41,7 +41,7 @@ services:
       - key: DOCUMENT_STORAGE_PROVIDER
         value: postgres
       - key: DOCUMENT_STORAGE_MAX_BYTES
-        value: "209715200"
+        value: "419430400"
       - key: DOCUMIND_DEMO_EMAIL
         value: demo@documind.demo
       - key: SEMANTIC_EMBEDDING_PROVIDER

@@ -11,7 +11,8 @@ Status: deployment configuration prepared; a running service is verified separat
 
 Render Free loses filesystem changes on sleep/redeploy and sleeps after inactivity.
 The new `DOCUMENT_STORAGE_PROVIDER=postgres` adapter stores originals/previews in
-PostgreSQL instead. It defaults to a shared 200 MiB byte budget, serialized across
+PostgreSQL instead. The adapter defaults to a shared 200 MiB byte budget; this
+project's Render blueprint configures 400 MiB. Quota decisions are serialized across
 instances; this leaves database space for vectors and metadata but does not remove
 the database provider's overall quota. This layout is intended for a small portfolio
 demo. It has cold starts and free-tier quotas, not an always-on availability promise.

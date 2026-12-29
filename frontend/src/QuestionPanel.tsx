@@ -11,10 +11,20 @@ export default function QuestionPanel({ collectionId }: { collectionId: string }
   const [question, setQuestion] = useState(''); const [answer, setAnswer] = useState<Answer | null>(null);
   const [source, setSource] = useState<SourceTarget | null>(null); const [busy, setBusy] = useState(false); const [error, setError] = useState('');
   const active = useRef<AbortController | null>(null);
+  const questionInput = useRef<HTMLTextAreaElement>(null);
+  const [examples, setExamples] = useState<string[]>([]); const [exampleRevision, setExampleRevision] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController(); setExamples([]);
+    api<{ questions: string[] }>(`/api/collections/${collectionId}/questions/examples`, { signal: controller.signal })
+      .then(value => { if (!controller.signal.aborted) setExamples(value.questions); })
+      .catch(() => { /* Asking remains available when suggestions cannot be loaded. */ });
+    return () => controller.abort();
+  }, [collectionId, exampleRevision]);
   useEffect(() => {
     const changed = (event: Event) => {
       if ((event as CustomEvent<{ collectionId: string }>).detail?.collectionId !== collectionId) return;
       active.current?.abort(); active.current = null; setAnswer(null); setError(''); setBusy(false);
+      setExampleRevision(value => value + 1);
     };
     window.addEventListener('documentschanged', changed);
     return () => { active.current?.abort(); window.removeEventListener('documentschanged', changed); };
@@ -44,7 +54,8 @@ export default function QuestionPanel({ collectionId }: { collectionId: string }
   }
   return <section className="question-panel" aria-labelledby="question-title"><div className="section-heading question-banner"><h2 id="question-title"><MessageSquare size={20}/>Ask this collection</h2><span className="pill">Sources included</span></div>
     <p className="document-help">Ask about your uploaded documents. Answers use document evidence and show supporting passages with sources. Each question is independent. Use Conversations to save questions and follow-ups.</p>
-    <form onSubmit={ask}><label htmlFor={"question-"+collectionId}>Question</label><textarea id={"question-"+collectionId} required maxLength={2000} rows={3} value={question} onChange={event => setQuestion(event.target.value)} placeholder="What would you like to find in these documents?" disabled={busy}/><Button variant="primary" size="md" disabled={busy || !question.trim()} loading={busy}><Send size={15}/>{busy ? 'Finding evidence…' : 'Ask question'}</Button></form>
+    <form onSubmit={ask}><label htmlFor={"question-"+collectionId}>Question</label><textarea ref={questionInput} id={"question-"+collectionId} required maxLength={2000} rows={3} value={question} onChange={event => setQuestion(event.target.value)} placeholder="What would you like to find in these documents?" disabled={busy}/><Button variant="primary" size="md" disabled={busy || !question.trim()} loading={busy}><Send size={15}/>{busy ? 'Finding evidence…' : 'Ask question'}</Button></form>
+    {examples.length > 0 && <div className="question-examples" role="group" aria-label="Example questions"><span>Try a question</span><div>{examples.map(example => <Button key={example} type="button" variant="secondary" size="sm" disabled={busy} onClick={() => { setQuestion(example); setAnswer(null); setError(''); questionInput.current?.focus(); }}>{example}</Button>)}</div><small>Choose an example to fill the box, then select Ask question.</small></div>}
     {busy && <p className="document-help" role="status">Searching your collection and checking sources…</p>}
     {error && <p className="form-error" role="alert">{error}</p>}
     {answer && <div className="grounded-answer" aria-label="Document answer"><div className="answer-label"><ShieldCheck size={16}/>{answer.status === 'ANSWERED' ? 'Answer from your documents' : 'Insufficient evidence'}</div><p className="answer-text">{answer.answer}</p>
