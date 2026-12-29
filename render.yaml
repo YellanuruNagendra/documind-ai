@@ -11,6 +11,7 @@ services:
     dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /api/health
     envVars:
+      - fromGroup: documind-ai-private
       - key: SPRING_PROFILES_ACTIVE
         value: production
       - key: PUBLIC_ORIGIN
@@ -35,26 +36,16 @@ services:
         value: "1"
       - key: OCR_MAX_PIXELS
         value: "2000000"
-      - key: DATABASE_URL
-        sync: false
-      - key: DATABASE_USERNAME
-        sync: false
-      - key: DATABASE_PASSWORD
-        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: LLM_PROVIDER
         value: gemini
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
-      - key: GEMINI_API_KEY
-        sync: false
       - key: LLM_FALLBACK_PROVIDER
         value: groq
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
-      - key: GROQ_API_KEY
-        sync: false
       - key: EMBEDDING_PROVIDER
         value: gemini
       - key: EMBEDDING_BASE_URL
@@ -63,5 +54,3 @@ services:
         value: gemini-embedding-001
       - key: EMBEDDING_DIMENSIONS
         value: "768"
-      - key: EMBEDDING_API_KEY
-        sync: false
