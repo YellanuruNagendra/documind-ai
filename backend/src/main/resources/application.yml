@@ -25,7 +25,7 @@ spring:
     clean-disabled: true
     validate-on-migrate: true
 server:
-  port: 8080
+  port: ${PORT:8080}
   forward-headers-strategy: none
   tomcat:
     connection-timeout: 10s
@@ -52,6 +52,8 @@ documind:
     concurrent-requests: ${AUTH_CONCURRENT_REQUESTS:4}
 
   documents:
+    storage-provider: ${DOCUMENT_STORAGE_PROVIDER:file}
+    storage-max-bytes: ${DOCUMENT_STORAGE_MAX_BYTES:209715200}
     storage-path: ${FILE_STORAGE_PATH:./storage/uploads}
     preview-font: ${PREVIEW_FONT_PATH:/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf}
   ocr:
