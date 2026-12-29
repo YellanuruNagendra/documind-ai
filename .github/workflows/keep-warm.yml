@@ -1,0 +1,27 @@
+name: Keep Render services warm
+
+# Render free web services sleep after ~15 minutes of inactivity and need
+# 30-60s to wake. Pinging both public health endpoints every 10 minutes
+# keeps the demo responsive. Notes:
+# - GitHub scheduled workflows can be delayed or dropped under load; this
+#   reduces (not eliminates) cold starts. A paid always-on plan removes them.
+# - After renaming the Vercel project, update the backend URL below.
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    name: Ping backend and semantic health
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Wake backend (via Vercel proxy)
+        run: curl -fsS --max-time 150 --retry 2 --retry-delay 5 https://documind-ai-topaz-three.vercel.app/api/health || true
+      - name: Wake semantic service
+        run: curl -fsS --max-time 150 --retry 2 --retry-delay 5 https://documind-semantic.onrender.com/health || true

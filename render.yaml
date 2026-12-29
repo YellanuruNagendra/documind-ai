@@ -1,0 +1,73 @@
+# Render blueprint for DocuMind AI (fresh deployments).
+#
+# Existing deployments: do NOT re-import the backend service from this file.
+# Create only the documind-semantic service (manually or from this blueprint section),
+# then add the SEMANTIC_* / DOCUMIND_DEMO_EMAIL variables listed in docs/live-deployment.md
+# to the existing backend service and redeploy it.
+services:
+  - type: web
+    name: documind-semantic
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./semantic/Dockerfile
+    dockerContext: ./semantic
+    healthCheckPath: /health
+    envVars:
+      - key: SEMANTIC_SERVICE_TOKEN
+        generateValue: true
+      - key: MODEL_DIR
+        value: /models
+  - type: web
+    name: documind-backend
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PUBLIC_ORIGIN
+        value: https://documind-ai.vercel.app
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: DOCUMIND_DEMO_EMAIL
+        value: demo@documind.demo
+      - key: SEMANTIC_EMBEDDING_PROVIDER
+        value: local
+      - key: SEMANTIC_EMBEDDING_BASE_URL
+        value: https://documind-semantic.onrender.com
+      - key: SEMANTIC_EMBEDDING_API_KEY
+        fromService:
+          name: documind-semantic
+          envVarKey: SEMANTIC_SERVICE_TOKEN
+      - key: LLM_PROVIDER
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        sync: false
+      - key: EMBEDDING_PROVIDER
+        sync: false
+      - key: EMBEDDING_API_KEY
+        sync: false
+      - key: EMBEDDING_MODEL
+        sync: false
+      - key: EMBEDDING_DIMENSIONS
+        sync: false

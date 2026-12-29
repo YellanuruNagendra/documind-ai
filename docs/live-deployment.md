@@ -1,0 +1,103 @@
+# Live deployment: Vercel + Render (free) + Neon
+
+Production shape:
+
+| Layer | Host | Region/plan | Notes |
+| --- | --- | --- | --- |
+| Frontend | Vercel | global edge | Vite build from `frontend/`, config in `frontend/vercel.json` |
+| Backend API | Render web service (Docker, `backend/Dockerfile`) | Singapore, free | Sleeps when idle; kept warm by `.github/workflows/keep-warm.yml` |
+| Semantic search | Render web service (Docker, `semantic/Dockerfile`) | Singapore, free | CPU ONNX (`all-MiniLM-L6-v2`); sleeps when idle too |
+| Database | Neon PostgreSQL + pgvector | managed | Schema owned by Flyway migrations on backend startup |
+| Files | Render ephemeral disk (`FILE_STORAGE_PATH`) | same service | **Not durable across redeploys/restarts on free plan — see limits below** |
+
+`render.yaml` is a blueprint for fresh deployments. On the existing backend
+service, do **not** re-import it; create only the semantic service and add the
+variables below.
+
+## One-time setup (account owner actions)
+
+### 1. Clean Vercel URL (free rename)
+
+1. Vercel dashboard → project → **Settings → General → Project Name** → rename to `documind-ai`.
+2. New URL becomes `https://documind-ai.vercel.app` (if the name is available). Verify `https://documind-ai.vercel.app/api/health`.
+3. Update these two hardcoded URLs in the repo and push:
+   - `frontend/index.html` (`og:url`, `og:image`, `twitter:image`)
+   - `.github/workflows/keep-warm.yml` (backend ping URL)
+4. On Render backend service set `PUBLIC_ORIGIN=https://documind-ai.vercel.app` and redeploy.
+
+### 2. Semantic service on Render
+
+1. Render dashboard → **New → Web Service** → connect this repository, branch `main`.
+2. Runtime **Docker**, Docker context `./semantic`, Dockerfile path `./semantic/Dockerfile`, region **Singapore**, plan **Free**.
+3. Environment variables:
+   - `SEMANTIC_SERVICE_TOKEN` = a generated secret of at least 32 characters (example: `python3 -c "import secrets; print(secrets.token_urlsafe(48))"`)
+   - `MODEL_DIR` = `/models`
+4. Deploy. The build downloads checksum-verified model files (several minutes).
+   Health check path is `/health`.
+
+### 3. Backend environment additions (Render)
+
+Add/update these variables on the existing backend service, then redeploy:
+
+| Variable | Value |
+| --- | --- |
+| `SEMANTIC_EMBEDDING_PROVIDER` | `local` |
+| `SEMANTIC_EMBEDDING_BASE_URL` | `https://documind-semantic.onrender.com` |
+| `SEMANTIC_EMBEDDING_API_KEY` | same secret as the semantic service's `SEMANTIC_SERVICE_TOKEN` |
+| `DOCUMIND_DEMO_EMAIL` | `demo@documind.demo` |
+| `PUBLIC_ORIGIN` | your final Vercel URL (see step 1) |
+| `AUTH_COOKIE_SECURE` | `true` |
+
+The backend binds to Render's `PORT` automatically. Leave existing database,
+JWT and provider variables unchanged.
+
+### 4. Seed the read-only demo workspace
+
+From a local checkout of this repository (the backend may take 30–60 seconds
+to wake on the first request — keep the command running):
+
+```bash
+DEMO_PASSWORD='<choose-a-strong-seed-password>' \
+python3 infra/seed_demo.py --base-url https://documind-ai.vercel.app
+```
+
+This registers/logs in the demo user, creates the **Demo Workspace**
+collection, uploads and indexes the sample document, and seeds a saved
+conversation. The script is idempotent — re-running reuses existing records.
+Afterwards, visitors can click **Explore read-only demo** on the home page.
+The backend enforces read-only access server-side for the demo identity
+(stateless questions/search still work; uploads, chats, feedback and profile
+changes return `403 DEMO_READONLY`).
+
+### 5. Verify
+
+```bash
+curl --fail https://documind-ai.vercel.app/api/health
+curl --fail https://documind-semantic.onrender.com/health
+curl --fail https://documind-ai.vercel.app/favicon.ico -o /dev/null -w '%{content_type}\n'
+curl --fail https://documind-ai.vercel.app/
+```
+
+Then open the site: landing page renders with screenshots, **Explore demo**
+opens the seeded workspace, and asking the seeded questions returns cited
+answers. On the collection page, **Enable semantic search** should now be
+available (first enable reindexes in the background; the free semantic
+instance may need its wake-up minute).
+
+## Known free-plan limits
+
+- **Sleep:** both Render free services sleep after inactivity. The keep-warm
+  workflow pings every 10 minutes (GitHub schedules can be delayed), so cold
+  starts are rare but still possible. A paid always-on plan removes them.
+- **Sleep + uploads:** a first upload/question after sleep can wait for the
+  backend (and, for semantic reindex, the semantic service) to wake.
+- **Ephemeral files:** documents stored on the Render free filesystem can be
+  lost on redeploy/restart. For durable user files, move
+  `FILE_STORAGE_PATH` to object storage (S3/R2) before inviting real users;
+  database/vector data in Neon is unaffected.
+- **Demo quota:** anyone can open stateless questions as the shared demo
+  user. Provider quota/rate limits apply to the demo identity; monitor your
+  LLM provider usage after publishing the demo link.
+- **Page images:** first view of a PDF page renders on the backend CPU
+  (slow on free instances); afterwards the rendered page is cached on disk
+  and served with private cache headers.
