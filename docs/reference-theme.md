@@ -39,7 +39,7 @@ The workspace treats transport interruptions as recoverable states rather than d
 
 ## Artwork provenance
 
-The existing `frontend/public/images/knowledge-folder.png` is reused unchanged (1536 × 1024 RGBA, 1,590,124 bytes). It was generated earlier with the **imagegen skill / built-in image tool** in transparent-background mode. The old laptop hero, earlier fonts/licences and original auth artwork source are retained; existing work was not deleted.
+The dashboard/auth hero artwork (generated earlier with the **imagegen skill / built-in image tool** in transparent-background mode; original 1536 × 1024 RGBA, 1,590,124 bytes) is now served as `frontend/public/images/knowledge-folder.webp` (~121 KB, visually equivalent) to keep the login page fast; the lossless PNG originals were removed from the deployed bundle. Earlier fonts/licences and original auth artwork source are otherwise retained.
 
 Original folder prompt, verbatim:
 

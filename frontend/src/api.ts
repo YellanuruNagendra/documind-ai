@@ -88,6 +88,11 @@ export async function authenticate(mode: 'login' | 'register', input: object) {
   const value = await request<Session>(`/api/auth/${mode}`, { method: 'POST', body: JSON.stringify(input) });
   setSession(value);
 }
+/** Sign in to the seeded read-only demo workspace (see docs/live-deployment.md). */
+export async function demoAuthenticate() {
+  const value = await request<Session>('/api/auth/demo-login', { method: 'POST' });
+  setSession(value);
+}
 export async function logout() {
   await request<void>('/api/auth/logout', { method: 'POST' });
   setSession(null);

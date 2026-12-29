@@ -39,7 +39,7 @@ export default function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           <p>Upload your files, ask questions in plain language, and see the exact sources behind every answer.</p>
         </div>
         <div className="auth-artwork">
-          <img className="auth-hero-visual" src="/images/knowledge-folder.png" alt="" aria-hidden="true"/>
+          <img className="auth-hero-visual" src="/images/knowledge-folder.webp" alt="" aria-hidden="true"/>
           <div className="auth-evidence-badge"><span><FileCheck2 size={19}/></span><div>Answers with a source.<small>Every claim traceable to your files.</small></div><Check size={16}/></div>
         </div>
         <div className="auth-story-footer"><span className="auth-file-types"><span>PDF</span><span>DOCX</span><span>TXT</span></span><span>Private workspace · Source-backed answers</span></div>
