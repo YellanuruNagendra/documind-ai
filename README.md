@@ -8,7 +8,7 @@ The default Docker setup runs locally with deterministic mock AI adapters and ne
 
 ## Live demo
 
-**https://documind-ai-topaz-three.vercel.app** — frontend on Vercel, backend and semantic search on Render (Singapore, free plan), database on Neon. Open the home page and click **Explore read-only demo** to browse a seeded sample workspace without registering; create a free account to upload your own documents. Deployment and seeding steps: [docs/live-deployment.md](docs/live-deployment.md).
+**https://documind-ai-nagendra.vercel.app** — frontend on Vercel, backend and semantic search on Render (Singapore, free plan), database on Neon. Open the home page and click **Explore read-only demo** to browse a seeded sample workspace without registering; create a free account to upload your own documents. Deployment and seeding steps: [docs/live-deployment.md](docs/live-deployment.md).
 
 ![DocuMind AI workspace dashboard](docs/screenshots/workspace-dashboard.webp)
 

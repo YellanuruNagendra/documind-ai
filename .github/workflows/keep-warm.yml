@@ -22,6 +22,6 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Wake backend (via Vercel proxy)
-        run: curl -fsS --max-time 150 --retry 2 --retry-delay 5 https://documind-ai-topaz-three.vercel.app/api/health || true
+        run: curl -fsS --max-time 150 --retry 2 --retry-delay 5 https://documind-ai-nagendra.vercel.app/api/health || true
       - name: Wake semantic service
         run: curl -fsS --max-time 150 --retry 2 --retry-delay 5 https://documind-semantic.onrender.com/health || true

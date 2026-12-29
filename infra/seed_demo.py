@@ -202,7 +202,7 @@ class DemoClient:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base-url", default=os.environ.get("DEMO_BASE_URL", "https://documind-ai-topaz-three.vercel.app"))
+    parser.add_argument("--base-url", default=os.environ.get("DEMO_BASE_URL", "https://documind-ai-nagendra.vercel.app"))
     parser.add_argument("--email", default=os.environ.get("DEMO_EMAIL", "demo@documind.demo"))
     parser.add_argument("--password", default=os.environ.get("DEMO_PASSWORD", ""))
     parser.add_argument("--display-name", default="DocuMind Demo")

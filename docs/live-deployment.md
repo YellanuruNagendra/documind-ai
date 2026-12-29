@@ -16,14 +16,17 @@ variables below.
 
 ## One-time setup (account owner actions)
 
-### 1. Clean Vercel URL (free rename)
+### 1. Clean Vercel URL (free rename) — done
 
-1. Vercel dashboard → project → **Settings → General → Project Name** → rename to `documind-ai`.
-2. New URL becomes `https://documind-ai.vercel.app` (if the name is available). Verify `https://documind-ai.vercel.app/api/health`.
-3. Update these two hardcoded URLs in the repo and push:
-   - `frontend/index.html` (`og:url`, `og:image`, `twitter:image`)
-   - `.github/workflows/keep-warm.yml` (backend ping URL)
-4. On Render backend service set `PUBLIC_ORIGIN=https://documind-ai.vercel.app` and redeploy.
+The project is named `documind-ai`, but `documind-ai.vercel.app` belongs to
+another Vercel team, so the project was renamed to `documind-ai-nagendra`.
+Production URL: `https://documind-ai-nagendra.vercel.app` (verified: landing
+page, `/api/health` and favicon all serve correctly). Code copies of this URL
+(`frontend/index.html` OG tags, `.github/workflows/keep-warm.yml`, `render.yaml`,
+`README.md`, `infra/seed_demo.py` default) were updated to match.
+
+Remaining owner action: on the Render backend service set
+`PUBLIC_ORIGIN=https://documind-ai-nagendra.vercel.app` and redeploy.
 
 ### 2. Semantic service on Render
 
@@ -59,7 +62,7 @@ to wake on the first request — keep the command running):
 
 ```bash
 DEMO_PASSWORD='<choose-a-strong-seed-password>' \
-python3 infra/seed_demo.py --base-url https://documind-ai.vercel.app
+python3 infra/seed_demo.py --base-url https://documind-ai-nagendra.vercel.app
 ```
 
 This registers/logs in the demo user, creates the **Demo Workspace**
@@ -77,10 +80,10 @@ search is configured.
 ### 5. Verify
 
 ```bash
-curl --fail https://documind-ai.vercel.app/api/health
+curl --fail https://documind-ai-nagendra.vercel.app/api/health
 curl --fail https://documind-semantic.onrender.com/health
-curl --fail https://documind-ai.vercel.app/favicon.ico -o /dev/null -w '%{content_type}\n'
-curl --fail https://documind-ai.vercel.app/
+curl --fail https://documind-ai-nagendra.vercel.app/favicon.ico -o /dev/null -w '%{content_type}\n'
+curl --fail https://documind-ai-nagendra.vercel.app/
 ```
 
 Then open the site: landing page renders with screenshots, **Explore demo**

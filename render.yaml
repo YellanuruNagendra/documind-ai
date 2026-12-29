@@ -33,7 +33,7 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: production
       - key: PUBLIC_ORIGIN
-        value: https://documind-ai-topaz-three.vercel.app
+        value: https://documind-ai-nagendra.vercel.app
       - key: AUTH_COOKIE_SECURE
         value: "true"
       - key: DOCUMIND_EVALUATION_ENABLED
