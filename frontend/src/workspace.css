@@ -696,3 +696,8 @@
 .ui-root .semantic-panel .section-heading > div { min-width: 0; }
 .ui-root .semantic-panel .collection-actions { flex-wrap: wrap; }
 .ui-root .semantic-results blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.app .workspace-switch:hover { background: var(--ui-color-raised); }
+.app .document-collection-link { display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.app .library-document-name { font-size: 15px; margin: 0; overflow-wrap: anywhere; }
+.app .all-documents .document-filters { margin-bottom: 20px; }

@@ -44,12 +44,15 @@ All document APIs authenticate using a bearer JWT. Ownership is enforced for col
 | --- | --- | --- |
 | POST | /api/collections/{collection}/documents | Multipart `file`; 202 queued record |
 | GET | /api/collections/{collection}/documents | Paginated owned documents |
+| GET | /api/documents | All owned documents across collections; paginated filename search and status filter |
 | GET | /api/documents/{id} | Status and metadata |
 | GET | /api/documents/{id}/chunks | Ready document passages with page metadata; paginated |
 | GET | /api/documents/{id}/file | Authorized original download |
 | GET | /api/documents/{id}/file?preview=true | Ready original PDF or generated PDF text preview |
 | POST | /api/documents/{id}/retry | Retry FAILED ingestion; 202 |
 | DELETE | /api/documents/{id} | Remove source, preview, chunks/vectors; 204 |
+
+The cross-collection `/api/documents` list accepts `q` (trimmed, case-insensitive literal filename substring, max 255 characters), `status` (`ALL`, `QUEUED`, `PROCESSING`, `READY`, `FAILED`, `OCR_REQUIRED`, `DELETING`), and `page`/`size`. Search and status filters apply before pagination and to `total`. Items contain `{document, collectionName}`; `document` is the usual metadata record. Deleting collections and other users' documents are excluded.
 
 Lists use the existing zero-based page/size conventions (size 1–100, default 20). Documents return `id`, `collectionId`, `name`, `mimeType`, `size`, `status`, `pageKind`, `pageCount`, `chunkCount`, `embeddingProvider`, `embeddingModel`, `embeddingDimensions`, `errorMessage`, and `createdAt`. Values not yet known are null; they are never fabricated. Chunk pages contain `id`, `documentId`, `collectionId`, `text`, `pageStart`, `pageEnd`, and `tokenCount`; they are inspection results, not answer citations or relevance scores.
 

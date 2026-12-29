@@ -26,6 +26,12 @@ public class DocumentController {
     public Page list(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID collection,@RequestParam(defaultValue="0") @Min(0) int page,
                      @RequestParam(defaultValue="20") @Min(1) @Max(100) int size) {return documents.list(owner(jwt),collection,page,size);}
     @GetMapping("/api/documents/{id}") public View get(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID id) {return documents.get(owner(jwt),id);}
+    @GetMapping("/api/documents")
+    public LibraryPage library(@AuthenticationPrincipal Jwt jwt,@RequestParam(defaultValue="") @Size(max=255) String q,
+            @RequestParam(defaultValue="ALL") StatusFilter status,@RequestParam(defaultValue="0") @Min(0) int page,
+            @RequestParam(defaultValue="20") @Min(1) @Max(100) int size) {
+        return documents.library(owner(jwt),q.strip(),status,page,size);
+    }
     @DeleteMapping("/api/documents/{id}") @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@AuthenticationPrincipal Jwt jwt,@PathVariable UUID id) {deletion.deleteDocument(owner(jwt),id);}
     @PostMapping("/api/documents/{id}/retry") @ResponseStatus(HttpStatus.ACCEPTED)

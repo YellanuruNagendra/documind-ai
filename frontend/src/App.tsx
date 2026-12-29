@@ -21,6 +21,7 @@ function titleFor(pathname: string, authenticated: boolean): string {
   if (pathname.startsWith('/chats')) return 'Conversations · DocuMind AI';
   switch (pathname) {
     case '/collections': return 'Collections · DocuMind AI';
+    case '/documents': return 'All documents · DocuMind AI';
     case '/settings': return 'Settings · DocuMind AI';
     default: return 'Dashboard · DocuMind AI';
   }
@@ -43,6 +44,7 @@ function Pages() {
     <Route path="/" element={<Workspace/>}/>
     <Route path="/collections" element={<Workspace/>}/>
     <Route path="/collections/:id" element={<Workspace/>}/>
+    <Route path="/documents" element={<Workspace/>}/>
     <Route path="/chats" element={<Workspace/>}/>
     <Route path="/chats/:chatId" element={<Workspace/>}/>
     <Route path="/settings" element={<Workspace/>}/>

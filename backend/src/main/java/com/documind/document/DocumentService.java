@@ -61,6 +61,10 @@ public class DocumentService {
         if(!Boolean.TRUE.equals(allowed))throw ApiException.notFound();
     }
     public View get(UUID owner,UUID id) {return repository.owned(owner,id).orElseThrow(ApiException::notFound).view();}
+    public LibraryPage library(UUID owner,String query,StatusFilter filter,int page,int size) {
+        return transactions.execute(status->new LibraryPage(repository.library(owner,query,filter,size,(long)page*size),
+                page,size,repository.libraryCount(owner,query,filter)));
+    }
     public Page list(UUID owner,UUID collection,int page,int size) {
         return transactions.execute(status->{
             if(!repository.lockCollection(owner,collection))throw ApiException.notFound();

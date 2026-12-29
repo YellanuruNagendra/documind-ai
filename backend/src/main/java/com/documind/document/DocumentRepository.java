@@ -31,6 +31,19 @@ public class DocumentRepository {
     public long count(UUID owner,UUID collection) {
         return jdbc.queryForObject("SELECT count(*) FROM documents WHERE owner_user_id=? AND collection_id=?",Long.class,owner,collection);
     }
+    private static final String LIBRARY_SCOPE="""
+            FROM documents d JOIN knowledge_collections c ON c.id=d.collection_id AND c.owner_user_id=d.owner_user_id
+            WHERE d.owner_user_id=? AND NOT c.deleting
+              AND position(lower(?) in lower(d.original_filename))>0 AND (?='ALL' OR d.status=?)
+            """;
+    public List<LibraryItem> library(UUID owner,String query,StatusFilter filter,int size,long offset) {
+        return jdbc.query("SELECT d.*,c.name AS collection_name "+LIBRARY_SCOPE+" ORDER BY d.created_at DESC,d.id LIMIT ? OFFSET ?",
+                (rs,index)->new LibraryItem(ROW.mapRow(rs,index).view(),rs.getString("collection_name")),
+                owner,query,filter.name(),filter.name(),size,offset);
+    }
+    public long libraryCount(UUID owner,String query,StatusFilter filter) {
+        return jdbc.queryForObject("SELECT count(*) "+LIBRARY_SCOPE,Long.class,owner,query,filter.name(),filter.name());
+    }
     public boolean lockCollection(UUID owner,UUID collection) {
         return !jdbc.queryForList("SELECT id FROM knowledge_collections WHERE id=? AND owner_user_id=? AND NOT deleting FOR UPDATE",collection,owner).isEmpty();
     }
