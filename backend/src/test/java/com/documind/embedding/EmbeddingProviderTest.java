@@ -10,6 +10,24 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.*;
 
 class EmbeddingProviderTest {
+    @Test void geminiUsesItsCompatibleEmbeddingEndpointAndRequestedDimensions() throws Exception {
+        var calls=new AtomicInteger();var json=new ObjectMapper();
+        var server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
+        server.createContext("/v1beta/openai/embeddings",exchange->{
+            var input=json.readTree(exchange.getRequestBody());
+            if(!input.get("model").asText().equals("gemini-embedding-001") || input.get("dimensions").asInt()!=2)
+                throw new AssertionError("Wrong Gemini embedding configuration");
+            calls.incrementAndGet();
+            byte[] body="{\"object\":\"list\",\"data\":[{\"object\":\"embedding\",\"index\":0,\"embedding\":[1,0]}],\"usage\":{\"prompt_tokens\":1,\"total_tokens\":1}}".getBytes(StandardCharsets.UTF_8);
+            exchange.getResponseHeaders().set("Content-Type","application/json");exchange.sendResponseHeaders(200,body.length);
+            exchange.getResponseBody().write(body);exchange.close();
+        });server.start();
+        try {
+            var gateway=new EmbeddingConfig().embeddingGateway("gemini","gemini-embedding-001",2,"test-fixture-key","http://127.0.0.1:"+server.getAddress().getPort());
+            assertThat(gateway.embed(List.of("fixture text")).getFirst()).containsExactly(1,0);
+            assertThat(calls.get()).isEqualTo(1);
+        } finally {server.stop(0);}
+    }
     @Test void retriesRateLimitsAndUsesSeparateEmbeddingConfiguration() throws Exception {
         var calls=new AtomicInteger();var json=new ObjectMapper();
         var server=HttpServer.create(new InetSocketAddress("127.0.0.1",0),0);
