@@ -16,8 +16,11 @@ class SemanticEmbeddingConfigTest {
         assertThatThrownBy(()->config.semanticEmbeddings("local","http://semantic:8081",key,"other",384)).isInstanceOf(IllegalStateException.class);
         assertThatThrownBy(()->config.semanticEmbeddings("local","http://semantic:8081",key,model,64)).isInstanceOf(IllegalStateException.class);
         assertThatThrownBy(()->config.semanticEmbeddings("local","http://semantic:8081","short",model,384)).isInstanceOf(IllegalStateException.class);
-        for(String url:new String[]{"http://other:8081","https://example.com","http://secret@semantic:8081","http://semantic:8081/path","http://localhost:8081?secret=x"})
+        for(String url:new String[]{"http://other:8081","http://secret@semantic:8081","http://semantic:8081/path","http://localhost:8081?secret=x"})
             assertThatThrownBy(()->config.semanticEmbeddings("local",url,key,model,384)).isInstanceOf(IllegalStateException.class);
+        // Operator-configured HTTPS endpoints are accepted for separately deployed semantic services (for example Render).
+        var deployed=config.semanticEmbeddings("local","https://documind-semantic.example.com",key,model,384);
+        assertThat(deployed.configured()).isTrue();assertThat(deployed.gateway().provider()).startsWith("local-semantic@");
     }
     @Test void remoteEmbeddingConfigurationIsIndependentAndRequiresHttpsAndKey() {
         var config=new SemanticEmbeddings.Config();

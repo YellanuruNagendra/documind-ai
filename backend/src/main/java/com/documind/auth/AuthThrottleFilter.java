@@ -12,7 +12,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 /** Runs after CSRF and before authentication work; forwarded client-address headers are never trusted. */
 public class AuthThrottleFilter extends OncePerRequestFilter {
-    private static final Set<String> PATHS=Set.of("/api/auth/login","/api/auth/register","/api/auth/refresh","/api/auth/logout");
+    private static final Set<String> PATHS=Set.of("/api/auth/login","/api/auth/register","/api/auth/refresh","/api/auth/logout","/api/auth/demo-login");
     private final AuthThrottle throttle;private final ObjectMapper json;
     public AuthThrottleFilter(AuthThrottle throttle,ObjectMapper json){this.throttle=throttle;this.json=json;}
     @Override protected boolean shouldNotFilter(HttpServletRequest request){return !request.getMethod().equals("POST") || !PATHS.contains(com.documind.common.RequestPaths.routed(request));}

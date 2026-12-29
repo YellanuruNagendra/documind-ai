@@ -42,7 +42,7 @@ public class SecurityConfig {
                 .csrf(config->config.csrfTokenRepository(csrf))
                 .authorizeHttpRequests(auth->auth
                         .requestMatchers(HttpMethod.GET,"/api/health","/api/auth/csrf").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login","/api/auth/refresh","/api/auth/logout").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/login","/api/auth/demo-login","/api/auth/refresh","/api/auth/logout").permitAll()
                         .requestMatchers("/api/auth/me","/api/collections","/api/collections/*",
                                 "/api/collections/*/documents","/api/collections/*/questions","/api/documents/*","/api/documents/*/chunks",
                                 "/api/documents/*/file","/api/documents/*/retry","/api/documents/*/pages/*","/api/documents/*/pages/*/image",

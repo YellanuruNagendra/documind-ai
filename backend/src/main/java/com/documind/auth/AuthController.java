@@ -31,6 +31,7 @@ public class AuthController {
     @PostMapping("/register") @ResponseStatus(HttpStatus.CREATED)
     public AuthResponse register(@Valid @RequestBody Register input, HttpServletResponse response) { return respond(auth.register(input),response); }
     @PostMapping("/login") public AuthResponse login(@Valid @RequestBody Login input, HttpServletResponse response) { return respond(auth.login(input),response); }
+    @PostMapping("/demo-login") public AuthResponse demoLogin(HttpServletResponse response) { return respond(auth.demoLogin(),response); }
     @PostMapping("/refresh") public AuthResponse refresh(@CookieValue(name="documind_refresh",required=false) String token, HttpServletResponse response) {
         return respond(auth.refresh(token),response);
     }

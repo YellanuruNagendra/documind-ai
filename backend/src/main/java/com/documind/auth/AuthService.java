@@ -28,10 +28,13 @@ public class AuthService {
     private final TransactionTemplate transactions;
     private final SecureRandom random = new SecureRandom();
     private final String dummyHash;
+    private final String demoEmail;
 
     public AuthService(UserRepository users, SessionRepository sessions, PasswordEncoder passwords,
-                       JwtEncoder encoder, TransactionTemplate transactions, AuthThrottle throttle) {
+                       JwtEncoder encoder, TransactionTemplate transactions, AuthThrottle throttle,
+                       @org.springframework.beans.factory.annotation.Value("${documind.demo.email:demo@documind.demo}") String demoEmail) {
         this.users=users; this.sessions=sessions; this.passwords=passwords;this.throttle=throttle; this.encoder=encoder; this.transactions=transactions;
+        this.demoEmail=demoEmail.trim().toLowerCase(Locale.ROOT);
         this.dummyHash=passwords.encode(UUID.randomUUID().toString());
     }
     public Tokens register(Register input) {
@@ -53,6 +56,14 @@ public class AuthService {
         var user=users.findByEmail(input.email());
         boolean matches=passwords.matches(input.password(),user.map(UserRepository.User::passwordHash).orElse(dummyHash));
         if (user.isEmpty() || !matches) throw ApiException.unauthorized();
+        return transactions.execute(status -> newSession(user.get().id()));
+    }
+    /** Passwordless sign-in for the seeded read-only demo account. The demo identity is issued the same
+        session/refresh protections as a normal login and carries a demo claim enforced by DemoReadOnlyInterceptor. */
+    public Tokens demoLogin() {
+        throttle.login(demoEmail);
+        var user=users.findByEmail(demoEmail);
+        if (user.isEmpty()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,"DEMO_UNAVAILABLE","The demo workspace is not configured yet.");
         return transactions.execute(status -> newSession(user.get().id()));
     }
     public Tokens refresh(String raw) {
@@ -94,10 +105,12 @@ public class AuthService {
         Instant now=Instant.now();
         Instant expires=now.plus(15,ChronoUnit.MINUTES);
         if (expires.isAfter(sessionExpiresAt)) expires=sessionExpiresAt;
+        var profile=users.profile(userId).orElseThrow(ApiException::unauthorized);
         var claims=JwtClaimsSet.builder().issuer("documind").subject(userId.toString()).audience(List.of("documind-api"))
-                .issuedAt(now).expiresAt(expires).id(UUID.randomUUID().toString()).claim("sid",sessionId.toString()).build();
-        String access=encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(),claims)).getTokenValue();
-        return new Tokens(new AuthResponse(access,expires,users.profile(userId).orElseThrow(ApiException::unauthorized)),refresh,sessionExpiresAt);
+                .issuedAt(now).expiresAt(expires).id(UUID.randomUUID().toString()).claim("sid",sessionId.toString());
+        if (profile.email().equals(demoEmail)) claims.claim("demo",true);
+        String access=encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(),claims.build())).getTokenValue();
+        return new Tokens(new AuthResponse(access,expires,profile),refresh,sessionExpiresAt);
     }
     private static void checkPasswordBytes(String password) {
         if (password.getBytes(StandardCharsets.UTF_8).length>72) {

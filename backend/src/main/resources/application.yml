@@ -25,7 +25,7 @@ spring:
     clean-disabled: true
     validate-on-migrate: true
 server:
-  port: 8080
+  port: ${PORT:8080}
   forward-headers-strategy: none
   tomcat:
     connection-timeout: 10s
@@ -41,6 +41,8 @@ server:
 
 documind:
   public-origin: ${PUBLIC_ORIGIN:}
+  demo:
+    email: ${DOCUMIND_DEMO_EMAIL:demo@documind.demo}
   evaluation:
     enabled: ${DOCUMIND_EVALUATION_ENABLED:false}
   auth:

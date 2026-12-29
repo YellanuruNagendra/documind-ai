@@ -38,6 +38,23 @@ public class LocalDocumentStorage implements DocumentStorage {
         Files.write(directory(id).resolve("preview.pdf"), bytes, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING,LinkOption.NOFOLLOW_LINKS);
     }
     @Override public byte[] readPreview(UUID id) throws IOException { return read(directory(id).resolve("preview.pdf")); }
+    private Path cacheFile(UUID id,String name) throws IOException {
+        if(!name.matches("[A-Za-z0-9._-]+"))throw new IOException("Invalid cache file name");
+        Path cache=directory(id).resolve("cache");
+        if(Files.isSymbolicLink(cache))throw new IOException("Invalid cache directory");
+        return cache.resolve(name);
+    }
+    @Override public byte[] readPageCache(UUID id,String name) throws IOException { return read(cacheFile(id,name)); }
+    @Override public void writePageCache(UUID id,String name,byte[] bytes) throws IOException {
+        prepare(id);
+        Path cache=directory(id).resolve("cache");
+        Files.createDirectories(cache);
+        if(Files.isSymbolicLink(cache))throw new IOException("Invalid cache directory");
+        if(Files.getFileStore(cache).supportsFileAttributeView("posix")) {
+            Files.setPosixFilePermissions(cache,PosixFilePermissions.fromString("rwx------"));
+        }
+        Files.write(cacheFile(id,name),bytes,StandardOpenOption.CREATE,StandardOpenOption.TRUNCATE_EXISTING,LinkOption.NOFOLLOW_LINKS);
+    }
     private byte[] read(Path file) throws IOException {
         if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS))throw new IOException("Invalid document storage file");
         try(var stream=Files.newInputStream(file,LinkOption.NOFOLLOW_LINKS)){return stream.readAllBytes();}

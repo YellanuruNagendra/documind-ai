@@ -1,7 +1,6 @@
 package com.documind.embedding;
 
 import java.net.URI;
-import java.util.Set;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import org.springframework.ai.document.MetadataMode;
@@ -37,9 +36,12 @@ public class EmbeddingConfig {
     }
     EmbeddingGateway localGateway(String model,int dimensions,String key,String baseUrl) {
         if(!baseUrl.equals("http://semantic:8081") && !baseUrl.equals("http://semantic:8081/")) {
+            // Operator-configured endpoints only: ProviderEndpoint requires credential-free HTTPS or loopback HTTP.
+            // This permits a separately deployed semantic service (for example on Render) while rejecting
+            // credential-bearing, query/fragment or non-HTTP URLs and any non-root path.
             var uri=com.documind.config.ProviderEndpoint.require(baseUrl);
-            if(!Set.of("localhost","127.0.0.1","[::1]").contains(uri.getHost()) || (!uri.getPath().isEmpty() && !uri.getPath().equals("/")))
-                throw new IllegalStateException("Local semantic inference requires the private semantic service or loopback");
+            if(!uri.getPath().isEmpty() && !uri.getPath().equals("/"))
+                throw new IllegalStateException("Local semantic inference requires a root service endpoint");
         }
         if(key.length()<32)throw new IllegalStateException("Configure a private local semantic service token");
         return compatible("local-semantic",model,dimensions,key,baseUrl);

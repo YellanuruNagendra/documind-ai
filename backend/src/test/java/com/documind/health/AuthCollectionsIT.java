@@ -10,7 +10,10 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.documind.auth.AuthService;
 import com.documind.common.ApiException;
 import jakarta.servlet.http.Cookie;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -29,9 +32,10 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest(properties={"documind.auth.jwt-secret=test-only-signing-secret-at-least-32-bytes","documind.auth.cookie-secure=false","documind.auth.register-per-minute=200","documind.ingestion.enabled=false","documind.documents.storage-path=${java.io.tmpdir}/documind-baseline-tests"})
+@SpringBootTest(properties={"documind.auth.jwt-secret=test-only-signing-secret-at-least-32-bytes","documind.auth.cookie-secure=false","documind.auth.register-per-minute=200","documind.ingestion.enabled=false","documind.demo.email=demo@documind.demo","documind.documents.storage-path=${java.io.tmpdir}/documind-baseline-tests"})
 @AutoConfigureMockMvc
 @Testcontainers
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class AuthCollectionsIT {
     @Container static final PostgreSQLContainer<?> DB = new PostgreSQLContainer<>(DockerImageName.parse("pgvector/pgvector:0.8.1-pg16").asCompatibleSubstituteFor("postgres"));
     @DynamicPropertySource static void properties(DynamicPropertyRegistry registry) {
@@ -50,6 +54,13 @@ class AuthCollectionsIT {
         String email=UUID.randomUUID()+"@example.com";
         MvcResult result=mvc.perform(post("/api/auth/register").with(csrf()).contentType("application/json")
                 .content(json.writeValueAsString(Map.of("email",email,"password","a-long-private-password","displayName","Test Person"))))
+                .andExpect(status().isCreated()).andReturn();
+        JsonNode body=json.readTree(result.getResponse().getContentAsString());
+        return new Account(email,body.get("accessToken").asText(),cookie(result),body.get("user"));
+    }
+    Account registerWithEmail(String email) throws Exception {
+        MvcResult result=mvc.perform(post("/api/auth/register").with(csrf()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("email",email,"password","a-long-private-password","displayName","Demo Person"))))
                 .andExpect(status().isCreated()).andReturn();
         JsonNode body=json.readTree(result.getResponse().getContentAsString());
         return new Account(email,body.get("accessToken").asText(),cookie(result),body.get("user"));
@@ -219,5 +230,25 @@ class AuthCollectionsIT {
             assertThat(results.get(0).get() ^ results.get(1).get()).isTrue();
         }
         mvc.perform(get("/api/auth/me").header("Authorization","Bearer "+account.access())).andExpect(status().isUnauthorized());
+    }
+    @Test @Order(1) void demoLoginUnavailableBeforeDemoUserSeeded() throws Exception {
+        mvc.perform(post("/api/auth/demo-login").with(csrf()))
+                .andExpect(status().isServiceUnavailable()).andExpect(jsonPath("$.code").value("DEMO_UNAVAILABLE"));
+    }
+    @Test @Order(2) void demoLoginIssuesReadOnlySession() throws Exception {
+        Account seeded=registerWithEmail("demo@documind.demo");
+        MvcResult result=mvc.perform(post("/api/auth/demo-login").with(csrf())).andExpect(status().isOk()).andReturn();
+        JsonNode body=json.readTree(result.getResponse().getContentAsString());
+        String demoAccess=body.get("accessToken").asText();
+        assertThat(body.get("user").get("id").asText()).isEqualTo(seeded.user().get("id").asText());
+        assertThat(Boolean.TRUE.equals(decoder.decode(demoAccess).getClaim("demo"))).isTrue();
+        mvc.perform(get("/api/collections").header("Authorization","Bearer "+demoAccess)).andExpect(status().isOk());
+        mvc.perform(post("/api/collections").with(csrf()).header("Authorization","Bearer "+demoAccess)
+                .contentType("application/json").content("{\"name\":\"Must Not Create\"}"))
+                .andExpect(status().isForbidden()).andExpect(jsonPath("$.code").value("DEMO_READONLY"));
+        // Stateless questions pass the read-only boundary and reach normal collection handling (404 here).
+        mvc.perform(post("/api/collections/"+UUID.randomUUID()+"/questions").with(csrf()).header("Authorization","Bearer "+demoAccess)
+                .contentType("application/json").content("{\"question\":\"Anything?\"}"))
+                .andExpect(status().isNotFound());
     }
 }
