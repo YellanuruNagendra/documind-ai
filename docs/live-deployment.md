@@ -8,7 +8,7 @@ Production shape:
 | Backend API | Render web service (Docker, `backend/Dockerfile`) | Singapore, free | Sleeps when idle; kept warm by `.github/workflows/keep-warm.yml` |
 | Semantic search | Render web service (Docker, `semantic/Dockerfile`) | Singapore, free | CPU ONNX (`all-MiniLM-L6-v2`); sleeps when idle too |
 | Database | Neon PostgreSQL + pgvector | managed | Schema owned by Flyway migrations on backend startup |
-| Files | Render ephemeral disk (`FILE_STORAGE_PATH`) | same service | **Not durable across redeploys/restarts on free plan — see limits below** |
+| Files | Neon PostgreSQL blobs (`PostgresDocumentStorage`, migrations V10/V11) | same Neon database | Durable on free plan within the `DOCUMENT_STORAGE_MAX_BYTES` budget (default 200 MB); local Compose uses filesystem storage instead |
 
 `render.yaml` is a blueprint for fresh deployments. On the existing backend
 service, do **not** re-import it; create only the semantic service and add the
@@ -47,6 +47,7 @@ Add/update these variables on the existing backend service, then redeploy:
 | `DOCUMIND_DEMO_EMAIL` | `demo@documind.demo` |
 | `PUBLIC_ORIGIN` | your final Vercel URL (see step 1) |
 | `AUTH_COOKIE_SECURE` | `true` |
+| `DOCUMENT_STORAGE_PROVIDER` | `postgres` (verify this is already set on the existing service; it must stay `postgres` in production) |
 
 The backend binds to Render's `PORT` automatically. Leave existing database,
 JWT and provider variables unchanged.
@@ -91,13 +92,19 @@ instance may need its wake-up minute).
   starts are rare but still possible. A paid always-on plan removes them.
 - **Sleep + uploads:** a first upload/question after sleep can wait for the
   backend (and, for semantic reindex, the semantic service) to wake.
-- **Ephemeral files:** documents stored on the Render free filesystem can be
-  lost on redeploy/restart. For durable user files, move
-  `FILE_STORAGE_PATH` to object storage (S3/R2) before inviting real users;
-  database/vector data in Neon is unaffected.
+- **Storage budget:** uploaded files persist as blobs in Neon
+  (`document_blobs`, total capped by `DOCUMENT_STORAGE_MAX_BYTES`, default
+  200 MB). When the budget is full, uploads fail with a storage-capacity
+  message until documents are deleted. Staying within Neon's free database
+  size is the operator's responsibility; move to object storage (S3/R2) and
+  `DOCUMENT_STORAGE_PROVIDER=file` before inviting heavy real-world use.
+  The merged `render.yaml` backend service tracks `main`; the existing
+  service still tracks `codex/free-hosting` until you switch its branch in
+  Render settings (both branches contain the same merged code).
 - **Demo quota:** anyone can open stateless questions as the shared demo
   user. Provider quota/rate limits apply to the demo identity; monitor your
   LLM provider usage after publishing the demo link.
 - **Page images:** first view of a PDF page renders on the backend CPU
-  (slow on free instances); afterwards the rendered page is cached on disk
+  (slow on free instances); afterwards the rendered page is cached in the
+  `document_page_cache` table (Postgres storage) or on disk (file storage)
   and served with private cache headers.
