@@ -17,6 +17,9 @@ import org.springframework.web.client.RestClient;
 
 @Configuration
 public class EmbeddingConfig {
+    private final org.springframework.retry.backoff.Sleeper sleeper;
+    public EmbeddingConfig() {this(Thread::sleep);}
+    EmbeddingConfig(org.springframework.retry.backoff.Sleeper sleeper) {this.sleeper=sleeper;}
     @Bean EmbeddingGateway embeddingGateway(
             @Value("${documind.embedding.provider}") String provider,
             @Value("${documind.embedding.model}") String model,
@@ -55,7 +58,7 @@ public class EmbeddingConfig {
                     org.springframework.http.client.ClientHttpResponse response) throws java.io.IOException {
                 int status=response.getStatusCode().value();
                 // Do not propagate provider bodies: they may contain document text or sensitive details.
-                if(status==429 || status>=500)throw new TransientAiException("Embedding provider temporarily unavailable ("+status+")");
+                if(status==429 || status>=500)throw new EmbeddingProviderUnavailableException(status);
                 throw new NonTransientAiException("Embedding provider rejected the request ("+status+")");
             }
         };
@@ -66,6 +69,23 @@ public class EmbeddingConfig {
                 .restClientBuilder(client).build();
         var retries=RetryTemplate.builder().maxAttempts(3).fixedBackoff(250)
                 .retryOn(TransientAiException.class).retryOn(org.springframework.web.client.ResourceAccessException.class).build();
+        // Batched inputs each count against Gemini's per-minute quota. A 250 ms
+        // retry exhausts all attempts within the same window for larger documents.
+        retries.setBackOffPolicy(new org.springframework.retry.backoff.BackOffPolicy() {
+            record Context(org.springframework.retry.RetryContext retry) implements org.springframework.retry.backoff.BackOffContext {}
+            @Override public org.springframework.retry.backoff.BackOffContext start(org.springframework.retry.RetryContext context) {
+                return new Context(context);
+            }
+            @Override public void backOff(org.springframework.retry.backoff.BackOffContext context) {
+                var failure=((Context)context).retry().getLastThrowable();
+                long delay=failure instanceof EmbeddingProviderUnavailableException unavailable && unavailable.status()==429?61_000:250;
+                try {sleeper.sleep(delay);}
+                catch(InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    throw new org.springframework.retry.backoff.BackOffInterruptedException("Embedding retry interrupted",exception);
+                }
+            }
+        });
         var options=OpenAiEmbeddingOptions.builder().model(model).dimensions(dimensions).build();
         String identity;
         try {
