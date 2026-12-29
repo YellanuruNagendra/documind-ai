@@ -237,11 +237,15 @@ class AuthCollectionsIT {
     }
     @Test @Order(2) void demoLoginIssuesReadOnlySession() throws Exception {
         Account seeded=registerWithEmail("demo@documind.demo");
+        // The operator's ordinary password session carries no demo claim (the seed script uses it).
+        assertThat(Boolean.TRUE.equals(decoder.decode(seeded.access()).getClaim("demo"))).isFalse();
         MvcResult result=mvc.perform(post("/api/auth/demo-login").with(csrf())).andExpect(status().isOk()).andReturn();
         JsonNode body=json.readTree(result.getResponse().getContentAsString());
         String demoAccess=body.get("accessToken").asText();
         assertThat(body.get("user").get("id").asText()).isEqualTo(seeded.user().get("id").asText());
         assertThat(Boolean.TRUE.equals(decoder.decode(demoAccess).getClaim("demo"))).isTrue();
+        MvcResult refreshed=mvc.perform(post("/api/auth/refresh").with(csrf()).cookie(cookie(result))).andExpect(status().isOk()).andReturn();
+        assertThat(Boolean.TRUE.equals(decoder.decode(json.readTree(refreshed.getResponse().getContentAsString()).get("accessToken").asText()).getClaim("demo"))).isTrue();
         mvc.perform(get("/api/collections").header("Authorization","Bearer "+demoAccess)).andExpect(status().isOk());
         mvc.perform(post("/api/collections").with(csrf()).header("Authorization","Bearer "+demoAccess)
                 .contentType("application/json").content("{\"name\":\"Must Not Create\"}"))

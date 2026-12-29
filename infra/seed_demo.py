@@ -152,6 +152,36 @@ class DemoClient:
             time.sleep(3)
         raise SeedError("Timed out waiting for the sample document to become READY")
 
+    def ensure_semantic_enabled(self, collection_id):
+        try:
+            status = self.request("GET", f"/api/collections/{collection_id}/search/status")
+        except SeedError as error:
+            print(f"Semantic status unavailable, skipping index build: {error}")
+            return
+        if not status.get("configured"):
+            print("Semantic search not configured on this deployment; skipping index build.")
+            return
+        if status.get("enabled") and status.get("state") not in ("QUEUED", "PROCESSING"):
+            print("Semantic index already enabled.")
+            return
+        print("Building semantic index (first run may take a few minutes)...")
+        try:
+            self.request("POST", f"/api/collections/{collection_id}/search/reindex", timeout=300)
+        except SeedError as error:
+            print(f"Semantic reindex could not start ({error}); continuing without it.")
+            return
+        deadline = time.time() + 600
+        while time.time() < deadline:
+            status = self.request("GET", f"/api/collections/{collection_id}/search/status")
+            if status.get("enabled") and status.get("state") not in ("QUEUED", "PROCESSING"):
+                print("Semantic index enabled.")
+                return
+            if status.get("error"):
+                print(f"Semantic index issue: {status['error']}")
+                return
+            time.sleep(5)
+        print("Semantic index still building; it finishes in the background.")
+
     def ensure_conversation(self, collection_id):
         page = self.request("GET", f"/api/chats?collectionId={collection_id}&page=0&size=1")
         items = page.get("items", [])
@@ -189,6 +219,7 @@ def main():
     print(f"Collection ready: {collection_id}")
     client.ensure_document_ready(collection_id)
     print("Sample document indexed (READY).")
+    client.ensure_semantic_enabled(collection_id)
     chat_id = client.ensure_conversation(collection_id)
     print(f"Conversation seeded: {chat_id}")
     print("Demo seeding complete. Visitors can use 'Explore read-only demo' on the home page.")

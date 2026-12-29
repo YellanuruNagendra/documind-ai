@@ -66,9 +66,13 @@ This registers/logs in the demo user, creates the **Demo Workspace**
 collection, uploads and indexes the sample document, and seeds a saved
 conversation. The script is idempotent — re-running reuses existing records.
 Afterwards, visitors can click **Explore read-only demo** on the home page.
-The backend enforces read-only access server-side for the demo identity
-(stateless questions/search still work; uploads, chats, feedback and profile
-changes return `403 DEMO_READONLY`).
+The backend enforces read-only access server-side for passwordless
+demo-login sessions (stateless questions/search still work; uploads, chats,
+feedback and profile changes return `403 DEMO_READONLY`). The seed script's
+ordinary password session for the same account is the operator exception used
+to seed and maintain the workspace — keep that seed password private and
+unused elsewhere. The seed also pre-builds the semantic index when semantic
+search is configured.
 
 ### 5. Verify
 

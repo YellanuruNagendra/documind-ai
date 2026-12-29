@@ -44,7 +44,7 @@ public class AuthService {
             return transactions.execute(status -> {
                 UUID userId=UUID.randomUUID();
                 users.insert(userId,input.email(),hash,input.displayName());
-                return newSession(userId);
+                return newSession(userId,false);
             });
         } catch (DuplicateKeyException exception) {
             throw new ApiException(HttpStatus.CONFLICT,"REGISTRATION_CONFLICT","Unable to register with these details.");
@@ -56,15 +56,16 @@ public class AuthService {
         var user=users.findByEmail(input.email());
         boolean matches=passwords.matches(input.password(),user.map(UserRepository.User::passwordHash).orElse(dummyHash));
         if (user.isEmpty() || !matches) throw ApiException.unauthorized();
-        return transactions.execute(status -> newSession(user.get().id()));
+        return transactions.execute(status -> newSession(user.get().id(),false));
     }
-    /** Passwordless sign-in for the seeded read-only demo account. The demo identity is issued the same
-        session/refresh protections as a normal login and carries a demo claim enforced by DemoReadOnlyInterceptor. */
+    /** Passwordless sign-in for the seeded read-only demo account. Only sessions issued here carry the
+        demo claim (persisted on the session row so refresh preserves it); the operator's ordinary
+        password session for the same account, used by the seed script, remains fully privileged. */
     public Tokens demoLogin() {
         throttle.login(demoEmail);
         var user=users.findByEmail(demoEmail);
         if (user.isEmpty()) throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE,"DEMO_UNAVAILABLE","The demo workspace is not configured yet.");
-        return transactions.execute(status -> newSession(user.get().id()));
+        return transactions.execute(status -> newSession(user.get().id(),true));
     }
     public Tokens refresh(String raw) {
         if (raw == null || raw.length() > 128) throw ApiException.unauthorized();
@@ -80,7 +81,7 @@ public class AuthService {
                 return null;
             }
             sessions.consume(hash);
-            return issue(session.id(),session.userId(),session.expiresAt());
+            return issue(session.id(),session.userId(),session.expiresAt(),session.demo());
         });
         if (result == null) throw ApiException.unauthorized();
         return result;
@@ -92,13 +93,13 @@ public class AuthService {
             sessions.revoke(token.sessionId());
         }));
     }
-    private Tokens newSession(UUID userId) {
+    private Tokens newSession(UUID userId, boolean demo) {
         UUID sessionId=UUID.randomUUID();
         Instant expires=Instant.now().plus(30,ChronoUnit.DAYS);
-        sessions.create(sessionId,userId,expires);
-        return issue(sessionId,userId,expires);
+        sessions.create(sessionId,userId,expires,demo);
+        return issue(sessionId,userId,expires,demo);
     }
-    private Tokens issue(UUID sessionId, UUID userId, Instant sessionExpiresAt) {
+    private Tokens issue(UUID sessionId, UUID userId, Instant sessionExpiresAt, boolean demo) {
         byte[] bytes=new byte[32]; random.nextBytes(bytes);
         String refresh=Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         sessions.addToken(hash(refresh),sessionId);
@@ -108,7 +109,7 @@ public class AuthService {
         var profile=users.profile(userId).orElseThrow(ApiException::unauthorized);
         var claims=JwtClaimsSet.builder().issuer("documind").subject(userId.toString()).audience(List.of("documind-api"))
                 .issuedAt(now).expiresAt(expires).id(UUID.randomUUID().toString()).claim("sid",sessionId.toString());
-        if (profile.email().equals(demoEmail)) claims.claim("demo",true);
+        if (demo) claims.claim("demo",true);
         String access=encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(),claims.build())).getTokenValue();
         return new Tokens(new AuthResponse(access,expires,profile),refresh,sessionExpiresAt);
     }
