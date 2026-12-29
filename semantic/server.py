@@ -94,4 +94,4 @@ if __name__=='__main__':
  token=os.environ.get('SEMANTIC_SERVICE_TOKEN','')
  if len(token)<32:raise RuntimeError('Configure a private local service token with at least 32 characters')
  encoder=Encoder(os.environ.get('MODEL_DIR','/models'))
- Server(('0.0.0.0',8081),encoder,token).serve_forever()
+ Server(('0.0.0.0',int(os.environ.get('PORT','8081'))),encoder,token).serve_forever()
