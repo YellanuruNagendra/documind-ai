@@ -29,7 +29,7 @@ public class EmbeddingConfig {
             }
             return new SpringAiEmbeddingGateway(new DevelopmentEmbeddingModel(),"mock","documind-dev-hash-v1",64);
         }
-        if(!provider.equals("openai-compatible") || model.isBlank() || key.isBlank() || dimensions<1 || dimensions>2000) {
+        if(!Set.of("openai-compatible","gemini").contains(provider) || model.isBlank() || key.isBlank() || dimensions<1 || dimensions>2000) {
             throw new IllegalStateException("Configure EMBEDDING_PROVIDER, MODEL, API_KEY and DIMENSIONS explicitly");
         }
         com.documind.config.ProviderEndpoint.require(baseUrl);
@@ -59,7 +59,8 @@ public class EmbeddingConfig {
                 throw new NonTransientAiException("Embedding provider rejected the request ("+status+")");
             }
         };
-        var api=OpenAiApi.builder().baseUrl(baseUrl).apiKey(key).responseErrorHandler(errors)
+        var api=OpenAiApi.builder().baseUrl(baseUrl).apiKey(key)
+                .embeddingsPath(provider.equals("gemini")?"/v1beta/openai/embeddings":"/v1/embeddings").responseErrorHandler(errors)
                 .restClientBuilder(RestClient.builder().requestFactory(factory)).build();
         var retries=RetryTemplate.builder().maxAttempts(3).fixedBackoff(250)
                 .retryOn(TransientAiException.class).retryOn(org.springframework.web.client.ResourceAccessException.class).build();
