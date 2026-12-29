@@ -26,11 +26,11 @@ services:
         value: "209715200"
       - key: JAVA_TOOL_OPTIONS
         value: -Xmx256m -XX:MaxDirectMemorySize=32m -XX:ReservedCodeCacheSize=48m -Xss512k
-      - key: SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE
         value: "3"
-      - key: SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUMIDLE
         value: "0"
-      - key: SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT
+      - key: SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT
         value: "20000"
       - key: RAG_CONCURRENT_REQUESTS
         value: "1"
