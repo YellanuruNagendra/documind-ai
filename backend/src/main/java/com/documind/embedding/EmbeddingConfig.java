@@ -1,6 +1,7 @@
 package com.documind.embedding;
 
 import java.net.URI;
+import java.util.Set;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import org.springframework.ai.document.MetadataMode;
@@ -16,6 +17,9 @@ import org.springframework.web.client.RestClient;
 
 @Configuration
 public class EmbeddingConfig {
+    private final org.springframework.retry.backoff.Sleeper sleeper;
+    public EmbeddingConfig() {this(Thread::sleep);}
+    EmbeddingConfig(org.springframework.retry.backoff.Sleeper sleeper) {this.sleeper=sleeper;}
     @Bean EmbeddingGateway embeddingGateway(
             @Value("${documind.embedding.provider}") String provider,
             @Value("${documind.embedding.model}") String model,
@@ -28,7 +32,7 @@ public class EmbeddingConfig {
             }
             return new SpringAiEmbeddingGateway(new DevelopmentEmbeddingModel(),"mock","documind-dev-hash-v1",64);
         }
-        if(!provider.equals("openai-compatible") || model.isBlank() || key.isBlank() || dimensions<1 || dimensions>2000) {
+        if(!Set.of("openai-compatible","gemini").contains(provider) || model.isBlank() || key.isBlank() || dimensions<1 || dimensions>2000) {
             throw new IllegalStateException("Configure EMBEDDING_PROVIDER, MODEL, API_KEY and DIMENSIONS explicitly");
         }
         com.documind.config.ProviderEndpoint.require(baseUrl);
@@ -57,14 +61,34 @@ public class EmbeddingConfig {
                     org.springframework.http.client.ClientHttpResponse response) throws java.io.IOException {
                 int status=response.getStatusCode().value();
                 // Do not propagate provider bodies: they may contain document text or sensitive details.
-                if(status==429 || status>=500)throw new TransientAiException("Embedding provider temporarily unavailable ("+status+")");
+                if(status==429 || status>=500)throw new EmbeddingProviderUnavailableException(status);
                 throw new NonTransientAiException("Embedding provider rejected the request ("+status+")");
             }
         };
-        var api=OpenAiApi.builder().baseUrl(baseUrl).apiKey(key).responseErrorHandler(errors)
-                .restClientBuilder(RestClient.builder().requestFactory(factory)).build();
+        var client=RestClient.builder().requestFactory(factory);
+        if(provider.equals("gemini"))client.requestInterceptor(new GeminiEmbeddingResponseInterceptor());
+        var api=OpenAiApi.builder().baseUrl(baseUrl).apiKey(key)
+                .embeddingsPath(provider.equals("gemini")?"/v1beta/openai/embeddings":"/v1/embeddings").responseErrorHandler(errors)
+                .restClientBuilder(client).build();
         var retries=RetryTemplate.builder().maxAttempts(3).fixedBackoff(250)
                 .retryOn(TransientAiException.class).retryOn(org.springframework.web.client.ResourceAccessException.class).build();
+        // Batched inputs each count against Gemini's per-minute quota. A 250 ms
+        // retry exhausts all attempts within the same window for larger documents.
+        retries.setBackOffPolicy(new org.springframework.retry.backoff.BackOffPolicy() {
+            record Context(org.springframework.retry.RetryContext retry) implements org.springframework.retry.backoff.BackOffContext {}
+            @Override public org.springframework.retry.backoff.BackOffContext start(org.springframework.retry.RetryContext context) {
+                return new Context(context);
+            }
+            @Override public void backOff(org.springframework.retry.backoff.BackOffContext context) {
+                var failure=((Context)context).retry().getLastThrowable();
+                long delay=failure instanceof EmbeddingProviderUnavailableException unavailable && unavailable.status()==429?61_000:250;
+                try {sleeper.sleep(delay);}
+                catch(InterruptedException exception) {
+                    Thread.currentThread().interrupt();
+                    throw new org.springframework.retry.backoff.BackOffInterruptedException("Embedding retry interrupted",exception);
+                }
+            }
+        });
         var options=OpenAiEmbeddingOptions.builder().model(model).dimensions(dimensions).build();
         String identity;
         try {

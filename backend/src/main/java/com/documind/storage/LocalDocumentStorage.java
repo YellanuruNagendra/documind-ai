@@ -7,8 +7,10 @@ import java.util.Comparator;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 @Component
+@ConditionalOnProperty(name="documind.documents.storage-provider",havingValue="file",matchIfMissing=true)
 public class LocalDocumentStorage implements DocumentStorage {
     private final Path root;
     public LocalDocumentStorage(@Value("${documind.documents.storage-path}") String path) throws IOException {

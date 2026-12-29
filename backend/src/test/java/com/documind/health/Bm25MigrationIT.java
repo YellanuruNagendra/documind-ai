@@ -28,7 +28,8 @@ class Bm25MigrationIT {
                 VALUES (?,?,?,?,0,'Alpha alpha beta',1,1,3,'fixture','fixture',2,'[1,0]'::vector,'{}'::jsonb)
                 """,chunk,document,collection,owner);
         var flyway=Flyway.configure().dataSource(DB.getJdbcUrl(),DB.getUsername(),DB.getPassword()).load();
-        assertThat(flyway.migrate().migrationsExecuted).isEqualTo(5);flyway.validate();
+        assertThat(flyway.migrate().migrationsExecuted).isGreaterThanOrEqualTo(1);flyway.validate();
+        assertThat(Integer.parseInt(flyway.info().current().getVersion().getVersion())).isGreaterThanOrEqualTo(5);
         assertThat(jdbc.queryForObject("SELECT (bm25_stats->'terms'->>'alpha')::int FROM document_chunks WHERE id=?",Integer.class,chunk)).isEqualTo(2);
         jdbc.update("UPDATE document_chunks SET text='Beta beta beta' WHERE id=?",chunk);
         assertThat(jdbc.queryForObject("SELECT bm25_stats->'terms'->>'alpha' FROM document_chunks WHERE id=?",String.class,chunk)).isNull();

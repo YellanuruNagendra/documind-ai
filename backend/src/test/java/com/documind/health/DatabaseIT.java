@@ -41,7 +41,8 @@ class DatabaseIT {
         assertThat(jdbc.queryForObject("SELECT '[1,2,3]'::vector <-> '[1,2,3]'::vector", Double.class)).isZero();
         flyway.validate();
         assertThat(flyway.migrate().migrationsExecuted).isZero();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE success", Integer.class)).isEqualTo(9);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE success", Integer.class))
+                .isEqualTo(Integer.parseInt(flyway.info().current().getVersion().getVersion()));
     }
 
     @Test void readinessChecksActualDatabase() throws Exception {

@@ -1,9 +1,10 @@
-# Render blueprint for DocuMind AI (fresh deployments).
+# Render blueprint for DocuMind AI.
 #
-# Existing deployments: do NOT re-import the backend service from this file.
-# Create only the documind-semantic service (manually or from this blueprint section),
-# then add the SEMANTIC_* / DOCUMIND_DEMO_EMAIL variables listed in docs/live-deployment.md
-# to the existing backend service and redeploy it.
+# Existing deployments: the backend service already exists (created from the
+# codex/free-hosting blueprint revision, with its private env group). Do not
+# re-import it. Create only the documind-semantic service, then add the
+# SEMANTIC_* / DOCUMIND_DEMO_EMAIL variables below to the existing backend
+# service and redeploy. See docs/live-deployment.md and docs/free-hosting.md.
 services:
   - type: web
     name: documind-semantic
@@ -19,26 +20,28 @@ services:
       - key: MODEL_DIR
         value: /models
   - type: web
-    name: documind-backend
+    name: documind-ai-backend
     runtime: docker
-    region: singapore
     plan: free
-    dockerfilePath: ./backend/Dockerfile
+    region: singapore
+    branch: main
     dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /api/health
     envVars:
-      - key: DATABASE_URL
-        sync: false
-      - key: DATABASE_USERNAME
-        sync: false
-      - key: DATABASE_PASSWORD
-        sync: false
-      - key: JWT_SECRET
-        generateValue: true
+      - fromGroup: documind-ai-private
+      - key: SPRING_PROFILES_ACTIVE
+        value: production
       - key: PUBLIC_ORIGIN
-        value: https://documind-ai.vercel.app
+        value: https://documind-ai-topaz-three.vercel.app
       - key: AUTH_COOKIE_SECURE
         value: "true"
+      - key: DOCUMIND_EVALUATION_ENABLED
+        value: "false"
+      - key: DOCUMENT_STORAGE_PROVIDER
+        value: postgres
+      - key: DOCUMENT_STORAGE_MAX_BYTES
+        value: "209715200"
       - key: DOCUMIND_DEMO_EMAIL
         value: demo@documind.demo
       - key: SEMANTIC_EMBEDDING_PROVIDER
@@ -49,25 +52,33 @@ services:
         fromService:
           name: documind-semantic
           envVarKey: SEMANTIC_SERVICE_TOKEN
+      - key: JAVA_TOOL_OPTIONS
+        value: -Xmx256m -XX:MaxDirectMemorySize=32m -XX:ReservedCodeCacheSize=48m -Xss512k
+      - key: SPRING_DATASOURCE_HIKARI_MAXIMUMPOOLSIZE
+        value: "3"
+      - key: SPRING_DATASOURCE_HIKARI_MINIMUMIDLE
+        value: "0"
+      - key: SPRING_DATASOURCE_HIKARI_CONNECTIONTIMEOUT
+        value: "20000"
+      - key: RAG_CONCURRENT_REQUESTS
+        value: "1"
+      - key: OCR_MAX_PIXELS
+        value: "2000000"
+      - key: JWT_SECRET
+        generateValue: true
       - key: LLM_PROVIDER
-        sync: false
-      - key: OPENROUTER_API_KEY
-        sync: false
-      - key: OPENROUTER_MODEL
-        sync: false
-      - key: GEMINI_API_KEY
-        sync: false
+        value: gemini
       - key: GEMINI_MODEL
-        sync: false
-      - key: GROQ_API_KEY
-        sync: false
+        value: gemini-3.5-flash-lite
+      - key: LLM_FALLBACK_PROVIDER
+        value: groq
       - key: GROQ_MODEL
-        sync: false
+        value: openai/gpt-oss-120b
       - key: EMBEDDING_PROVIDER
-        sync: false
-      - key: EMBEDDING_API_KEY
-        sync: false
+        value: gemini
+      - key: EMBEDDING_BASE_URL
+        value: https://generativelanguage.googleapis.com
       - key: EMBEDDING_MODEL
-        sync: false
+        value: gemini-embedding-001
       - key: EMBEDDING_DIMENSIONS
-        sync: false
+        value: "768"
